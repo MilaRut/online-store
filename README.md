@@ -45,6 +45,62 @@ public/              # статические файлы (не обрабаты�
 
 ---
 
+## Работа со стилями
+
+### Структура
+
+```
+src/styles/
+├── variables.scss    # SCSS-переменные (цвета, шрифты, отступы)
+├── mixins.scss       # Миксины (@mixin font, @mixin hover, @mixin vp-*)
+├── reset.scss        # Глобальный reset/нормализация
+└── base.scss         # Базовые стили (шрифты, типографика)
+```
+
+### Подключение в компонентах
+
+Каждый компонент/страница имеет свой `.module.scss` файл. В TS-файле импортируйте модуль и используйте классы через объект `styles`:
+
+```ts
+import styles from '@/pages/Start/Start.module.scss';
+
+const title = createElement('h1', {
+  textContent: 'Заголовок',
+  className: styles.hero__title, // CSS-модуль
+});
+```
+
+### Использование переменных и миксинов
+
+В `.module.scss` подключайте переменные и миксины через `@use`:
+
+```scss
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.hero__title {
+  @include font($ff-base, 600, $fz-default, 1.5);
+  color: $color-default-black;
+}
+```
+
+### Доступные миксины
+
+| Миксин                                  | Описание                                              |
+| --------------------------------------- | ----------------------------------------------------- |
+| `@include font($ff, $weight, $fs, $lh)` | Шрифт: семейство, вес, размер, line-height            |
+| `@include hover { ... }`                | Стили для hover (с проверкой `@media (hover: hover)`) |
+| `@include focus { ... }`                | Стили для focus-visible                               |
+| `@include active { ... }`               | Стили для active                                      |
+| `@include vp-375 { ... }`               | Адаптив от 375px (mobile-first)                       |
+| `@include vp-768 { ... }`               | Адаптив от 768px                                      |
+| `@include vp-1024 { ... }`              | Адаптив от 1024px                                     |
+| `@include vp-1280 { ... }`              | Адаптив от 1280px                                     |
+| `@include vp-1440 { ... }`              | Адаптив от 1440px                                     |
+| `@include vp-1920 { ... }`              | Адаптив от 1920px                                     |
+
+---
+
 ## Работа с изображениями (vite-imagetools)
 
 Изображения в `src/assets` автоматически конвертируются в **WebP** с **quality 80%**.
