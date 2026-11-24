@@ -1,0 +1,33 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  -webkit-tap-highlight-color: $color-transparent;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+html {
+  font-style: normal;
+  font-weight: 400;
+  font-size: $fz-default;
+  font-family: $ff-base;
+  color: $basic-extra-dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+}
+
+body {
+  background-color: $special-light;
+}
