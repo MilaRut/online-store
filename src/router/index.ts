@@ -1,0 +1,1 @@
+export { initRouter } from './Router';

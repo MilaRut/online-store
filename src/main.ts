@@ -1,4 +1,4 @@
 import './main.scss';
-import { createApp } from '@/components/app';
+import { App } from '@/components/App';
 
-createApp(document.body);
+App(document.body);
