@@ -1,0 +1,65 @@
+// Colors
+// ---------------------------------
+
+// Default
+
+$color-transparent: rgb(0 0 0 / 0%);
+
+// Project colors
+
+$basic-extra-dark: #2d3440;
+$basic-dark: #565c66;
+$basic-neutral: #b9b9b9;
+$basic-light: #e7e7e7;
+$basic-extra-light: #fcfcfc;
+$basic-white: #fff;
+$special-extra-bright: #ff2f64;
+$special-bright: #ff4a78;
+$special-neutral: #f79;
+$special-light: #feafc3;
+$special-extra-light: #ffcbd8;
+$special-blue: #69a9ff;
+$special-yellow: #fcc850;
+$special-peach: #ffc19f;
+$special-light-peach: #ffe0d2;
+$special-terracotta: #b95035;
+$special-coral: #f09b7e;
+$status-error: #ea5454;
+$status-warning: #fd912e;
+$status-success: #00e484;
+
+// Typography
+// ---------------------------------
+
+// базовый размер шрифта
+$fz-default: 16px;
+
+// шрифты
+$ff-base: 'Arial', sans-serif;
+
+// Animation
+// ---------------------------------
+
+$tf-default: ease;
+$trans-default: 0.3s $tf-default;
+
+// если требуется изинг отличный от $tf-default, то переменную называем не цифрой
+$trans-modal: 0.6s cubic-bezier(0.55, 0, 0.1, 1);
+$trans-600: 0.6s $tf-default;
+
+// Viewports
+// ---------------------------------
+
+$vp-320: 320px;
+$vp-375: 375px;
+$vp-768: 768px;
+$vp-1024: 1024px;
+$vp-1280: 1280px;
+$vp-1440: 1440px;
+$vp-1920: 1920px;
+
+// Retina
+// ---------------------------------
+
+$retina-dpi: 144dpi;
+$retina-dppx: 1.5dppx;

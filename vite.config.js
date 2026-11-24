@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath, URL } from 'node:url';
+import { imagetools } from 'vite-imagetools';
 
 export default defineConfig(({ mode }) => ({
   root: 'src',
@@ -30,4 +31,14 @@ export default defineConfig(({ mode }) => ({
       reporter: ['text', 'html'],
     },
   },
+  plugins: [
+    imagetools({
+      removeMetadata: true,
+      defaultDirectives: (url) => {
+        url.searchParams.set('format', 'webp');
+        url.searchParams.set('quality', '80');
+        return url.searchParams;
+      },
+    }),
+  ],
 }));
