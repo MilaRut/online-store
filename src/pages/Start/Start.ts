@@ -1,0 +1,225 @@
+import { createElement, getPageUrl } from '@/utils';
+import type { HowItem } from '@/types/start.types';
+import { Button } from '@/components/Button';
+import { Icon } from '@/components/Icon';
+import styles from '@/pages/Start/Start.module.scss';
+import startHeroImg from '@/assets/start-hero.png';
+import hayseImg from '@/assets/hayse.png';
+import milarutImg from '@/assets/milarut.png';
+
+function Start(container: HTMLElement): void {
+  const heroTitle = createElement('h1', {
+    className: styles.hero__title,
+    textContent: 'О нас',
+  });
+
+  const heroSubitle = createElement('p', {
+    className: styles.hero__subtitle,
+    textContent: 'Нежное мороженое собственного производства',
+  });
+
+  const heroText = createElement('p', {
+    className: styles.hero__text,
+    textContent:
+      'GllacyShop — учебный онлайн-магазин мороженого на развес. Выбирайте вкус, добавляйте в корзину и узнавайте итоговую стоимость заказа. Цены указаны за килограмм.',
+  });
+
+  const heroBtn = Button({
+    as: 'a',
+    href: getPageUrl('home'),
+    variant: 'primary',
+    textContent: 'Перейти в приложение',
+    className: styles.hero__btn,
+  });
+
+  const heroContent = createElement('div', {
+    className: styles.hero__content,
+    children: [heroTitle, heroSubitle, heroText, heroBtn],
+  });
+
+  const heroImg = createElement('img', {
+    attributes: {
+      src: startHeroImg,
+      alt: 'Изображение мороженого в рожке',
+      width: '320',
+      height: '554',
+    },
+  });
+
+  const heroSection = createElement('section', {
+    className: styles.hero,
+    children: [heroContent, heroImg],
+  });
+
+  const featuresTitle = createElement('h2', {
+    className: styles.features__title,
+    textContent: 'Что умеет приложение',
+  });
+
+  const featuresData = [
+    {
+      title: 'Каталог',
+      desc: '36 карточек товаров с названием, описанием и ценой',
+      icon: 'catalog',
+    },
+    {
+      title: 'Фильтры и сортировка',
+      desc: 'Подбор по цене, жирности и наполнителям, сортировка по популярности и цене.',
+      icon: 'filter',
+    },
+    {
+      title: 'Корзина',
+      desc: 'Добавление и удаление товара, корректировка веса с шагом 100г, применение промокода итоговая стоимость.',
+      icon: 'cart',
+    },
+  ];
+
+  const featuresList = createElement('ul', {
+    className: styles.features__list,
+    children: featuresData.map((item) =>
+      createElement('li', {
+        className: styles.features__item,
+        children: [
+          Icon({ name: item.icon, className: styles.features__icon }),
+          createElement('h3', { textContent: item.title, className: styles.features__itemTitle }),
+          createElement('p', { textContent: item.desc, className: styles.features__descr }),
+        ],
+      }),
+    ),
+  });
+
+  const featuresSection = createElement('section', {
+    className: styles.features,
+    children: [featuresTitle, featuresList],
+  });
+
+  const teamTitle = createElement('h2', {
+    className: styles.team__title,
+    textContent: 'Команда',
+  });
+
+  const teamData = [
+    {
+      img: hayseImg,
+      name: 'Hayse',
+      discord: '@everysecounts',
+      desc: 'Список выполненных задач. Список выполненных задач. Список выполненных задач',
+    },
+    {
+      img: milarutImg,
+      name: 'MilaRut',
+      discord: '@MilaRut',
+      desc: 'Список выполненных задач. Список выполненных задач. Список выполненных задач',
+    },
+  ];
+
+  const teamList = createElement('ul', {
+    className: styles.team__list,
+    children: teamData.map((item) =>
+      createElement('li', {
+        className: styles.team__item,
+        children: [
+          createElement('img', {
+            attributes: {
+              src: item.img,
+              alt: item.name,
+              width: '201',
+              height: '208',
+            },
+            className: styles.team__img,
+          }),
+          createElement('div', {
+            className: styles.team__info,
+            children: [
+              createElement('h3', { textContent: item.name, className: styles.team__name }),
+              createElement('p', { textContent: item.discord, className: styles.team__discord }),
+              createElement('p', { textContent: item.desc, className: styles.team__descr }),
+            ],
+          }),
+        ],
+      }),
+    ),
+  });
+
+  const teamSection = createElement('section', {
+    className: styles.team,
+    children: [teamTitle, teamList],
+  });
+
+  const howTitle = createElement('h2', {
+    className: styles.how__title,
+    textContent: 'Как это сделано',
+  });
+
+  const howData: HowItem[] = [
+    { title: 'TypeScript', icon: 'typescript' },
+    { title: 'Vite', icon: 'vite' },
+    { title: 'Vitest', icon: 'vitest' },
+    { title: 'ESLint', icon: 'eslint' },
+    { title: 'Stylelint', icon: 'stylelint' },
+    { title: 'Prettier', icon: 'prettier' },
+    { title: 'Husky', icon: 'husky' },
+    { title: 'vite-imagetools' },
+    { title: 'SVG Sprite' },
+    { title: 'Sass', icon: 'sass' },
+    { title: 'GitHub Projects', icon: 'github' },
+  ];
+
+  const howList = createElement('ul', {
+    className: styles.how__list,
+    children: howData.map((item) =>
+      createElement('li', {
+        className: styles.how__item,
+        children: [
+          ...(item.icon ? [Icon({ name: item.icon, className: styles.how__icon })] : []),
+          createElement('p', { textContent: item.title, className: styles.how__itemText }),
+        ],
+      }),
+    ),
+  });
+
+  const repoLink = Button({
+    as: 'a',
+    href: 'https://github.com/MilaRut/online-store',
+    target: '_blank',
+    rel: 'noreferrer',
+    variant: 'secondary',
+    size: 'l',
+    textContent: 'Репозиторий',
+  });
+
+  const taskTrackerLink = Button({
+    as: 'a',
+    href: 'https://github.com/users/MilaRut/projects/3/views/1',
+    target: '_blank',
+    rel: 'noreferrer',
+    variant: 'custom',
+    size: 'l',
+    textContent: 'Доска задач',
+    className: styles.how__customBtn,
+  });
+
+  const howLinks = createElement('div', {
+    className: styles.how__links,
+    children: [repoLink, taskTrackerLink],
+  });
+
+  const howContent = createElement('div', {
+    className: styles.how__content,
+    children: [howTitle, howList, howLinks],
+  });
+
+  const howSection = createElement('section', {
+    className: styles.how,
+    children: [howContent],
+  });
+
+  const mainContainer = createElement('div', {
+    className: 'container',
+    children: [heroSection, featuresSection, teamSection, howSection],
+  });
+
+  container.replaceChildren(mainContainer);
+}
+
+export { Start };
