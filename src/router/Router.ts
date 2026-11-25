@@ -1,6 +1,5 @@
 import { routes } from './routes';
-import { getPathname } from '@/utils';
-import { updateHeader } from '@/components/Header';
+import { getPathname, updateHeader } from '@/utils';
 
 function scrollToHash(hash: string): void {
   if (!hash) {

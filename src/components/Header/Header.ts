@@ -4,20 +4,6 @@ import { Icon } from '@/components/Icon';
 import styles from '@/components/Header/Header.module.scss';
 import logo from '@/assets/logo.svg';
 
-const CATALOG_PATHNAME = '/catalog';
-const CART_PAGES = new Set(['/home', '/catalog']);
-
-function updateHeader(header: HTMLElement, pathname: string): void {
-  const catalogLink = header.querySelector<HTMLAnchorElement>('[data-nav="catalog"]');
-  const cartButton = header.querySelector<HTMLElement>('[data-header="cart"]');
-
-  catalogLink?.classList.toggle('current', pathname === CATALOG_PATHNAME);
-
-  if (cartButton) {
-    cartButton.hidden = !CART_PAGES.has(pathname);
-  }
-}
-
 function Header(): HTMLElement {
   const logoImg = createElement('img', {
     className: styles.header__logo,
@@ -104,4 +90,4 @@ function Header(): HTMLElement {
   });
 }
 
-export { Header, updateHeader };
+export { Header };

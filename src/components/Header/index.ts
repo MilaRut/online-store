@@ -1,1 +1,1 @@
-export { Header, updateHeader } from './Header';
+export { Header } from './Header';
