@@ -5,7 +5,7 @@ function getPageUrl(path: string): string {
 }
 
 function getHomeHashUrl(id: string): string {
-  return `${BASE_URL}#${encodeURIComponent(id)}`;
+  return `${getPageUrl('home')}#${encodeURIComponent(id)}`;
 }
 
 function getPathname(pathname: string): string {

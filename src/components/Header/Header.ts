@@ -15,7 +15,7 @@ function Header(): HTMLElement {
 
   const homeLink = createElement('a', {
     attributes: {
-      href: getPageUrl(''),
+      href: getPageUrl('home'),
     },
     children: [logoImg],
   });

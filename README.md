@@ -10,6 +10,7 @@
 - **ESLint + Stylelint + Prettier** — линтинг и форматирование
 - **Husky + lint-staged** — pre-commit хуки
 - **vite-imagetools** — оптимизация изображений (WebP, ресайз, качество)
+- **vite-plugin-svg-spritemap + SVGO** — сборка и оптимизация SVG-спрайта
 - **SCSS** — стили
 
 ---
@@ -36,6 +37,7 @@
 ```
 src/
 ├── assets/          # изображения (обрабатываются imagetools)
+│   └── icons/       # SVG-иконки для спрайта
 ├── components/      # переиспользуемые UI-компоненты
 ├── pages/           # страницы приложения
 ├── router/          # маршрутизация
@@ -98,6 +100,25 @@ const title = createElement('h1', {
 | `@include vp-1280 { ... }`              | Адаптив от 1280px                                     |
 | `@include vp-1440 { ... }`              | Адаптив от 1440px                                     |
 | `@include vp-1920 { ... }`              | Адаптив от 1920px                                     |
+
+---
+
+## SVG-спрайт
+
+Иконки из `src/assets/icons/*.svg` собираются в один спрайт плагином `@spiriit/vite-plugin-svg-spritemap` и оптимизируются SVGO.
+
+Чтобы добавить иконку, положите файл в `src/assets/icons/`: имя файла станет id символа (`cart.svg` → `#sprite-cart`).
+
+В компонентах используйте `Icon`:
+
+```ts
+import { Icon } from '@/components/Icon';
+
+Icon({ name: 'cart', className: styles.cartIcon });
+Icon({ name: 'cart', label: 'Корзина' }); // если иконка несёт смысл
+```
+
+Размер задаётся через `font-size` (по умолчанию `1em`). Плагин сам подставляет URL спрайта с учётом `base`: в dev — `/__spritemap`, в продакшене — `/online-store/assets/spritemap.<hash>.svg`.
 
 ---
 

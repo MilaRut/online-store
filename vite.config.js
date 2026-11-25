@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import { fileURLToPath, URL } from 'node:url';
 import { imagetools } from 'vite-imagetools';
+import svgSpritemap from '@spiriit/vite-plugin-svg-spritemap';
 
 export default defineConfig(({ mode }) => ({
   root: 'src',
@@ -39,6 +40,11 @@ export default defineConfig(({ mode }) => ({
         url.searchParams.set('format', 'webp');
         url.searchParams.set('quality', '80');
         return url.searchParams;
+      },
+    }),
+    svgSpritemap('assets/icons/*.svg', {
+      output: {
+        hrefAttribute: 'href',
       },
     }),
   ],
