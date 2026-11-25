@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 @mixin font($ff, $weight, $fs, $lh) {
   font-family: $ff;
   font-style: normal;
