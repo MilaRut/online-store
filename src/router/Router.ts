@@ -1,5 +1,6 @@
 import { routes } from './routes';
 import { getPathname } from '@/utils';
+import { updateHeader } from '@/components/Header';
 
 function scrollToHash(hash: string): void {
   if (!hash) {
@@ -21,6 +22,7 @@ function updatePage(container: HTMLElement, header: HTMLElement, hash = ''): voi
   const route = routes[pathname] ?? routes['*'];
 
   header.hidden = route === routes['*'];
+  updateHeader(header, pathname);
 
   document.title = route.title;
   route.page(container);

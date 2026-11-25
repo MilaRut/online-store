@@ -2,6 +2,14 @@ import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
 import styles from '@/components/Header/Header.module.scss';
 import logo from '@/assets/logo.svg';
 
+const CATALOG_PATHNAME = '/catalog';
+
+function updateHeader(header: HTMLElement, pathname: string): void {
+  const catalogLink = header.querySelector<HTMLAnchorElement>('[data-nav="catalog"]');
+
+  catalogLink?.classList.toggle('current', pathname === CATALOG_PATHNAME);
+}
+
 function Header(): HTMLElement {
   const logoImg = createElement('img', {
     className: styles.header__logo,
@@ -41,6 +49,7 @@ function Header(): HTMLElement {
     textContent: 'Каталог',
     attributes: {
       href: getPageUrl('catalog'),
+      'data-nav': 'catalog',
     },
   });
 
@@ -68,4 +77,4 @@ function Header(): HTMLElement {
   });
 }
 
-export { Header };
+export { Header, updateHeader };
