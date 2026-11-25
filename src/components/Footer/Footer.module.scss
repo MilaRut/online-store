@@ -1,0 +1,141 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.footer {
+  padding: 48px 0;
+
+  & :global(.container) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  a {
+    position: relative;
+    display: flex;
+    border-radius: 50%;
+    border: 2px solid #febece;
+
+    &::after {
+      position: absolute;
+      content: '';
+      width: 80%;
+      height: 80%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: $color-transparent;
+      z-index: -1;
+      border-radius: 50%;
+      transition: background-color $trans-default;
+    }
+
+    @include hover {
+      &::after {
+        background-color: $basic-extra-dark;
+      }
+    }
+
+    &:focus-visible {
+      outline: none;
+      background-color: $basic-extra-dark;
+      border-color: $basic-extra-dark;
+    }
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    color: $basic-extra-light;
+  }
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 24px;
+  margin-left: 112px;
+
+  a {
+    @include font($ff-base, 400, $fz-default, 1.43);
+
+    transition: opacity $trans-default;
+
+    @include hover {
+      opacity: 0.7;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $basic-extra-dark;
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+
+    &:first-child {
+      position: relative;
+      font-weight: 700;
+
+      &::before {
+        position: absolute;
+        content: '';
+        top: 2px;
+        left: -24px;
+        width: 16px;
+        height: 16px;
+        background: url('/__spritemap#sprite-heart-view') center / contain no-repeat;
+      }
+    }
+  }
+}
+
+.footer__copyright {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.footer__copyrightLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__copyrightLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity $trans-default;
+
+  @include hover {
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $basic-extra-dark;
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  span {
+    @include font($ff-base, 400, 12px, 1);
+  }
+}
+
+.footer__copyrightText {
+  @include font($ff-base, 400, 12px, 1.33);
+
+  text-align: right;
+}
