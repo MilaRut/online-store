@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'mixins' as *;
 
 *,
 *::before,
@@ -30,4 +31,24 @@ html {
 
 body {
   background-color: $special-light;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 0 16px;
+
+  @include vp-768 {
+    padding: 0 24px;
+  }
+
+  @include vp-1024 {
+    padding: 0 32px;
+  }
+
+  @include vp-1280 {
+    padding: 0 98px;
+  }
 }
