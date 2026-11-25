@@ -1,0 +1,35 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  padding: 24px 0;
+
+  & :global(.container) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+}
+
+.header__logo {
+  margin-right: 16px;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+}
+
+.header__link {
+  @include font($ff-base, 400, $fz-default, 1.25);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+}
+
+.header__phone {
+  @include font($ff-base, 700, $fz-default, 1.25);
+}
