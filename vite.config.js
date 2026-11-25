@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => ({
     emptyOutDir: true,
     sourcemap: true,
     minify: false,
+    assetsInlineLimit: 0,
   },
   server: {
     host: '0.0.0.0',
