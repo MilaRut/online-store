@@ -1,43 +1,62 @@
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
-import { createElement } from '@/utils';
+import type { ProductData } from '@/types';
+import { createElement, resolveProductImage, formatPrice } from '@/utils';
 
 import styles from '@/components/Product/Product.module.scss';
-// import productImage from '@/assets/products/01.png';
 
-function Product(): HTMLElement {
+type ProductOptions = {
+  data: ProductData;
+  className?: string;
+  addButtonDisabled?: boolean;
+  onAddToCart?: (product: ProductData) => void;
+};
+
+function Product({
+  data,
+  className,
+  addButtonDisabled = false,
+  onAddToCart,
+}: ProductOptions): HTMLElement {
+  const productId = String(data.id);
+
   const image = createElement('img', {
     className: styles.product__image,
     attributes: {
-      // src: productImage,
-      alt: 'Изображение мороженого',
+      src: resolveProductImage(data.image),
+      alt: data.name,
       width: '168',
       height: '168',
+      loading: 'lazy',
+      decoding: 'async',
     },
   });
 
-  const title = createElement('p', {
+  const title = createElement('h3', {
     className: styles.product__title,
-    textContent: 'Малинка',
+    textContent: data.name,
   });
 
   const description = createElement('p', {
     className: styles.product__descr,
-    textContent: 'Сливочное мороженое с малиновым джемом',
+    textContent: data.description,
   });
 
   const price = createElement('p', {
     className: styles.product__price,
-    textContent: '310 ₽/кг',
+    textContent: formatPrice(data.price),
   });
 
   const addBtn = Button({
     className: styles.product__button,
     variant: 'custom',
+    disabled: addButtonDisabled,
     attributes: {
-      'data-id': '01',
+      'data-id': productId,
+      'aria-label': `Добавить «${data.name}» в корзину`,
     },
     children: [Icon({ name: 'cart-add' })],
+    onClick: onAddToCart ? () => onAddToCart(data) : undefined,
   });
 
   const cardFooter = createElement('div', {
@@ -45,15 +64,14 @@ function Product(): HTMLElement {
     children: [price, addBtn],
   });
 
-  const card = createElement('div', {
-    className: styles.product,
-    children: [image, title, description, cardFooter],
+  return createElement('div', {
+    className: [styles.product, className].filter(Boolean).join(' '),
     attributes: {
-      id: '01',
+      'data-id': productId,
     },
+    children: [image, title, description, cardFooter],
   });
-
-  return card;
 }
 
 export { Product };
+export type { ProductOptions };

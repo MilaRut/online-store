@@ -1,4 +1,6 @@
 import { Product } from '@/components/Product';
+import catalog from '@/data/catalog.json';
+import type { ProductData } from '@/types';
 import { createElement } from '@/utils';
 
 import styles from '@/pages/Catalog/Catalog.module.scss';
@@ -14,18 +16,11 @@ function Catalog(container: HTMLElement): void {
     textContent: 'Фильтры',
   });
 
-  const card1 = Product();
-  const card2 = Product();
-  const card3 = Product();
-  const card4 = Product();
-  const card5 = Product();
-  const card6 = Product();
-  const card7 = Product();
-  const card8 = Product();
+  const products: ProductData[] = catalog.products;
 
   const catalogList = createElement('div', {
     className: styles.catalog__list,
-    children: [card1, card2, card3, card4, card5, card6, card7, card8],
+    children: products.map((product) => Product({ data: product })),
   });
 
   const pageContainer = createElement('div', {
