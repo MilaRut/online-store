@@ -8,7 +8,7 @@ function NotFound(container: HTMLElement): void {
   const link = createElement('a', {
     textContent: 'Вернуться на главную',
     attributes: {
-      href: getPageUrl(''),
+      href: getPageUrl('home'),
     },
   });
 
