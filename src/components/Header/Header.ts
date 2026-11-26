@@ -1,6 +1,7 @@
-import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
-import styles from '@/components/Header/Header.module.scss';
 import logo from '@/assets/logo.svg';
+import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
+
+import styles from './Header.module.scss';
 
 function Header(): HTMLElement {
   const logoImg = createElement('img', {

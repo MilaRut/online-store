@@ -1,11 +1,12 @@
-import { createElement, getPageUrl } from '@/utils';
-import type { HowItem } from '@/types/start.types';
-import { Button } from '@/components/Button';
-import { Icon } from '@/components/Icon';
-import styles from '@/pages/Start/Start.module.scss';
-import startHeroImg from '@/assets/start-hero.png';
 import hayseImg from '@/assets/hayse.png';
 import milarutImg from '@/assets/milarut.png';
+import startHeroImg from '@/assets/start-hero.png';
+import { Button } from '@/components/Button';
+import { Icon } from '@/components/Icon';
+import type { HowItem } from '@/types/start.types';
+import { createElement, getPageUrl } from '@/utils';
+
+import styles from './Start.module.scss';
 
 function Start(container: HTMLElement): void {
   const heroTitle = createElement('h1', {

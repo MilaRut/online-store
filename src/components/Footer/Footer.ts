@@ -1,8 +1,9 @@
-import { createElement } from '@/utils';
+import { Icon } from '@/components/Icon';
 import { SocialLinks } from '@/components/SocialLinks';
 import type { SocialLink } from '@/components/SocialLinks';
-import { Icon } from '@/components/Icon';
-import styles from '@/components/Footer/Footer.module.scss';
+import { createElement } from '@/utils';
+
+import styles from './Footer.module.scss';
 
 function Footer(): HTMLElement {
   const socialsData: SocialLink[] = [

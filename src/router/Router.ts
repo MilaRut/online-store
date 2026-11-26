@@ -1,5 +1,6 @@
-import { routes } from './routes';
 import { getPathname } from '@/utils';
+
+import { routes } from './routes';
 
 function scrollToHash(hash: string): void {
   if (!hash) {

@@ -1,7 +1,8 @@
-import { defineConfig } from 'vitest/config';
 import { fileURLToPath, URL } from 'node:url';
-import { imagetools } from 'vite-imagetools';
+
 import svgSpritemap from '@spiriit/vite-plugin-svg-spritemap';
+import { imagetools } from 'vite-imagetools';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig(({ mode }) => ({
   root: 'src',

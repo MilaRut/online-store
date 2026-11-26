@@ -1,6 +1,7 @@
-import { createElement } from '@/utils';
 import { Icon } from '@/components/Icon';
-import styles from '@/components/SocialLinks/SocialLinks.module.scss';
+import { createElement } from '@/utils';
+
+import styles from './SocialLinks.module.scss';
 
 type SocialIcon = 'vk' | 'facebook' | 'instagram';
 
