@@ -1,5 +1,5 @@
-import hayseImg from '@/assets/hayse.png';
-import milarutImg from '@/assets/milarut.png';
+import hayseImg from '@/assets/hayse.webp';
+import milarutImg from '@/assets/milarut.webp';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { heroSlides } from '@/data/heroSlides';
