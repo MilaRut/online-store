@@ -15,7 +15,7 @@ function App(root: HTMLElement): void {
 
   root.replaceChildren(wrapper);
 
-  initRouter(main, header);
+  initRouter(main, header, footer);
 }
 
 export { App };
