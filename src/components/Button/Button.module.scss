@@ -64,6 +64,12 @@
     box-shadow: 0 0 0 2px $basic-extra-dark;
   }
 
+  &:active:not(:disabled) {
+    background-color: $basic-extra-light;
+    box-shadow: 0 0 0 2px $basic-extra-dark;
+    color: $basic-extra-dark;
+  }
+
   &:disabled {
     cursor: default;
     pointer-events: none;

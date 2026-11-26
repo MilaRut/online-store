@@ -1,14 +1,8 @@
 import { createElement } from '@/utils';
 
+import { Hero } from './sections/Hero';
+
 function Home(container: HTMLElement): void {
-  const heading = createElement('h1', {
-    textContent: 'Главная страница',
-  });
-
-  const description = createElement('p', {
-    textContent: 'Здесь будет главная страница магазина.',
-  });
-
   const aboutSection = createElement('section', {
     attributes: {
       id: 'about',
@@ -37,7 +31,7 @@ function Home(container: HTMLElement): void {
     ],
   });
 
-  container.replaceChildren(heading, description, aboutSection, deliverySection);
+  container.replaceChildren(Hero(), aboutSection, deliverySection);
 }
 
 export { Home };

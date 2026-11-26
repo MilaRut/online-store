@@ -1,4 +1,4 @@
-import styles from '@/components/Icon/Icon.module.scss';
+import styles from './Icon.module.scss';
 
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const SPRITE_URL = '/__spritemap';

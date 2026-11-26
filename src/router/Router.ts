@@ -1,5 +1,6 @@
-import { routes } from './routes';
 import { getPathname } from '@/utils';
+
+import { routes } from './routes';
 
 function scrollToHash(hash: string): void {
   if (!hash) {
@@ -16,11 +17,17 @@ function scrollToHash(hash: string): void {
   });
 }
 
-function updatePage(container: HTMLElement, header: HTMLElement, hash = ''): void {
+function updatePage(
+  container: HTMLElement,
+  header: HTMLElement,
+  footer: HTMLElement,
+  hash = '',
+): void {
   const pathname = getPathname(window.location.pathname);
   const route = routes[pathname] ?? routes['*'];
 
   header.hidden = route === routes['*'];
+  footer.hidden = route === routes['*'];
 
   document.title = route.title;
   route.page(container);
@@ -30,7 +37,12 @@ function updatePage(container: HTMLElement, header: HTMLElement, hash = ''): voi
   });
 }
 
-function navigate(path: string, container: HTMLElement, header: HTMLElement): void {
+function navigate(
+  path: string,
+  container: HTMLElement,
+  header: HTMLElement,
+  footer: HTMLElement,
+): void {
   const url = new URL(path, window.location.origin);
   const currentPathname = getPathname(window.location.pathname);
   const nextPathname = getPathname(url.pathname);
@@ -44,10 +56,10 @@ function navigate(path: string, container: HTMLElement, header: HTMLElement): vo
     return;
   }
 
-  updatePage(container, header, url.hash);
+  updatePage(container, header, footer, url.hash);
 }
 
-function initRouter(container: HTMLElement, header: HTMLElement): void {
+function initRouter(container: HTMLElement, header: HTMLElement, footer: HTMLElement): void {
   document.addEventListener('click', (event: MouseEvent) => {
     const target = event.target;
 
@@ -82,14 +94,14 @@ function initRouter(container: HTMLElement, header: HTMLElement): void {
 
     event.preventDefault();
 
-    navigate(`${url.pathname}${url.search}${url.hash}`, container, header);
+    navigate(`${url.pathname}${url.search}${url.hash}`, container, header, footer);
   });
 
   window.addEventListener('popstate', () => {
-    updatePage(container, header, window.location.hash);
+    updatePage(container, header, footer, window.location.hash);
   });
 
-  updatePage(container, header, window.location.hash);
+  updatePage(container, header, footer, window.location.hash);
 }
 
 export { initRouter };

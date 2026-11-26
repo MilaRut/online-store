@@ -1,5 +1,5 @@
+import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
-import { Footer } from '../Footer';
 import { initRouter } from '@/router';
 import { createElement } from '@/utils';
 
@@ -15,7 +15,7 @@ function App(root: HTMLElement): void {
 
   root.replaceChildren(wrapper);
 
-  initRouter(main, header);
+  initRouter(main, header, footer);
 }
 
 export { App };

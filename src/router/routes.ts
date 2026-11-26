@@ -1,9 +1,8 @@
-import type { Routes } from '@/types';
-
-import { Home } from '@/pages/Home';
 import { Catalog } from '@/pages/Catalog';
+import { Home } from '@/pages/Home';
 import { NotFound } from '@/pages/NotFound';
 import { Start } from '@/pages/Start';
+import type { Routes } from '@/types';
 
 export const routes: Routes = {
   '/': {
