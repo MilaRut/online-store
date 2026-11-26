@@ -1,40 +1,30 @@
 import { createElement } from '@/utils';
-import styles from '@/components/Footer/Footer.module.scss';
+import { SocialLinks } from '@/components/SocialLinks';
+import type { SocialLink } from '@/components/SocialLinks';
 import { Icon } from '@/components/Icon';
+import styles from '@/components/Footer/Footer.module.scss';
 
 function Footer(): HTMLElement {
-  const socialsData = [
+  const socialsData: SocialLink[] = [
     {
       title: 'ВКонтакте',
+      url: '#',
       icon: 'vk',
     },
     {
       title: 'Facebook',
+      url: '#',
       icon: 'facebook',
     },
     {
       title: 'Instagram',
+      url: '#',
       icon: 'instagram',
     },
   ];
 
-  const footerSocials = createElement('ul', {
-    className: styles.footer__socials,
-    children: socialsData.map((item) =>
-      createElement('li', {
-        className: styles.footer__socialsItem,
-        children: [
-          createElement('a', {
-            attributes: {
-              href: '#',
-              ['aria-label']: item.title,
-            },
-            className: styles.footer__socialsLink,
-            children: [Icon({ name: item.icon, className: styles.footer__socialsIcon })],
-          }),
-        ],
-      }),
-    ),
+  const footerSocials = SocialLinks({
+    links: socialsData,
   });
 
   const footerLinks = createElement('nav', {
