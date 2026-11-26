@@ -11,14 +11,28 @@ type SocialLink = {
   icon: SocialIcon;
 };
 
-type SocialLinksProps = {
-  links: SocialLink[];
-};
+const socialLinksData: SocialLink[] = [
+  {
+    title: 'ВКонтакте',
+    url: '#',
+    icon: 'vk',
+  },
+  {
+    title: 'Facebook',
+    url: '#',
+    icon: 'facebook',
+  },
+  {
+    title: 'Instagram',
+    url: '#',
+    icon: 'instagram',
+  },
+];
 
-function SocialLinks({ links }: SocialLinksProps): HTMLUListElement {
+function SocialLinks(): HTMLUListElement {
   return createElement('ul', {
     className: styles.socialLinks,
-    children: links.map((item) =>
+    children: socialLinksData.map((item) =>
       createElement('li', {
         className: styles.socialLinks__item,
         children: [
@@ -42,4 +56,3 @@ function SocialLinks({ links }: SocialLinksProps): HTMLUListElement {
 }
 
 export { SocialLinks };
-export type { SocialLink, SocialLinksProps };

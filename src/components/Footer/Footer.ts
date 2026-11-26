@@ -1,32 +1,11 @@
 import { Icon } from '@/components/Icon';
 import { SocialLinks } from '@/components/SocialLinks';
-import type { SocialLink } from '@/components/SocialLinks';
 import { createElement } from '@/utils';
 
 import styles from './Footer.module.scss';
 
 function Footer(): HTMLElement {
-  const socialsData: SocialLink[] = [
-    {
-      title: 'ВКонтакте',
-      url: '#',
-      icon: 'vk',
-    },
-    {
-      title: 'Facebook',
-      url: '#',
-      icon: 'facebook',
-    },
-    {
-      title: 'Instagram',
-      url: '#',
-      icon: 'instagram',
-    },
-  ];
-
-  const footerSocials = SocialLinks({
-    links: socialsData,
-  });
+  const footerSocials = SocialLinks();
 
   const footerLinks = createElement('nav', {
     className: styles.footer__nav,

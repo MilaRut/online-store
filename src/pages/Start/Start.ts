@@ -1,8 +1,8 @@
 import hayseImg from '@/assets/hayse.png';
 import milarutImg from '@/assets/milarut.png';
-import startHeroImg from '@/assets/start-hero.png';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
+import { heroSlides } from '@/data/heroSlides';
 import type { HowItem } from '@/types/start.types';
 import { createElement, getPageUrl } from '@/utils';
 
@@ -38,18 +38,28 @@ function Start(container: HTMLElement): void {
     children: [heroTitle, heroSubitle, heroText, heroBtn],
   });
 
-  const heroImg = createElement('img', {
+  const heroImage = createElement('img', {
+    className: styles.hero__image,
     attributes: {
-      src: startHeroImg,
-      alt: 'Изображение мороженого в рожке',
-      width: '320',
-      height: '554',
+      src: heroSlides[0].image,
+      alt: heroSlides[0].alt,
+      width: '306',
+      height: '507',
     },
+  });
+
+  const heroImageBackground = createElement('div', {
+    className: styles.hero__imageBackground,
+  });
+
+  const heroVisual = createElement('div', {
+    className: styles.hero__visual,
+    children: [heroImageBackground, heroImage],
   });
 
   const heroSection = createElement('section', {
     className: styles.hero,
-    children: [heroContent, heroImg],
+    children: [heroContent, heroVisual],
   });
 
   const featuresTitle = createElement('h2', {

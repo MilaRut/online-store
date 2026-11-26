@@ -9,6 +9,7 @@
 
 .socialLinks__link {
   position: relative;
+  isolation: isolate;
   display: flex;
   border: 2px solid #febece;
   border-radius: 50%;
@@ -35,6 +36,11 @@
 
   &:focus-visible {
     outline: none;
+    background-color: $basic-extra-dark;
+    border-color: $basic-extra-dark;
+  }
+
+  &:active:not(:disabled) {
     background-color: $basic-extra-dark;
     border-color: $basic-extra-dark;
   }
