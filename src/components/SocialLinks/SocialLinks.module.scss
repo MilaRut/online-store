@@ -1,0 +1,53 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.socialLinks__link {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  border: 2px solid #febece;
+  border-radius: 50%;
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    height: 80%;
+    content: '';
+    background-color: $color-transparent;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: background-color $trans-default;
+  }
+
+  @include hover {
+    &::after {
+      background-color: $basic-extra-dark;
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    background-color: $basic-extra-dark;
+    border-color: $basic-extra-dark;
+  }
+
+  &:active:not(:disabled) {
+    background-color: $basic-extra-dark;
+    border-color: $basic-extra-dark;
+  }
+}
+
+.socialLinks__icon {
+  width: 24px;
+  height: 24px;
+  color: $basic-extra-light;
+}

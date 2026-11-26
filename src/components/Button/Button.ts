@@ -1,5 +1,6 @@
 import { createElement } from '@/utils';
-import styles from '@/components/Button/Button.module.scss';
+
+import styles from './Button.module.scss';
 
 type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'custom';
 type ButtonSize = 'm' | 'l';
