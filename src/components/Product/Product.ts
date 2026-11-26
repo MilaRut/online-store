@@ -3,7 +3,7 @@ import { Icon } from '@/components/Icon';
 import type { ProductData } from '@/types';
 import { createElement, resolveProductImage, formatPrice } from '@/utils';
 
-import styles from '@/components/Product/Product.module.scss';
+import styles from './Product.module.scss';
 
 type ProductOptions = {
   data: ProductData;

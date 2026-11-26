@@ -1,7 +1,7 @@
 import pagArrowIcon from '@/assets/pag-arrow.svg';
 import { createElement } from '@/utils';
 
-import styles from '@/components/Pagination/Pagination.module.scss';
+import styles from './Pagination.module.scss';
 
 type PaginationOptions = {
   currentPage: number;

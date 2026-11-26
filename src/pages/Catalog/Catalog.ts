@@ -4,7 +4,7 @@ import catalog from '@/data/catalog.json';
 import type { ProductData } from '@/types';
 import { createElement } from '@/utils';
 
-import styles from '@/pages/Catalog/Catalog.module.scss';
+import styles from './Catalog.module.scss';
 
 const PRODUCTS_PER_PAGE = 12;
 
