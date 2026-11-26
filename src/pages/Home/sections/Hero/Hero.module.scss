@@ -1,29 +1,44 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
-.hero {
-  :global(.container) {
-    padding-left: 168px;
-  }
-}
+$progress-length: 992.743;
+$slide-shift: 70px;
 
 .hero__main {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+
+  @include vp-1280 {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }
 
 .hero__content {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 24px;
   max-width: 470px;
+  text-align: center;
+
+  @include vp-1280 {
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
 .hero__title {
-  @include font($ff-base, 900, 36px, 46px);
+  @include font($ff-base, 900, 30px, 38px);
 
   color: $basic-extra-dark;
+
+  @include vp-768 {
+    @include font($ff-base, 900, 36px, 46px);
+  }
 }
 
 .hero__description {
@@ -34,48 +49,125 @@
 }
 
 .hero__button {
-  align-self: flex-start;
+  align-self: center;
   min-width: 139px;
+
+  @include vp-1280 {
+    align-self: flex-start;
+  }
 }
 
 .hero__slider {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 41px;
   min-width: 0;
+  margin-bottom: 10px;
+
+  @include vp-1280 {
+    flex-direction: row;
+    gap: 41px;
+  }
 }
 
 .hero__slideMain {
   position: relative;
-  flex: 0 0 348px;
-  height: 554px;
+  flex: 0 0 auto;
+  width: 280px;
+  height: 380px;
+
+  @include vp-768 {
+    width: 348px;
+    height: 554px;
+  }
+
+  @include vp-1280 {
+    flex: 0 0 348px;
+  }
 }
 
 .hero__slideBackground {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 312px;
-  height: 312px;
+  @include absolute-center;
+  @include circle(220px);
+
   background-color: $special-extra-light;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+
+  @include vp-768 {
+    @include circle(312px);
+  }
+}
+
+.hero__progress {
+  @include absolute-center;
+  @include circle(236px);
+
+  z-index: 1;
+  pointer-events: none;
+
+  @include vp-768 {
+    @include circle(328px);
+  }
+}
+
+.hero__progressTrack {
+  display: none;
+}
+
+.hero__progressCircle {
+  color: $special-bright;
+  stroke-dashoffset: $progress-length;
+  transform: translate(-50%, -50%) rotate(-90deg);
+
+  &--active {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--progress-duration) linear;
+  }
 }
 
 .hero__slideImage {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 306px;
-  height: 507px;
+  @include absolute-center;
+
+  z-index: 2;
+  width: 220px;
+  height: 365px;
   object-fit: contain;
-  transform: translate(-50%, -50%);
+  opacity: 1;
+  transition:
+    opacity $trans-default,
+    transform $trans-default;
+  pointer-events: none;
+
+  @include vp-768 {
+    width: 306px;
+    height: 507px;
+  }
+
+  &--next {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+
+  &--exit-left,
+  &--enter-from-left {
+    opacity: 0;
+    transform: translate(calc(-50% - $slide-shift), -50%) scale(0.9);
+  }
+
+  &--exit-right,
+  &--enter-from-right {
+    opacity: 0;
+    transform: translate(calc(-50% + $slide-shift), -50%) scale(0.9);
+  }
+
+  &--enter {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 .hero__arrow {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   top: 50%;
   display: flex;
   align-items: center;
@@ -83,9 +175,8 @@
   width: 38px;
   height: 38px;
   padding: 0;
-  font-size: 0;
   color: $basic-extra-light;
-  background-color: rgb(252 252 252 / 30%);
+  background-color: $special-extra-light;
   border: 2px solid $basic-extra-light;
   border-radius: 50%;
   cursor: pointer;
@@ -94,14 +185,6 @@
     color $trans-default,
     background-color $trans-default,
     border-color $trans-default;
-
-  &::before {
-    width: 8px;
-    height: 8px;
-    border-top: 2px solid currentcolor;
-    border-right: 2px solid currentcolor;
-    content: '';
-  }
 
   @include hover {
     color: $basic-extra-dark;
@@ -113,53 +196,63 @@
     outline-offset: 4px;
   }
 
-  &:active:not(:disabled) {
+  &:active {
     color: $basic-extra-dark;
     background-color: rgb(252 252 252 / 30%);
     border-color: $basic-extra-dark;
   }
 
-  &:disabled {
-    color: rgb(252 252 252 / 30%);
-    border-color: rgb(252 252 252 / 30%);
-    cursor: default;
-  }
-
   &--prev {
-    left: 0;
-
-    &::before {
-      transform: rotate(-135deg);
-    }
+    left: 10px;
   }
 
   &--next {
-    right: 0;
+    right: 10px;
+  }
 
-    &::before {
-      transform: rotate(45deg);
+  @include vp-768 {
+    &--prev {
+      left: 0;
+    }
+
+    &--next {
+      right: 0;
     }
   }
 }
 
+.hero__arrowIcon {
+  width: 16px;
+  height: 16px;
+}
+
 .hero__previews {
   display: flex;
-  align-items: center;
-  gap: 41px;
   flex-shrink: 0;
+  align-items: center;
+  gap: 24px;
+
+  @include vp-768 {
+    gap: 41px;
+  }
 }
 
 .hero__preview {
   position: relative;
   display: flex;
-  flex: 0 0 100px;
+  flex: 0 0 72px;
   align-items: center;
   justify-content: center;
-  height: 150px;
+  height: 110px;
   padding: 0;
   background: none;
   border: none;
   cursor: pointer;
+
+  @include vp-768 {
+    flex-basis: 100px;
+    height: 150px;
+  }
 
   @include hover {
     .hero__previewImage {
@@ -173,36 +266,43 @@
     border-radius: 50%;
   }
 
-  &:active:not(:disabled) {
-    .hero__previewImage {
-      opacity: 1;
-    }
+  &:active .hero__previewImage {
+    opacity: 1;
   }
 }
 
 .hero__previewBackground {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100px;
-  height: 100px;
+  @include absolute-center;
+  @include circle(72px);
+
   background-color: $special-extra-light;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+
+  @include vp-768 {
+    @include circle(100px);
+  }
 }
 
 .hero__previewImage {
   position: relative;
   z-index: 1;
-  flex: 0 0 66px;
-  height: 150px;
+  flex: 0 0 48px;
+  height: 110px;
   object-fit: contain;
   opacity: 0.7;
   transition: opacity $trans-default;
+
+  @include vp-768 {
+    flex-basis: 66px;
+    height: 150px;
+  }
 }
 
 .hero__bottom {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
+
+  @include vp-1280 {
+    justify-content: flex-end;
+  }
 }
