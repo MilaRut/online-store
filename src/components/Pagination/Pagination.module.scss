@@ -1,0 +1,68 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+
+.pagination__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__item {
+  display: flex;
+}
+
+.pagination__button {
+  @include font($ff-base, 400, $fz-default, 1.25);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: $basic-extra-dark;
+  background-color: $color-transparent;
+  border: 1px solid $color-transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color $trans-default,
+    border-color $trans-default;
+
+  @include hover {
+    background-color: rgb(252 252 252 / 30%);
+    border-color: $basic-extra-light;
+  }
+
+  &:focus-visible {
+    background-color: rgb(252 252 252 / 30%);
+    outline: 2px solid $basic-extra-dark;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+}
+
+.pagination__button--active {
+  background-color: $basic-extra-light;
+  cursor: default;
+  pointer-events: none;
+}
+
+.pagination__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.pagination__icon--prev {
+  transform: rotate(180deg);
+}

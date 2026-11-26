@@ -1,4 +1,6 @@
 import logo from '@/assets/logo.svg';
+import { Button } from '@/components/Button';
+import { Icon } from '@/components/Icon';
 import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
 
 import styles from './Header.module.scss';
@@ -42,6 +44,7 @@ function Header(): HTMLElement {
     textContent: 'Каталог',
     attributes: {
       href: getPageUrl('catalog'),
+      'data-nav': 'catalog',
     },
   });
 
@@ -58,9 +61,28 @@ function Header(): HTMLElement {
     },
   });
 
+  const cartButton = Button({
+    className: styles.header__cart,
+    variant: 'custom',
+    attributes: {
+      'data-header': 'cart',
+    },
+    children: [
+      Icon({ name: 'cart-small' }),
+      createElement('span', { textContent: 'Пусто', className: styles.header__cartText }),
+    ],
+  });
+
+  cartButton.hidden = true;
+
+  const actions = createElement('div', {
+    className: styles.header__actions,
+    children: [phone, cartButton],
+  });
+
   const headerContainer = createElement('div', {
     className: 'container',
-    children: [nav, phone],
+    children: [nav, actions],
   });
 
   return createElement('header', {

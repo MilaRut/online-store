@@ -16,9 +16,24 @@
   margin-right: 16px;
 }
 
+a:has(.header__logo) {
+  transition: opacity $trans-default;
+
+  @include hover {
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $basic-extra-dark;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+}
+
 .header__nav {
   display: flex;
   align-items: center;
+  gap: 16px;
 }
 
 .header__link {
@@ -28,8 +43,72 @@
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
+  border-radius: 26px;
+  transition: background-color $trans-default;
+
+  &:not(:global(.current)) {
+    @include hover {
+      background-color: rgba($basic-extra-light, 0.5);
+    }
+  }
+
+  &:focus-visible {
+    background-color: rgba($basic-extra-light, 0.5);
+    outline: 2px solid $basic-extra-dark;
+  }
+}
+
+:global(.current) {
+  color: $basic-extra-light;
+  background-color: $special-bright;
+
+  &:focus-visible {
+    background-color: $special-bright;
+  }
 }
 
 .header__phone {
   @include font($ff-base, 700, $fz-default, 1.25);
+
+  transition: opacity $trans-default;
+
+  @include hover {
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $basic-extra-dark;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header__cart {
+  background-color: rgba($basic-extra-light, 0.3);
+  gap: 6px;
+  padding: 6px 16px;
+  transition: background-color $trans-default;
+
+  @include hover {
+    background-color: rgba($basic-extra-light, 0.5);
+  }
+
+  &:focus-visible {
+    background-color: rgba($basic-extra-light, 0.5);
+    outline: 2px solid $basic-extra-dark;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.header__cartText {
+  @include font($ff-base, 400, 14px, 1.43);
 }

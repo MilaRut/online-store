@@ -6,6 +6,7 @@
     "types": ["vite/client"],
     "skipLibCheck": true,
     "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
     "verbatimModuleSyntax": true,
     "strict": true,
     "noUnusedLocals": true,

@@ -1,4 +1,4 @@
-import { getPathname } from '@/utils';
+import { getPathname, updateHeader } from '@/utils';
 
 import { routes } from './routes';
 
@@ -28,6 +28,7 @@ function updatePage(
 
   header.hidden = route === routes['*'];
   footer.hidden = route === routes['*'];
+  updateHeader(header, pathname);
 
   document.title = route.title;
   route.page(container);

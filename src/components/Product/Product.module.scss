@@ -1,0 +1,77 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 327px;
+  background-color: $basic-extra-light;
+  margin-top: 51px;
+  padding: 0 40px 24px;
+  border-radius: 8px;
+}
+
+.product__image {
+  margin-top: -51px;
+  margin-bottom: 16px;
+  width: 168px;
+  height: 168px;
+}
+
+.product__title {
+  @include font($ff-base, 700, 20px, 1.2);
+
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.product__descr {
+  @include font($ff-base, 400, $fz-default, 1.38);
+
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.product__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: auto;
+}
+
+.product__price {
+  @include font($ff-base, 700, 20px, 1.2);
+}
+
+.product__button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  background-color: $special-extra-bright;
+  border: 2px solid $special-extra-bright;
+  transition:
+    background-color $trans-default,
+    color $trans-default;
+  color: $basic-extra-light;
+
+  @include hover {
+    background-color: $color-transparent;
+    color: $basic-extra-dark;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-color: $basic-extra-dark;
+  }
+
+  &:disabled {
+    background-color: $basic-neutral;
+    border-color: $basic-neutral;
+    color: $basic-dark;
+    opacity: 1;
+  }
+}

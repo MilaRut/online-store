@@ -1,0 +1,77 @@
+import { Button } from '@/components/Button';
+import { Icon } from '@/components/Icon';
+import type { ProductData } from '@/types';
+import { createElement, resolveProductImage, formatPrice } from '@/utils';
+
+import styles from '@/components/Product/Product.module.scss';
+
+type ProductOptions = {
+  data: ProductData;
+  className?: string;
+  addButtonDisabled?: boolean;
+  onAddToCart?: (product: ProductData) => void;
+};
+
+function Product({
+  data,
+  className,
+  addButtonDisabled = false,
+  onAddToCart,
+}: ProductOptions): HTMLElement {
+  const productId = String(data.id);
+
+  const image = createElement('img', {
+    className: styles.product__image,
+    attributes: {
+      src: resolveProductImage(data.image),
+      alt: data.name,
+      width: '168',
+      height: '168',
+      loading: 'lazy',
+      decoding: 'async',
+    },
+  });
+
+  const title = createElement('h3', {
+    className: styles.product__title,
+    textContent: data.name,
+  });
+
+  const description = createElement('p', {
+    className: styles.product__descr,
+    textContent: data.description,
+  });
+
+  const price = createElement('p', {
+    className: styles.product__price,
+    textContent: formatPrice(data.price),
+  });
+
+  const addBtn = Button({
+    className: styles.product__button,
+    variant: 'custom',
+    disabled: addButtonDisabled,
+    attributes: {
+      'data-id': productId,
+      'aria-label': `Добавить «${data.name}» в корзину`,
+    },
+    children: [Icon({ name: 'cart-add' })],
+    onClick: onAddToCart ? () => onAddToCart(data) : undefined,
+  });
+
+  const cardFooter = createElement('div', {
+    className: styles.product__footer,
+    children: [price, addBtn],
+  });
+
+  return createElement('div', {
+    className: [styles.product, className].filter(Boolean).join(' '),
+    attributes: {
+      'data-id': productId,
+    },
+    children: [image, title, description, cardFooter],
+  });
+}
+
+export { Product };
+export type { ProductOptions };

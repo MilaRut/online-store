@@ -1,0 +1,662 @@
+{
+  "filters": {
+    "sort": ["по популярности", "по цене", "по названию"],
+    "price_range": {
+      "min": 100,
+      "max": 500
+    },
+    "fat_groups": ["0%", "до 10%", "до 30%", "выше 30%"],
+    "filling_categories": ["шоколадные", "сахарные посыпки", "фрукты", "сиропы", "джемы"]
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Малинка",
+      "description": "Сливочное мороженое с малиновым джемом",
+      "price": 310,
+      "rating": 4.8,
+      "reviews_count": 1840,
+      "fat_percent": 12,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "джемы",
+          "name": "малиновый джем"
+        }
+      ],
+      "image": "img/01.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Фисташка",
+      "description": "Фисташковый пломбир с кусочками шоколада",
+      "price": 340,
+      "rating": 4.9,
+      "reviews_count": 1320,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "шоколадные",
+          "name": "кусочки шоколада"
+        }
+      ],
+      "image": "img/02.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Черника",
+      "description": "Крем-брюле с черничным джемом",
+      "price": 330,
+      "rating": 4.7,
+      "reviews_count": 980,
+      "fat_percent": 14,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "джемы",
+          "name": "черничный джем"
+        }
+      ],
+      "image": "img/03.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Бабл-гам",
+      "description": "Ванильный пломбир со сладкой посыпкой",
+      "price": 320,
+      "rating": 4.6,
+      "reviews_count": 1150,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сахарные посыпки",
+          "name": "цветная сахарная посыпка"
+        }
+      ],
+      "image": "img/04.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Ежевика",
+      "description": "Сливочное мороженое с ежевичным джемом",
+      "price": 330,
+      "rating": 4.5,
+      "reviews_count": 610,
+      "fat_percent": 12,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "джемы",
+          "name": "ежевичный джем"
+        }
+      ],
+      "image": "img/05.jpg"
+    },
+    {
+      "id": 6,
+      "name": "Банан",
+      "description": "Сливочный пломбир с банановым вкусом",
+      "price": 340,
+      "rating": 4.4,
+      "reviews_count": 540,
+      "fat_percent": 14,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "кусочки банана"
+        }
+      ],
+      "image": "img/06.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Шоколадка",
+      "description": "Классический шоколадный пломбир",
+      "price": 270,
+      "rating": 4.9,
+      "reviews_count": 2100,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "шоколадные",
+          "name": "шоколадная крошка"
+        }
+      ],
+      "image": "img/07.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Клубничка",
+      "description": "Сливочный пломбир с клубничным вкусом",
+      "price": 300,
+      "rating": 4.7,
+      "reviews_count": 1470,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "кусочки клубники"
+        }
+      ],
+      "image": "img/08.jpg"
+    },
+    {
+      "id": 9,
+      "name": "Лимон",
+      "description": "Освежающий лимонный сорбет",
+      "price": 310,
+      "rating": 4.3,
+      "reviews_count": 420,
+      "fat_percent": 0,
+      "fat_group": "0%",
+      "fillings": [],
+      "image": "img/09.jpg"
+    },
+    {
+      "id": 10,
+      "name": "Ментол",
+      "description": "Сливочный пломбир с ментоловым сиропом",
+      "price": 320,
+      "rating": 4.2,
+      "reviews_count": 380,
+      "fat_percent": 14,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "ментоловый сироп"
+        }
+      ],
+      "image": "img/10.jpg"
+    },
+    {
+      "id": 11,
+      "name": "Орешек",
+      "description": "Фисташковый пломбир с шоколадным сиропом",
+      "price": 360,
+      "rating": 4.8,
+      "reviews_count": 1260,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "шоколадный сироп"
+        }
+      ],
+      "image": "img/11.jpg"
+    },
+    {
+      "id": 12,
+      "name": "Крем-брюле",
+      "description": "Классическое крем-брюле",
+      "price": 280,
+      "rating": 4.6,
+      "reviews_count": 890,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [],
+      "image": "img/12.jpg"
+    },
+    {
+      "id": 13,
+      "name": "Манго-маракуйя",
+      "description": "Фруктовый сорбет с кусочками манго",
+      "price": 350,
+      "rating": 4.5,
+      "reviews_count": 560,
+      "fat_percent": 0,
+      "fat_group": "0%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "кусочки манго"
+        }
+      ],
+      "image": "img/13.jpg"
+    },
+    {
+      "id": 14,
+      "name": "Кокос",
+      "description": "Нежный кокосовый пломбир с кокосовой стружкой",
+      "price": 330,
+      "rating": 4.6,
+      "reviews_count": 720,
+      "fat_percent": 16,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "кокосовая стружка"
+        }
+      ],
+      "image": "img/14.jpg"
+    },
+    {
+      "id": 15,
+      "name": "Карамельный взрыв",
+      "description": "Сливочное мороженое с солёной карамелью и шоколадными шариками",
+      "price": 350,
+      "rating": 4.7,
+      "reviews_count": 1010,
+      "fat_percent": 18,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "солёная карамель"
+        },
+        {
+          "category": "шоколадные",
+          "name": "шоколадные шарики"
+        }
+      ],
+      "image": "img/15.jpg"
+    },
+    {
+      "id": 16,
+      "name": "Тирамису",
+      "description": "Маскарпоне-мороженое с кофейным сиропом и какао",
+      "price": 370,
+      "rating": 4.6,
+      "reviews_count": 640,
+      "fat_percent": 22,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "кофейный сироп"
+        },
+        {
+          "category": "шоколадные",
+          "name": "какао-крошка"
+        }
+      ],
+      "image": "img/16.jpg"
+    },
+    {
+      "id": 17,
+      "name": "Вишня в шоколаде",
+      "description": "Сливочное мороженое с вишнёвым джемом и шоколадной стружкой",
+      "price": 345,
+      "rating": 4.8,
+      "reviews_count": 1190,
+      "fat_percent": 14,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "джемы",
+          "name": "вишнёвый джем"
+        },
+        {
+          "category": "шоколадные",
+          "name": "шоколадная стружка"
+        }
+      ],
+      "image": "img/17.jpg"
+    },
+    {
+      "id": 18,
+      "name": "Мятный шоколад",
+      "description": "Мятный пломбир с кусочками тёмного шоколада",
+      "price": 335,
+      "rating": 4.5,
+      "reviews_count": 700,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "шоколадные",
+          "name": "кусочки тёмного шоколада"
+        }
+      ],
+      "image": "img/18.jpg"
+    },
+    {
+      "id": 19,
+      "name": "Арахисовая паста",
+      "description": "Сливочное мороженое с арахисовой пастой и карамельным сиропом",
+      "price": 360,
+      "rating": 4.4,
+      "reviews_count": 530,
+      "fat_percent": 17,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "карамельный сироп"
+        },
+        {
+          "category": "шоколадные",
+          "name": "кусочки молочного шоколада"
+        }
+      ],
+      "image": "img/19.jpg"
+    },
+    {
+      "id": 20,
+      "name": "Персик",
+      "description": "Йогуртовое мороженое с персиковым джемом",
+      "price": 300,
+      "rating": 4.2,
+      "reviews_count": 340,
+      "fat_percent": 6,
+      "fat_group": "до 10%",
+      "fillings": [
+        {
+          "category": "джемы",
+          "name": "персиковый джем"
+        }
+      ],
+      "image": "img/20.jpg"
+    },
+    {
+      "id": 21,
+      "name": "Йогурт-ягоды",
+      "description": "Лёгкое йогуртовое мороженое со свежими ягодами и ягодным джемом",
+      "price": 290,
+      "rating": 4.3,
+      "reviews_count": 450,
+      "fat_percent": 3.5,
+      "fat_group": "до 10%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "малина"
+        },
+        {
+          "category": "фрукты",
+          "name": "черника"
+        },
+        {
+          "category": "джемы",
+          "name": "ягодный джем"
+        }
+      ],
+      "image": "img/21.jpg"
+    },
+    {
+      "id": 22,
+      "name": "Эскимо",
+      "description": "Ванильный пломбир в шоколадной глазури",
+      "price": 260,
+      "rating": 4.5,
+      "reviews_count": 1380,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "шоколадные",
+          "name": "шоколадная глазурь"
+        }
+      ],
+      "image": "img/22.jpg"
+    },
+    {
+      "id": 23,
+      "name": "Матча",
+      "description": "Мороженое с зелёным чаем матча и белым шоколадом",
+      "price": 355,
+      "rating": 4.4,
+      "reviews_count": 410,
+      "fat_percent": 12,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "шоколадные",
+          "name": "белый шоколад"
+        }
+      ],
+      "image": "img/23.jpg"
+    },
+    {
+      "id": 24,
+      "name": "Кофе глясе",
+      "description": "Кофейный пломбир с кофейным сиропом",
+      "price": 310,
+      "rating": 4.6,
+      "reviews_count": 980,
+      "fat_percent": 14,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "кофейный сироп"
+        }
+      ],
+      "image": "img/24.jpg"
+    },
+    {
+      "id": 25,
+      "name": "Ананас",
+      "description": "Освежающий ананасовый сорбет с кусочками ананаса",
+      "price": 320,
+      "rating": 4.1,
+      "reviews_count": 260,
+      "fat_percent": 0,
+      "fat_group": "0%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "кусочки ананаса"
+        }
+      ],
+      "image": "img/25.jpg"
+    },
+    {
+      "id": 26,
+      "name": "Арбузный сорбет",
+      "description": "Лёгкий сорбет из спелого арбуза",
+      "price": 280,
+      "rating": 4.0,
+      "reviews_count": 240,
+      "fat_percent": 0,
+      "fat_group": "0%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "кусочки арбуза"
+        }
+      ],
+      "image": "img/26.jpg"
+    },
+    {
+      "id": 27,
+      "name": "Радужное конфетти",
+      "description": "Сливочное мороженое с разноцветной посыпкой и клубничным сиропом",
+      "price": 330,
+      "rating": 4.7,
+      "reviews_count": 860,
+      "fat_percent": 13,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сахарные посыпки",
+          "name": "разноцветное конфетти"
+        },
+        {
+          "category": "сиропы",
+          "name": "клубничный сироп"
+        }
+      ],
+      "image": "img/27.jpg"
+    },
+    {
+      "id": 28,
+      "name": "Печенье и сливки",
+      "description": "Сливочное мороженое с кусочками шоколадного печенья",
+      "price": 340,
+      "rating": 4.8,
+      "reviews_count": 1230,
+      "fat_percent": 16,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "шоколадные",
+          "name": "крошка шоколадного печенья"
+        }
+      ],
+      "image": "img/28.jpg"
+    },
+    {
+      "id": 29,
+      "name": "Ванильный пломбир",
+      "description": "Классический ванильный пломбир на натуральных сливках",
+      "price": 250,
+      "rating": 4.9,
+      "reviews_count": 2400,
+      "fat_percent": 15,
+      "fat_group": "до 30%",
+      "fillings": [],
+      "image": "img/29.jpg"
+    },
+    {
+      "id": 30,
+      "name": "Горький шоколад",
+      "description": "Насыщенное мороженое из тёмного шоколада 70%",
+      "price": 380,
+      "rating": 4.5,
+      "reviews_count": 590,
+      "fat_percent": 18,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "шоколадные",
+          "name": "тёмный шоколад"
+        },
+        {
+          "category": "шоколадные",
+          "name": "какао-нибсы"
+        }
+      ],
+      "image": "img/30.jpg"
+    },
+    {
+      "id": 31,
+      "name": "Тропический микс",
+      "description": "Сорбет из манго, ананаса и киви",
+      "price": 340,
+      "rating": 4.2,
+      "reviews_count": 300,
+      "fat_percent": 0,
+      "fat_group": "0%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "манго"
+        },
+        {
+          "category": "фрукты",
+          "name": "ананас"
+        },
+        {
+          "category": "фрукты",
+          "name": "киви"
+        }
+      ],
+      "image": "img/31.jpg"
+    },
+    {
+      "id": 32,
+      "name": "Лесной орех",
+      "description": "Пломбир с фундуком, ореховой крошкой и шоколадным сиропом",
+      "price": 390,
+      "rating": 4.7,
+      "reviews_count": 670,
+      "fat_percent": 20,
+      "fat_group": "до 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "шоколадный сироп"
+        },
+        {
+          "category": "шоколадные",
+          "name": "шоколадная крошка"
+        }
+      ],
+      "image": "img/32.jpg"
+    },
+    {
+      "id": 33,
+      "name": "Облепиха",
+      "description": "Сливочное мороженое с облепиховым джемом",
+      "price": 315,
+      "rating": 4.1,
+      "reviews_count": 220,
+      "fat_percent": 9,
+      "fat_group": "до 10%",
+      "fillings": [
+        {
+          "category": "джемы",
+          "name": "облепиховый джем"
+        }
+      ],
+      "image": "img/33.jpg"
+    },
+    {
+      "id": 34,
+      "name": "Золотой крем",
+      "description": "Премиальное крем-брюле на сливках 33% с карамельным сиропом",
+      "price": 480,
+      "rating": 4.8,
+      "reviews_count": 310,
+      "fat_percent": 33,
+      "fat_group": "выше 30%",
+      "fillings": [
+        {
+          "category": "сиропы",
+          "name": "карамельный сироп"
+        }
+      ],
+      "image": "img/34.jpg"
+    },
+    {
+      "id": 35,
+      "name": "Маскарпоне с клубникой",
+      "description": "Нежное маскарпоне-мороженое с клубникой и клубничным джемом",
+      "price": 450,
+      "rating": 4.6,
+      "reviews_count": 480,
+      "fat_percent": 32,
+      "fat_group": "выше 30%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "свежая клубника"
+        },
+        {
+          "category": "джемы",
+          "name": "клубничный джем"
+        }
+      ],
+      "image": "img/35.jpg"
+    },
+    {
+      "id": 36,
+      "name": "Ягодный лёд",
+      "description": "Фруктовый лёд на натуральном соке с ягодами",
+      "price": 190,
+      "rating": 3.9,
+      "reviews_count": 130,
+      "fat_percent": 0,
+      "fat_group": "0%",
+      "fillings": [
+        {
+          "category": "фрукты",
+          "name": "смородина"
+        },
+        {
+          "category": "фрукты",
+          "name": "малина"
+        }
+      ],
+      "image": "img/36.jpg"
+    }
+  ]
+}
