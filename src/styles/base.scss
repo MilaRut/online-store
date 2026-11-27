@@ -68,3 +68,10 @@ main {
     padding: 0 98px;
   }
 }
+
+.control-label {
+  @include font($ff-base, 400, 14px, 1.29);
+
+  margin-bottom: 8px;
+  padding-left: 16px;
+}

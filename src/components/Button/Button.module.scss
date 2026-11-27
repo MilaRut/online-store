@@ -77,6 +77,12 @@
   }
 }
 
+.button--s {
+  @include font($ff-base, 700, 14px, 1.43);
+
+  padding: 8px 54px;
+}
+
 .button--m {
   @include font($ff-base, 700, $fz-default, 1.25);
 
@@ -84,8 +90,7 @@
 }
 
 .button--l {
-  @include font($ff-base, 700, 18px, 1.33);
+  @include font($ff-base, 700, 18px, 1.22);
 
-  padding: 12px 28px;
-  border-radius: 30px;
+  padding: 12px 32px;
 }

@@ -3,7 +3,7 @@ import { createElement } from '@/utils';
 import styles from './Button.module.scss';
 
 type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'custom';
-type ButtonSize = 'm' | 'l';
+type ButtonSize = 's' | 'm' | 'l';
 
 type BaseOptions = {
   variant?: ButtonVariant;

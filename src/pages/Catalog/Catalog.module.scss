@@ -9,6 +9,14 @@
 
 .catalog__filters {
   margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.catalog__fieldset {
+  display: flex;
+  gap: 24px;
 }
 
 .catalog__list {

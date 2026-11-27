@@ -1,0 +1,78 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.select {
+  appearance: base-select;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 196px;
+  padding: 8px 16px;
+  background-color: rgba($basic-extra-light, 0.3);
+  border: none;
+  box-shadow: 0 0 0 2px rgba($basic-extra-light, 0.3);
+  border-radius: 20px;
+  color: $basic-extra-dark;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition:
+    background-color $trans-default,
+    box-shadow $trans-default;
+
+  @include hover {
+    background-color: rgba($basic-extra-light, 0.5);
+    box-shadow: 0 0 0 2px rgba($basic-extra-light, 0.5);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px $basic-extra-light;
+  }
+
+  &:active {
+    background-color: rgba($basic-extra-light, 0.3);
+    box-shadow: 0 0 0 2px $basic-extra-light;
+  }
+}
+
+.select::picker(select) {
+  appearance: base-select;
+  background-color: $basic-extra-light;
+  border: none;
+  border-radius: 20px;
+  margin-top: 6px;
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 50%);
+}
+
+.select option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color $trans-default;
+}
+
+.select option:hover,
+.select option:focus {
+  background-color: rgba($special-bright, 0.3);
+  outline: none;
+}
+
+.select option:checked {
+  background-color: $special-bright;
+  color: $basic-extra-light;
+}
+
+.select::picker-icon {
+  content: url('/__spritemap#sprite-select-arrow-view');
+  width: 16px;
+  height: 16px;
+  transition: transform $trans-default;
+}
+
+.select:open::picker-icon {
+  transform: scale(1, -1);
+}
