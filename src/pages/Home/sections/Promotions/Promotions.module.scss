@@ -1,0 +1,103 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.promotions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 56px;
+}
+
+.promotions__title {
+  @include font($ff-base, 700, 24px, 30px);
+
+  max-width: 443px;
+  text-align: center;
+}
+
+.promotions__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  width: 100%;
+  max-width: 870px;
+  margin-inline: auto;
+
+  @include vp-1280 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+}
+
+.promotions__item {
+  display: flex;
+  min-width: 0;
+  padding: 40px;
+  overflow: hidden;
+  background-color: $special-neutral;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+}
+
+.promotions__item--raspberry {
+  background-image: url('../../../../assets/raspberry.webp');
+  background-position: right 8px bottom;
+  background-size: clamp(56.32px, calc(56.32px + (100vw - 375px) * 124.68 / 393), 181px);
+}
+
+.promotions__item--marshmallow {
+  background-image: url('../../../../assets/marshmallow.webp');
+  background-position: right bottom;
+  background-size: clamp(71.68px, calc(71.68px + (100vw - 375px) * 160.32 / 393), 232px);
+}
+
+.promotions__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  max-width: 321px;
+
+  @include vp-1280 {
+    max-width: clamp(289px, calc(20vw + 33px), 321px);
+  }
+}
+
+@include vp-768 {
+  .promotions__item--raspberry {
+    background-position: right 15px bottom;
+    background-size: 181px auto;
+  }
+
+  .promotions__item--marshmallow {
+    background-size: 232px auto;
+  }
+}
+
+.promotions__item--marshmallow .promotions__content {
+  max-width: 281px;
+
+  @include vp-1280 {
+    max-width: clamp(253px, calc(17.5vw + 29px), 281px);
+  }
+}
+
+.promotions__itemTitle {
+  @include font($ff-base, 700, 24px, 30px);
+
+  color: $basic-extra-dark;
+}
+
+.promotions__description {
+  @include font($ff-base, 400, 16px, 22px);
+
+  max-width: 321px;
+  margin-bottom: 16px;
+  color: $basic-extra-dark;
+}
+
+.promotions__button {
+  align-self: flex-start;
+}
