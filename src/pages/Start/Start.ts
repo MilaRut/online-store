@@ -29,6 +29,7 @@ function Start(container: HTMLElement): void {
     as: 'a',
     href: getPageUrl('home'),
     variant: 'primary',
+    size: 'm',
     textContent: 'Перейти в приложение',
     className: styles.hero__btn,
   });
