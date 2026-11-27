@@ -14,9 +14,39 @@
   gap: 16px;
 }
 
-.catalog__fieldset {
+.catalog__filtersRow {
   display: flex;
+  align-items: flex-end;
   gap: 24px;
+}
+
+.catalog__submitBtn {
+  height: 36px;
+}
+
+.catalog__resetBtn {
+  padding: 12px;
+  font-weight: 400;
+  opacity: 0.6;
+  transition: opacity $trans-default;
+  display: none;
+
+  &:global(.is-active) {
+    display: inline-flex;
+  }
+
+  @include hover {
+    opacity: 0.8;
+  }
+
+  &:focus-visible:not(:disabled),
+  &:active:not(:disabled) {
+    opacity: 1;
+    background-color: $color-transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+  }
 }
 
 .catalog__list {
