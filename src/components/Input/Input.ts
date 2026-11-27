@@ -59,4 +59,4 @@ function Input(options: InputOptions = {}): HTMLElement {
 }
 
 export { Input };
-export type { InputOptions, InputTypes };
+export type { InputOptions, InputTypes, InputEvents };
