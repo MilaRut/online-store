@@ -68,6 +68,11 @@
     border-color: $basic-extra-dark;
   }
 
+  &:active:not(:disabled) {
+    box-shadow: none;
+    border-color: $basic-extra-dark;
+  }
+
   &:disabled {
     background-color: $basic-neutral;
     border-color: $basic-neutral;
