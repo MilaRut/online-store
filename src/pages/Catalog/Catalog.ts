@@ -1,5 +1,8 @@
+import { Button } from '@/components/Button';
 import { Pagination } from '@/components/Pagination';
 import { Product } from '@/components/Product';
+import { Range } from '@/components/Range';
+import { Select } from '@/components/Select';
 import catalog from '@/data/catalog.json';
 import type { ProductData } from '@/types';
 import { createElement } from '@/utils';
@@ -8,15 +11,40 @@ import styles from './Catalog.module.scss';
 
 const PRODUCTS_PER_PAGE = 12;
 
+function applyFilters() {
+  console.log('filters applied');
+}
+
 function Catalog(container: HTMLElement): void {
   const heading = createElement('h1', {
     className: styles.catalog__title,
     textContent: 'Каталог',
   });
 
+  const range = Range();
+
+  const filtersRow1 = createElement('div', {
+    className: styles.catalog__fieldset,
+    children: [Select(), range],
+  });
+
+  const submitButton = Button({
+    as: 'button',
+    variant: 'tertiary',
+    size: 's',
+    textContent: 'Применить',
+    onClick: applyFilters,
+  });
+
+  const filtersRow2 = createElement('div', {
+    className: styles.catalog__fieldset,
+    // children: [Checkboxes(), submitButton],
+    children: [submitButton],
+  });
+
   const filters = createElement('div', {
     className: styles.catalog__filters,
-    textContent: 'Фильтры',
+    children: [filtersRow1, filtersRow2],
   });
 
   const products: ProductData[] = catalog.products;

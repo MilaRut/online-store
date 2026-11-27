@@ -1,0 +1,79 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.range {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 196px;
+}
+
+.range__legend {
+  padding-left: 16px;
+}
+
+.range__legend span {
+  @include font($ff-base, 400, 14px, 1.33);
+}
+
+.range__wrapper {
+  padding: 18px 16px;
+  background: rgba($basic-extra-light, 0.3);
+  border-radius: 20px;
+}
+
+.range__minOutput,
+.range__maxOutput {
+  color: black;
+}
+
+.range__progress {
+  height: 2px;
+  top: 0;
+  left: 0;
+  right: 15%;
+  position: absolute;
+  border-radius: 5px;
+  background: $basic-dark;
+}
+
+.range__slider {
+  height: 2px;
+  position: relative;
+  background: rgba($basic-dark, 0.3);
+}
+
+.range__inputs {
+  position: relative;
+}
+
+input[type='range'] {
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  top: -3px;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 6px solid $basic-extra-dark;
+  background: $basic-extra-light;
+  pointer-events: auto;
+  appearance: none;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: $basic-extra-dark;
+  pointer-events: auto;
+  appearance: none;
+}
