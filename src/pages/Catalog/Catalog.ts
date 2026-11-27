@@ -10,17 +10,25 @@ import { createElement } from '@/utils';
 
 import styles from './Catalog.module.scss';
 
-const PRODUCTS_PER_PAGE = 12;
 const products: ProductData[] = catalog.products;
 const filters: FiltersData = catalog.filters;
-const totalPages = Math.ceil(products.length / PRODUCTS_PER_PAGE);
-let currentPage = 1;
 
 function Catalog(container: HTMLElement): void {
+  const mql = window.matchMedia('(max-width: 768px)');
+  let productsPerPage = getProductsPerPage();
+  let currentPage = 1;
+  let totalPages = Math.ceil(products.length / productsPerPage);
+
+  function getProductsPerPage() {
+    return mql.matches ? 6 : 12;
+  }
+
   const heading = createElement('h1', {
     className: styles.catalog__title,
     textContent: 'Каталог',
   });
+
+  const select = Select({ options: filters.sort });
 
   const range = Range(filters.price_range);
 
@@ -40,7 +48,7 @@ function Catalog(container: HTMLElement): void {
 
   const filtersRow1 = createElement('div', {
     className: styles.catalog__filtersRow,
-    children: [Select(), range, radioButtons],
+    children: [select, range, radioButtons],
   });
 
   const submitButton = Button({
@@ -79,9 +87,12 @@ function Catalog(container: HTMLElement): void {
 
   const renderPage = (page: number): void => {
     currentPage = page;
+    totalPages = Math.ceil(products.length / productsPerPage);
 
-    const startIndex = (page - 1) * PRODUCTS_PER_PAGE;
-    const pageProducts = products.slice(startIndex, startIndex + PRODUCTS_PER_PAGE);
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const startIndex = (currentPage - 1) * productsPerPage;
+    const pageProducts = products.slice(startIndex, startIndex + productsPerPage);
 
     catalogList.replaceChildren(...pageProducts.map((product) => Product({ data: product })));
 
@@ -106,6 +117,13 @@ function Catalog(container: HTMLElement): void {
 
   container.replaceChildren(pageContainer);
 
+  function onMqlChange(): void {
+    const next = getProductsPerPage();
+    if (next === productsPerPage) return;
+    productsPerPage = next;
+    renderPage(1);
+  }
+
   function applyFilters(): void {
     console.log('filters applied');
     resetButton.classList.add('is-active');
@@ -115,6 +133,8 @@ function Catalog(container: HTMLElement): void {
     console.log('filters reseted');
     resetButton.classList.remove('is-active');
   }
+
+  mql.addEventListener('change', onMqlChange);
 }
 
 export { Catalog };

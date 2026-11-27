@@ -57,6 +57,32 @@ input[type='range'] {
   pointer-events: none;
   appearance: none;
   cursor: grab;
+
+  @include hover {
+    &::-webkit-slider-thumb {
+      border-color: $basic-extra-light;
+      background-color: $basic-extra-dark;
+    }
+
+    &::-moz-range-thumb {
+      background-color: $basic-extra-light;
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      border-color: $basic-extra-light;
+      background-color: $basic-extra-dark;
+      box-shadow: 0 0 0 1px $basic-extra-dark;
+    }
+
+    &::-moz-range-thumb {
+      background-color: $basic-extra-light;
+      box-shadow: 0 0 0 1px $basic-extra-dark;
+    }
+  }
 }
 
 input[type='range']::-webkit-slider-thumb {
@@ -64,9 +90,12 @@ input[type='range']::-webkit-slider-thumb {
   height: 16px;
   border-radius: 50%;
   border: 6px solid $basic-extra-dark;
-  background: $basic-extra-light;
+  background-color: $basic-extra-light;
   pointer-events: auto;
   appearance: none;
+  transition:
+    border-color $trans-default,
+    background-color $trans-default;
 }
 
 input[type='range']::-moz-range-thumb {
@@ -74,7 +103,8 @@ input[type='range']::-moz-range-thumb {
   height: 16px;
   border-radius: 50%;
   border: none;
-  background: $basic-extra-dark;
+  background-color: $basic-extra-dark;
   pointer-events: auto;
   appearance: none;
+  transition: background-color $trans-default;
 }

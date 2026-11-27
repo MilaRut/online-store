@@ -84,4 +84,10 @@
       filter: invert(1);
     }
   }
+
+  &:has(input:focus-visible) {
+    &::before {
+      border-color: $basic-extra-light;
+    }
+  }
 }

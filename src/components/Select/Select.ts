@@ -2,48 +2,43 @@ import { createElement } from '@/utils';
 
 import styles from './Select.module.scss';
 
-function Select(): HTMLElement {
-  const label = createElement('p', {
+type SelectOptions = {
+  options: string[];
+  label?: string;
+  name?: string;
+  id?: string;
+  className?: string;
+};
+
+function Select({
+  options,
+  label = 'Сортировка:',
+  name = 'sort',
+  id = 'sort-picker',
+  className,
+}: SelectOptions): HTMLElement {
+  const labelElement = createElement('p', {
     className: 'control-label',
-    textContent: 'Сортировка:',
+    textContent: label,
   });
 
-  const selectOptionsData = [
-    {
-      label: 'по популярности',
-      value: 'rating',
-    },
-    {
-      label: 'сначала дешевые',
-      value: 'asc',
-    },
-    {
-      label: 'сначала дорогие',
-      value: 'desc',
-    },
-  ];
-
   const select = createElement('select', {
-    className: styles.select,
-    attributes: {
-      name: 'role',
-      id: 'role-picker',
-    },
-    children: selectOptionsData.map((item) =>
+    className: [styles.select, className].filter(Boolean).join(' ') || undefined,
+    attributes: { name, id },
+    children: options.map((option) =>
       createElement('option', {
         className: styles.select__option,
-        attributes: {
-          value: item.value,
-        },
-        textContent: item.label,
+        attributes: { value: option },
+        textContent: option,
       }),
     ),
   });
 
   return createElement('div', {
     className: 'control',
-    children: [label, select],
+    children: [labelElement, select],
   });
 }
 
 export { Select };
+export type { SelectOptions };
