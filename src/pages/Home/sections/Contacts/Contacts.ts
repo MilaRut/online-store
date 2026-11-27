@@ -1,9 +1,12 @@
 import { Button } from '@/components/Button';
+import { Feedback } from '@/components/Feedback';
 import { createElement } from '@/utils';
 
 import styles from './Contacts.module.scss';
 
 function Contacts(): HTMLElement {
+  const feedback = Feedback();
+
   const content = createElement('div', {
     className: styles.contacts__content,
     children: [
@@ -20,6 +23,7 @@ function Contacts(): HTMLElement {
           }),
         ],
       }),
+
       createElement('div', {
         className: styles.contacts__phone,
         children: [
@@ -44,7 +48,7 @@ function Contacts(): HTMLElement {
         variant: 'secondary',
         size: 'm',
         textContent: 'Форма обратной связи',
-        className: styles.contacts__button,
+        onClick: () => feedback.showModal(),
       }),
     ],
   });
@@ -56,7 +60,7 @@ function Contacts(): HTMLElement {
 
   return createElement('section', {
     className: styles.contacts,
-    children: [background],
+    children: [background, feedback],
   });
 }
 
