@@ -22,6 +22,8 @@ function Catalog(container: HTMLElement): void {
     textContent: 'Каталог',
   });
 
+  const select = Select({ options: filters.sort });
+
   const range = Range(filters.price_range);
 
   const radioButtons = Fieldset({
@@ -40,7 +42,7 @@ function Catalog(container: HTMLElement): void {
 
   const filtersRow1 = createElement('div', {
     className: styles.catalog__filtersRow,
-    children: [Select(), range, radioButtons],
+    children: [select, range, radioButtons],
   });
 
   const submitButton = Button({
