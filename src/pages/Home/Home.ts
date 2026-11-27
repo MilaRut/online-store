@@ -1,6 +1,7 @@
 import { createElement } from '@/utils';
 
 import { Hero } from './sections/Hero';
+import { Promotions } from './sections/Promotions';
 
 function Home(container: HTMLElement): void {
   const aboutSection = createElement('section', {
@@ -31,7 +32,12 @@ function Home(container: HTMLElement): void {
     ],
   });
 
-  container.replaceChildren(Hero(), aboutSection, deliverySection);
+  const mainContainer = createElement('div', {
+    className: 'container',
+    children: [Hero(), Promotions(), aboutSection, deliverySection],
+  });
+
+  container.replaceChildren(mainContainer);
 }
 
 export { Home };

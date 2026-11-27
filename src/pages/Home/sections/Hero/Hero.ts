@@ -323,14 +323,9 @@ function Hero(): HTMLElement {
     children: [SocialLinks()],
   });
 
-  const heroContainer = createElement('div', {
-    className: 'container',
-    children: [heroMain, heroBottom],
-  });
-
   const heroSection = createElement('section', {
     className: styles.hero,
-    children: [heroContainer],
+    children: [heroMain, heroBottom],
   });
 
   window.requestAnimationFrame(() => {
