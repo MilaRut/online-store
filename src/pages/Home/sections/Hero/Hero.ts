@@ -29,6 +29,7 @@ function Hero(): HTMLElement {
       }),
       Button({
         variant: 'primary',
+        size: 'm',
         textContent: 'Заказать',
         className: styles.hero__button,
       }),

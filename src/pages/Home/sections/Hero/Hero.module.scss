@@ -50,7 +50,6 @@ $slide-shift: 70px;
 
 .hero__button {
   align-self: center;
-  min-width: 139px;
 
   @include vp-1280 {
     align-self: flex-start;

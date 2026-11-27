@@ -49,6 +49,10 @@ main {
   flex-grow: 1;
 }
 
+main section + section {
+  margin-top: 80px;
+}
+
 .container {
   position: relative;
   width: 100%;
