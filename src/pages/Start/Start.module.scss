@@ -1,13 +1,6 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
-.hero,
-.features,
-.team,
-.how {
-  margin-bottom: 80px;
-}
-
 .hero {
   display: flex;
   align-items: center;
