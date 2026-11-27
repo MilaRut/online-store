@@ -1,19 +1,20 @@
 import { Button } from '@/components/Button';
+import { Fieldset } from '@/components/Fieldset';
 import { Pagination } from '@/components/Pagination';
 import { Product } from '@/components/Product';
 import { Range } from '@/components/Range';
 import { Select } from '@/components/Select';
 import catalog from '@/data/catalog.json';
-import type { ProductData } from '@/types';
+import type { FiltersData, ProductData } from '@/types';
 import { createElement } from '@/utils';
 
 import styles from './Catalog.module.scss';
 
 const PRODUCTS_PER_PAGE = 12;
-
-function applyFilters() {
-  console.log('filters applied');
-}
+const products: ProductData[] = catalog.products;
+const filters: FiltersData = catalog.filters;
+const totalPages = Math.ceil(products.length / PRODUCTS_PER_PAGE);
+let currentPage = 1;
 
 function Catalog(container: HTMLElement): void {
   const heading = createElement('h1', {
@@ -21,11 +22,25 @@ function Catalog(container: HTMLElement): void {
     textContent: 'Каталог',
   });
 
-  const range = Range();
+  const range = Range(filters.price_range);
+
+  const radioButtons = Fieldset({
+    type: 'radio',
+    legend: 'Жирность:',
+    name: 'fat_percent',
+    items: filters.fat_groups.map((group) => ({ textContent: group, value: group })),
+  });
+
+  const checkBoxes = Fieldset({
+    type: 'checkbox',
+    legend: 'Наполнители:',
+    name: 'fillings',
+    items: filters.filling_categories.map((group) => ({ textContent: group, value: group })),
+  });
 
   const filtersRow1 = createElement('div', {
-    className: styles.catalog__fieldset,
-    children: [Select(), range],
+    className: styles.catalog__filtersRow,
+    children: [Select(), range, radioButtons],
   });
 
   const submitButton = Button({
@@ -33,24 +48,28 @@ function Catalog(container: HTMLElement): void {
     variant: 'tertiary',
     size: 's',
     textContent: 'Применить',
+    className: styles.catalog__submitBtn,
     onClick: applyFilters,
   });
 
-  const filtersRow2 = createElement('div', {
-    className: styles.catalog__fieldset,
-    // children: [Checkboxes(), submitButton],
-    children: [submitButton],
+  const resetButton = Button({
+    as: 'button',
+    variant: 'custom',
+    size: 's',
+    textContent: 'Сбросить фильтры',
+    className: styles.catalog__resetBtn,
+    onClick: resetFilters,
   });
 
-  const filters = createElement('div', {
+  const filtersRow2 = createElement('div', {
+    className: styles.catalog__filtersRow,
+    children: [checkBoxes, submitButton, resetButton],
+  });
+
+  const filtersContainer = createElement('div', {
     className: styles.catalog__filters,
     children: [filtersRow1, filtersRow2],
   });
-
-  const products: ProductData[] = catalog.products;
-  const totalPages = Math.ceil(products.length / PRODUCTS_PER_PAGE);
-
-  let currentPage = 1;
 
   const catalogList = createElement('div', {
     className: styles.catalog__list,
@@ -82,10 +101,20 @@ function Catalog(container: HTMLElement): void {
 
   const pageContainer = createElement('div', {
     className: 'container',
-    children: [heading, filters, catalogList, paginationContainer],
+    children: [heading, filtersContainer, catalogList, paginationContainer],
   });
 
   container.replaceChildren(pageContainer);
+
+  function applyFilters(): void {
+    console.log('filters applied');
+    resetButton.classList.add('is-active');
+  }
+
+  function resetFilters(): void {
+    console.log('filters reseted');
+    resetButton.classList.remove('is-active');
+  }
 }
 
 export { Catalog };

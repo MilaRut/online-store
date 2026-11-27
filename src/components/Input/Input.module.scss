@@ -14,6 +14,7 @@
   position: relative;
   padding-left: 24px;
   transition: filter $trans-default;
+  cursor: pointer;
 
   input {
     position: absolute;
@@ -78,6 +79,9 @@
   }
 
   @include hover {
-    filter: invert(1);
+    &::before,
+    &::after {
+      filter: invert(1);
+    }
   }
 }

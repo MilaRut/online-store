@@ -56,6 +56,7 @@ input[type='range'] {
   background: none;
   pointer-events: none;
   appearance: none;
+  cursor: grab;
 }
 
 input[type='range']::-webkit-slider-thumb {

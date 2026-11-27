@@ -1,3 +1,4 @@
+import type { PriceRange } from '@/types';
 import { createElement } from '@/utils';
 
 import styles from './Range.module.scss';
@@ -40,15 +41,15 @@ function initRangeSlider(
   return update;
 }
 
-function Range(): HTMLElement {
+function Range({ min, max }: PriceRange): HTMLElement {
   const legend = createElement('div', {
     className: styles.range__legend,
     children: [
       createElement('span', { textContent: 'Цена: ' }),
-      createElement('span', { className: styles.range__minOutput, textContent: '0' }),
+      createElement('span', { className: styles.range__minOutput, textContent: String(min) }),
       createElement('span', { textContent: ' ₽' }),
       createElement('span', { textContent: ' - ' }),
-      createElement('span', { className: styles.range__maxOutput, textContent: '500' }),
+      createElement('span', { className: styles.range__maxOutput, textContent: String(max) }),
       createElement('span', { textContent: ' ₽' }),
     ],
   });
@@ -64,12 +65,24 @@ function Range(): HTMLElement {
 
   const minRange = Input({
     type: 'range',
-    attributes: { min: '0', max: '1000', value: '0', step: '1', id: 'range-min' },
+    attributes: {
+      min: String(min),
+      max: String(max),
+      value: String(min),
+      step: '1',
+      id: 'range-min',
+    },
   });
 
   const maxRange = Input({
     type: 'range',
-    attributes: { min: '0', max: '1000', value: '900', step: '1', id: 'range-max' },
+    attributes: {
+      min: String(min),
+      max: String(max),
+      value: String(max),
+      step: '1',
+      id: 'range-max',
+    },
   });
 
   const minInput = minRange.querySelector<HTMLInputElement>('input')!;
