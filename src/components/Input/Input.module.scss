@@ -1,0 +1,83 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+// Radio + checkbox
+
+.input__text {
+  @include font($ff-base, 400, 14px, 1.43);
+
+  color: #000;
+}
+
+.label:has(input[type='radio']),
+.label:has(input[type='checkbox']) {
+  position: relative;
+  padding-left: 24px;
+  transition: filter $trans-default;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &::before {
+    position: absolute;
+    content: '';
+    left: 0;
+  }
+
+  &::before {
+    top: 2px;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #000;
+  }
+
+  &:has(input[type='radio']) {
+    &::before {
+      border-radius: 50%;
+    }
+  }
+
+  &:has(input[type='checkbox']) {
+    &::before {
+      border-radius: 3px;
+    }
+  }
+
+  &:has(input[type='radio']:checked) {
+    &::before {
+      background: radial-gradient(
+        circle,
+        #000 0%,
+        #000 30%,
+        $color-transparent 30%,
+        $color-transparent 100%
+      );
+      background-repeat: no-repeat;
+    }
+  }
+
+  &:has(input[type='checkbox']:checked) {
+    &::after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate(3px, -6px);
+      content: '✔';
+      font-size: 18px;
+      color: #000;
+    }
+  }
+
+  @include hover {
+    filter: invert(1);
+  }
+}
