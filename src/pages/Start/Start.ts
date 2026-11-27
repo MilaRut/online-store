@@ -113,15 +113,23 @@ function Start(container: HTMLElement): void {
   const teamData = [
     {
       img: hayseImg,
-      name: 'Hayse',
       discord: '@everysecounts',
-      desc: 'Список выполненных задач. Список выполненных задач. Список выполненных задач',
+      desc: [
+        'Настройка проекта и инструментов: XXXXXXX XXXXXXXXXX XXXXXXXXXXX XXXXXX',
+        'Переиспользуемые компоненты: XXXXXX XXXXXXX XXXXXXXXXXX XXXXXXXXXX',
+        'Страницы и навигация: XXXXXXXX XXXXXXXXX XXXXXXXXXXX XXXXXX',
+        'Каталог и фильтрация: XXXXX XXXXXXXXXXX XXXXXXXXXX XXXXXXXX',
+      ],
     },
     {
       img: milarutImg,
-      name: 'MilaRut',
       discord: '@MilaRut',
-      desc: 'Список выполненных задач. Список выполненных задач. Список выполненных задач',
+      desc: [
+        'Настройка проекта и инструментов: плагины для работы с изображениями.',
+        'Переиспользуемые компоненты: кнопки, иконки, поля ввода, фильтры, селекты, карточка товара.',
+        'Страницы и навигация: стартовая страница, каталог.',
+        'Каталог и фильтрация: данные товаров, динамический рендер карточек, пагинация, фильтры и сортировка.',
+      ],
     },
   ];
 
@@ -131,21 +139,30 @@ function Start(container: HTMLElement): void {
       createElement('li', {
         className: styles.team__item,
         children: [
-          createElement('img', {
-            attributes: {
-              src: item.img,
-              alt: item.name,
-              width: '201',
-              height: '208',
-            },
-            className: styles.team__img,
+          createElement('div', {
+            className: styles.team__image,
+            children: [
+              createElement('img', {
+                attributes: {
+                  src: item.img,
+                  alt: item.discord,
+                  width: '200',
+                  height: '200',
+                },
+                className: styles.team__img,
+              }),
+            ],
           }),
           createElement('div', {
             className: styles.team__info,
             children: [
-              createElement('h3', { textContent: item.name, className: styles.team__name }),
-              createElement('p', { textContent: item.discord, className: styles.team__discord }),
-              createElement('p', { textContent: item.desc, className: styles.team__descr }),
+              createElement('h3', { textContent: item.discord, className: styles.team__discord }),
+              createElement('ul', {
+                className: styles.team__descr,
+                children: item.desc.map((line) =>
+                  createElement('li', { textContent: line, className: styles.team__descrLine }),
+                ),
+              }),
             ],
           }),
         ],

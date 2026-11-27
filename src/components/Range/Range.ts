@@ -43,7 +43,7 @@ function initRangeSlider(
 
 function Range({ min, max }: PriceRange): HTMLElement {
   const legend = createElement('div', {
-    className: styles.range__legend,
+    className: 'control-label',
     children: [
       createElement('span', { textContent: 'Цена: ' }),
       createElement('span', { className: styles.range__minOutput, textContent: String(min) }),

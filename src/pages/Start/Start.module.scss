@@ -2,16 +2,28 @@
 @use '@/styles/mixins' as *;
 
 .hero {
-  display: flex;
+  display: grid;
   align-items: center;
   justify-content: center;
   gap: 24px;
+
+  @include vp-768 {
+    display: flex;
+  }
 }
 
 .hero__visual {
   position: relative;
   flex: 0 0 348px;
   height: 554px;
+  grid-area: 1 / 1;
+  opacity: 0.4;
+  z-index: -1;
+
+  @include vp-768 {
+    opacity: 1;
+    z-index: 1;
+  }
 }
 
 .hero__imageBackground {
@@ -37,6 +49,7 @@
   flex-direction: column;
   gap: 24px;
   max-width: 634px;
+  grid-area: 1 / 1;
 }
 
 .hero__title {
@@ -75,10 +88,11 @@
 .features__list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 33px;
+  gap: 75px;
 
-  @include vp-1024 {
+  @include vp-768 {
     grid-template-columns: repeat(3, 1fr);
+    gap: 33px;
   }
 }
 
@@ -125,7 +139,8 @@
 
 .team__list {
   display: flex;
-  gap: 48px;
+  flex-direction: column;
+  gap: 32px;
   align-items: center;
   justify-content: center;
 }
@@ -133,77 +148,144 @@
 .team__item {
   background-color: $basic-extra-light;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 48px;
+  grid-template-columns: 1fr;
+  gap: 16px;
   border-radius: 16px;
   overflow: hidden;
+  width: 100%;
+  padding: 16px;
+
+  @include vp-768 {
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    padding: 0;
+  }
+}
+
+.team__image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+
+  @include vp-768 {
+    border-radius: 0 50% 50% 0;
+    scale: 1.2;
+    max-width: 180px;
+    height: 100%;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .team__info {
-  padding: 24px;
-}
+  padding: 8px;
 
-.team__name {
-  @include font($ff-base, 400, $fz-default, 1.38);
-
-  margin-bottom: 8px;
+  @include vp-768 {
+    padding: 24px;
+  }
 }
 
 .team__discord {
-  @include font($ff-base, 600, $fz-default, 1.5);
+  @include font($ff-base, 600, 18px, 1.5);
 
+  text-align: center;
   letter-spacing: 0.01em;
   margin-bottom: 16px;
+
+  @include vp-768 {
+    text-align: left;
+  }
 }
 
 .team__descr {
-  @include font($ff-base, 400, $fz-default, 1.38);
+  list-style-type: disc;
+  padding-left: 18px;
+
+  li {
+    @include font($ff-base, 400, $fz-default, 1.38);
+  }
 }
 
 .how {
   background: url('@/assets/how.webp') center / cover no-repeat;
-  padding: 24px;
+  padding: 16px;
   border-radius: 16px;
+
+  @include vp-768 {
+    padding: 24px;
+  }
 }
 
 .how__content {
-  padding: 48px 64px;
+  padding: 24px 12px;
   border-radius: 16px;
   background-color: $basic-extra-light;
+
+  @include vp-768 {
+    padding: 48px 64px;
+  }
 }
 
 .how__title {
   margin-bottom: 24px;
+  line-height: 1.2;
+
+  @include vp-768 {
+    line-height: 1.44;
+  }
 }
 
 .how__list {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
   flex-wrap: wrap;
+  gap: 16px;
   margin-bottom: 48px;
+
+  @include vp-768 {
+    gap: 24px;
+  }
 }
 
 .how__item {
   background-color: $special-light;
-  padding: 8px 16px;
+  padding: 6px 10px;
   border-radius: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+
+  @include vp-768 {
+    padding: 8px 16px;
+  }
 }
 
 .how__itemText {
-  @include font($ff-base, 400, 18px, 1.33);
+  @include font($ff-base, 400, 16px, 1.33);
+
+  @include vp-768 {
+    font-size: 18px;
+  }
 }
 
 .how__links {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 24px;
+
+  @include vp-768 {
+    flex-direction: row;
+  }
 }
 
 .how__customBtn {
