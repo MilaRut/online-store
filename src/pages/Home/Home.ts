@@ -1,5 +1,6 @@
 import { createElement } from '@/utils';
 
+import { Contacts } from './sections/Contacts';
 import { Hero } from './sections/Hero';
 import { Promotions } from './sections/Promotions';
 
@@ -34,7 +35,7 @@ function Home(container: HTMLElement): void {
 
   const mainContainer = createElement('div', {
     className: 'container',
-    children: [Hero(), Promotions(), aboutSection, deliverySection],
+    children: [Hero(), Promotions(), aboutSection, deliverySection, Contacts()],
   });
 
   container.replaceChildren(mainContainer);

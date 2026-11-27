@@ -1,0 +1,67 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.contacts__background {
+  display: flex;
+  align-items: center;
+  min-height: 316px;
+  padding: clamp(20px, calc(20px + (100vw - 375px) * 44 / 393), 64px);
+  background-image: url('../../../../assets/contacts.webp');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 16px;
+}
+
+.contacts__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: 343px;
+  padding: clamp(20px, calc(20px + (100vw - 375px) * 20 / 393), 40px);
+  background-color: $basic-extra-light;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px 0 rgb(45 52 64 / 12%);
+}
+
+.contacts__address,
+.contacts__phone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contacts__address {
+  gap: 12px;
+}
+
+.contacts__phone {
+  .contacts__label {
+    max-width: 203px;
+    margin-bottom: 12px;
+  }
+
+  margin-bottom: 8px;
+}
+
+.contacts__label {
+  @include font($ff-base, 400, 16px, 22px);
+
+  max-width: 179px;
+  color: $basic-dark;
+}
+
+.contacts__value {
+  @include font($ff-base, 700, 20px, 24px);
+
+  max-width: 263px;
+  color: $basic-extra-dark;
+}
+
+.contacts__note {
+  @include font($ff-base, 400, 14px, 20px);
+
+  color: $basic-dark;
+}
