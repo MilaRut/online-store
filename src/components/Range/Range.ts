@@ -11,11 +11,11 @@ function initRangeSlider(
   minOutput: HTMLElement,
   maxOutput: HTMLElement,
   progress: HTMLElement,
-) {
+): void {
   const MIN = Number(minInput.min);
   const MAX = Number(maxInput.max);
 
-  const update = () => {
+  const update = (): void => {
     let min = Number(minInput.value);
     let max = Number(maxInput.value);
 
@@ -37,19 +37,30 @@ function initRangeSlider(
   minInput.addEventListener('input', update);
   maxInput.addEventListener('input', update);
   update();
-
-  return update;
 }
 
 function Range({ min, max }: PriceRange): HTMLElement {
+  let minInput: HTMLInputElement | null = null;
+  let maxInput: HTMLInputElement | null = null;
+
+  const minOutput = createElement('span', {
+    className: styles.range__minOutput,
+    textContent: String(min),
+  });
+
+  const maxOutput = createElement('span', {
+    className: styles.range__maxOutput,
+    textContent: String(max),
+  });
+
   const legend = createElement('div', {
     className: styles.range__legend,
     children: [
       createElement('span', { textContent: 'Цена: ' }),
-      createElement('span', { className: styles.range__minOutput, textContent: String(min) }),
+      minOutput,
       createElement('span', { textContent: ' ₽' }),
       createElement('span', { textContent: ' - ' }),
-      createElement('span', { className: styles.range__maxOutput, textContent: String(max) }),
+      maxOutput,
       createElement('span', { textContent: ' ₽' }),
     ],
   });
@@ -72,6 +83,9 @@ function Range({ min, max }: PriceRange): HTMLElement {
       step: '1',
       id: 'range-min',
     },
+    onInputCreated: (input) => {
+      minInput = input;
+    },
   });
 
   const maxRange = Input({
@@ -83,12 +97,14 @@ function Range({ min, max }: PriceRange): HTMLElement {
       step: '1',
       id: 'range-max',
     },
+    onInputCreated: (input) => {
+      maxInput = input;
+    },
   });
 
-  const minInput = minRange.querySelector<HTMLInputElement>('input')!;
-  const maxInput = maxRange.querySelector<HTMLInputElement>('input')!;
-  const minOutput = legend.querySelector<HTMLElement>(`.${styles.range__minOutput}`)!;
-  const maxOutput = legend.querySelector<HTMLElement>(`.${styles.range__maxOutput}`)!;
+  if (!minInput || !maxInput) {
+    throw new Error('Не удалось создать поля диапазона цены');
+  }
 
   initRangeSlider(minInput, maxInput, minOutput, maxOutput, progress);
 

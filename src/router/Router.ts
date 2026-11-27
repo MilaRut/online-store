@@ -1,4 +1,5 @@
-import { getPathname, updateHeader } from '@/utils';
+import type { HeaderElements } from '@/components/Header/Header';
+import { getPathname, getRegisteredElement, setNavigationHandler, updateHeader } from '@/utils';
 
 import { routes } from './routes';
 
@@ -9,7 +10,7 @@ function scrollToHash(hash: string): void {
   }
 
   const id = decodeURIComponent(hash.slice(1));
-  const section = document.getElementById(id);
+  const section = getRegisteredElement(id);
 
   section?.scrollIntoView({
     behavior: 'smooth',
@@ -19,16 +20,17 @@ function scrollToHash(hash: string): void {
 
 function updatePage(
   container: HTMLElement,
-  header: HTMLElement,
+  header: HeaderElements,
   footer: HTMLElement,
   hash = '',
 ): void {
   const pathname = getPathname(window.location.pathname);
   const route = routes[pathname] ?? routes['*'];
 
-  header.hidden = route === routes['*'];
+  header.element.hidden = route === routes['*'];
   footer.hidden = route === routes['*'];
-  updateHeader(header, pathname);
+
+  updateHeader(header.catalogLink, header.cartButton, pathname);
 
   document.title = route.title;
   route.page(container);
@@ -41,7 +43,7 @@ function updatePage(
 function navigate(
   path: string,
   container: HTMLElement,
-  header: HTMLElement,
+  header: HeaderElements,
   footer: HTMLElement,
 ): void {
   const url = new URL(path, window.location.origin);
@@ -60,42 +62,9 @@ function navigate(
   updatePage(container, header, footer, url.hash);
 }
 
-function initRouter(container: HTMLElement, header: HTMLElement, footer: HTMLElement): void {
-  document.addEventListener('click', (event: MouseEvent) => {
-    const target = event.target;
-
-    if (!(target instanceof Element)) {
-      return;
-    }
-
-    const link = target.closest('a');
-
-    if (!(link instanceof HTMLAnchorElement)) {
-      return;
-    }
-
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.metaKey ||
-      (link.target && link.target !== '_self') ||
-      link.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    const url = new URL(link.href);
-
-    if (url.origin !== window.location.origin) {
-      return;
-    }
-
-    event.preventDefault();
-
-    navigate(`${url.pathname}${url.search}${url.hash}`, container, header, footer);
+function initRouter(container: HTMLElement, header: HeaderElements, footer: HTMLElement): void {
+  setNavigationHandler((link) => {
+    navigate(`${link.pathname}${link.search}${link.hash}`, container, header, footer);
   });
 
   window.addEventListener('popstate', () => {

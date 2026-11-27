@@ -10,7 +10,7 @@ function App(root: HTMLElement): void {
 
   const wrapper = createElement('div', {
     className: 'wrapper',
-    children: [header, main, footer],
+    children: [header.element, main, footer],
   });
 
   root.replaceChildren(wrapper);

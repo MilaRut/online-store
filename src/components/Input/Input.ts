@@ -19,6 +19,7 @@ type InputOptions = {
   attributes?: Record<string, string>;
   className?: string;
   events?: InputEvents;
+  onInputCreated?: (input: HTMLInputElement) => void;
 };
 
 function Input(options: InputOptions = {}): HTMLElement {
@@ -35,9 +36,13 @@ function Input(options: InputOptions = {}): HTMLElement {
     input.value = options.value;
   }
 
+  options.onInputCreated?.(input);
+
   if (options.events) {
     for (const [name, handler] of Object.entries(options.events)) {
-      if (handler) input.addEventListener(name, handler as EventListener);
+      if (handler) {
+        input.addEventListener(name, handler as EventListener);
+      }
     }
   }
 

@@ -2,7 +2,7 @@ import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { SocialLinks } from '@/components/SocialLinks';
 import { heroSlides } from '@/data/heroSlides';
-import { createElement } from '@/utils';
+import { createElement, getPageUrl } from '@/utils';
 
 import styles from './Hero.module.scss';
 
@@ -28,6 +28,8 @@ function Hero(): HTMLElement {
           'Натуральное мороженое из свежих сливок и молока с вкуснейшим клубничным джемом – это идеальный десерт для всей семьи.',
       }),
       Button({
+        as: 'a',
+        href: getPageUrl('catalog'),
         variant: 'primary',
         size: 'm',
         textContent: 'Заказать',

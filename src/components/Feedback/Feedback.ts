@@ -1,6 +1,5 @@
 import { Button } from '@/components/Button';
-import { createElement } from '@/utils';
-import { feedbackSchema } from '@/utils/feedbackSchema';
+import { createElement, feedbackSchema } from '@/utils';
 
 import styles from './Feedback.module.scss';
 

@@ -5,7 +5,13 @@ import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
 
 import styles from './Header.module.scss';
 
-function Header(): HTMLElement {
+type HeaderElements = {
+  element: HTMLElement;
+  catalogLink: HTMLAnchorElement;
+  cartButton: HTMLElement;
+};
+
+function Header(): HeaderElements {
   const logoImg = createElement('img', {
     className: styles.header__logo,
     attributes: {
@@ -69,7 +75,10 @@ function Header(): HTMLElement {
     },
     children: [
       Icon({ name: 'cart-small' }),
-      createElement('span', { textContent: 'Пусто', className: styles.header__cartText }),
+      createElement('span', {
+        textContent: 'Пусто',
+        className: styles.header__cartText,
+      }),
     ],
   });
 
@@ -85,10 +94,17 @@ function Header(): HTMLElement {
     children: [nav, actions],
   });
 
-  return createElement('header', {
+  const element = createElement('header', {
     className: styles.header,
     children: [headerContainer],
   });
+
+  return {
+    element,
+    catalogLink,
+    cartButton,
+  };
 }
 
 export { Header };
+export type { HeaderElements };
