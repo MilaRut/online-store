@@ -2,22 +2,16 @@
 @use '@/styles/mixins' as *;
 
 .range {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   width: 100%;
-  max-width: 196px;
-}
+  max-width: 436px;
 
-.range__legend {
-  padding-left: 16px;
-}
-
-.range__legend span {
-  @include font($ff-base, 400, 14px, 1.33);
+  @include vp-768 {
+    max-width: 196px;
+  }
 }
 
 .range__wrapper {
+  height: 36px;
   padding: 18px 16px;
   background: rgba($basic-extra-light, 0.3);
   border-radius: 20px;

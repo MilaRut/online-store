@@ -28,6 +28,15 @@ function Catalog(container: HTMLElement): void {
     textContent: 'Каталог',
   });
 
+  const filtersToggle = Button({
+    as: 'button',
+    variant: 'secondary',
+    size: 's',
+    textContent: 'Показать фильтры',
+    className: styles.catalog__filtersToggle,
+    onClick: showFilters,
+  });
+
   const select = Select({ options: filters.sort });
 
   const range = Range(filters.price_range);
@@ -112,7 +121,7 @@ function Catalog(container: HTMLElement): void {
 
   const pageContainer = createElement('div', {
     className: 'container',
-    children: [heading, filtersContainer, catalogList, paginationContainer],
+    children: [heading, filtersToggle, filtersContainer, catalogList, paginationContainer],
   });
 
   container.replaceChildren(pageContainer);
@@ -132,6 +141,15 @@ function Catalog(container: HTMLElement): void {
   function resetFilters(): void {
     console.log('filters reseted');
     resetButton.classList.remove('is-active');
+  }
+
+  function showFilters(): void {
+    filtersContainer.classList.toggle('is-visible');
+    if (filtersContainer.classList.contains('is-visible')) {
+      filtersToggle.textContent = 'Скрыть фильтры';
+    } else {
+      filtersToggle.textContent = 'Показать фильтры';
+    }
   }
 
   mql.addEventListener('change', onMqlChange);
