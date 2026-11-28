@@ -67,6 +67,12 @@
   }
 }
 
+@mixin vp-480 {
+  @media (min-width: $vp-480) {
+    @content;
+  }
+}
+
 @mixin vp-768 {
   @media (min-width: $vp-768) {
     @content;
