@@ -1,4 +1,5 @@
 import type { ProductData } from '@/types';
+import { compareProductsByPopularity } from '@/utils/productSorting';
 
 type FiltersState = {
   sortValue: string;
@@ -9,7 +10,7 @@ type FiltersState = {
 };
 
 const comparators: Record<string, (a: ProductData, b: ProductData) => number> = {
-  'по популярности': (a, b) => b.rating - a.rating || b.reviews_count - a.reviews_count,
+  'по популярности': compareProductsByPopularity,
   'по цене ↑': (a, b) => a.price - b.price,
   'по цене ↓': (a, b) => b.price - a.price,
   'по названию': (a, b) => a.name.localeCompare(b.name, 'ru'),
@@ -19,6 +20,7 @@ function getFilteredProducts(products: ProductData[], state: FiltersState): Prod
   const result = [...products];
 
   const comparator = comparators[state.sortValue];
+
   if (comparator) {
     result.sort(comparator);
   }

@@ -10,9 +10,14 @@
 }
 
 .promotions__title {
-  @include font($ff-base, 700, 24px, 30px);
+  @include font(
+    $ff-base,
+    900,
+    clamp(28px, calc(28px + (100vw - 320px) * 4 / 448), 32px),
+    clamp(36px, calc(36px + (100vw - 320px) * 10 / 448), 46px)
+  );
 
-  max-width: 443px;
+  max-width: 432px;
   text-align: center;
 }
 
@@ -58,6 +63,7 @@
   align-items: flex-start;
   gap: 16px;
   width: 100%;
+  height: 100%;
   max-width: 321px;
 
   @include vp-1280 {
@@ -77,10 +83,10 @@
 }
 
 .promotions__item--marshmallow .promotions__content {
-  max-width: 281px;
+  max-width: 294px;
 
   @include vp-1280 {
-    max-width: clamp(253px, calc(17.5vw + 29px), 281px);
+    max-width: clamp(264px, calc(18.375vw + 29px), 294px);
   }
 }
 
@@ -93,11 +99,12 @@
 .promotions__description {
   @include font($ff-base, 400, 16px, 22px);
 
-  max-width: 321px;
+  width: 100%;
   margin-bottom: 16px;
   color: $basic-extra-dark;
 }
 
 .promotions__button {
   align-self: flex-start;
+  margin-top: auto;
 }
