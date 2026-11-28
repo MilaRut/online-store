@@ -21,7 +21,7 @@ function createDefaultFiltersState(): FiltersState {
     sortValue: filters.sort[0],
     priceMin: filters.price_range.min,
     priceMax: filters.price_range.max,
-    fatGroup: null,
+    fatGroup: 'все',
     fillings: [],
   };
 }
@@ -61,7 +61,11 @@ function Catalog(container: HTMLElement): void {
     type: 'radio',
     legend: 'Жирность:',
     name: 'fat_percent',
-    items: filters.fat_groups.map((group) => ({ textContent: group, value: group })),
+    items: filters.fat_groups.map((group) => ({
+      textContent: group,
+      value: group,
+      attributes: group === 'все' ? { checked: '' } : undefined,
+    })),
   });
 
   const checkBoxes = Fieldset({
@@ -151,9 +155,16 @@ function Catalog(container: HTMLElement): void {
 
   function applyFilters(): void {
     filtersState.sortValue = select.getValue();
+
     const priceRange = range.getValue();
     filtersState.priceMin = priceRange.min;
     filtersState.priceMax = priceRange.max;
+
+    const fatValue = radioButtons.getValue();
+    filtersState.fatGroup = typeof fatValue === 'string' ? fatValue : 'все';
+
+    const fillingsValue = checkBoxes.getValue();
+    filtersState.fillings = Array.isArray(fillingsValue) ? fillingsValue : [];
 
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
@@ -162,8 +173,12 @@ function Catalog(container: HTMLElement): void {
 
   function resetFilters(): void {
     Object.assign(filtersState, createDefaultFiltersState());
+
     select.setValue(filtersState.sortValue);
     range.setValue({ min: filtersState.priceMin, max: filtersState.priceMax });
+    radioButtons.setValue(filtersState.fatGroup);
+    checkBoxes.setValue(filtersState.fillings);
+
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
     resetButton.classList.remove('is-active');
