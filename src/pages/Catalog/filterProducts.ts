@@ -41,5 +41,16 @@ function getFilteredProducts(products: ProductData[], state: FiltersState): Prod
   return result;
 }
 
-export { getFilteredProducts };
+function hasActiveFilters(state: FiltersState, defaults: FiltersState): boolean {
+  return (
+    state.sortValue !== defaults.sortValue ||
+    state.priceMin !== defaults.priceMin ||
+    state.priceMax !== defaults.priceMax ||
+    state.fatGroup !== defaults.fatGroup ||
+    state.fillings.length !== defaults.fillings.length ||
+    state.fillings.some((filling) => !defaults.fillings.includes(filling))
+  );
+}
+
+export { getFilteredProducts, hasActiveFilters };
 export type { FiltersState };

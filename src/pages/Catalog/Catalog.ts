@@ -11,7 +11,7 @@ import { createElement } from '@/utils';
 
 import styles from './Catalog.module.scss';
 
-import { getFilteredProducts } from './filterProducts';
+import { getFilteredProducts, hasActiveFilters } from './filterProducts';
 import type { FiltersState } from './filterProducts';
 
 const products: ProductData[] = catalog.products;
@@ -27,6 +27,7 @@ function createDefaultFiltersState(): FiltersState {
   };
 }
 
+const defaultFiltersState: FiltersState = createDefaultFiltersState();
 const filtersState: FiltersState = createDefaultFiltersState();
 
 function Catalog(container: HTMLElement): void {
@@ -172,6 +173,10 @@ function Catalog(container: HTMLElement): void {
     renderPage(1);
   }
 
+  function updateResetButton(): void {
+    resetButton.classList.toggle('is-active', hasActiveFilters(filtersState, defaultFiltersState));
+  }
+
   function applyFilters(): void {
     filtersState.sortValue = select.getValue();
 
@@ -187,7 +192,8 @@ function Catalog(container: HTMLElement): void {
 
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
-    resetButton.classList.add('is-active');
+
+    updateResetButton();
   }
 
   function resetFilters(): void {
@@ -200,7 +206,8 @@ function Catalog(container: HTMLElement): void {
 
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
-    resetButton.classList.remove('is-active');
+
+    updateResetButton();
   }
 
   function showFilters(): void {
