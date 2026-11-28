@@ -10,13 +10,18 @@ type SelectOptions = {
   className?: string;
 };
 
+type SelectElement = HTMLElement & {
+  getValue(): string;
+  setValue(value: string): void;
+};
+
 function Select({
   options,
   label = 'Сортировка:',
   name = 'sort',
   id = 'sort-picker',
   className,
-}: SelectOptions): HTMLElement {
+}: SelectOptions): SelectElement {
   const labelElement = createElement('p', {
     className: 'control-label',
     textContent: label,
@@ -32,13 +37,25 @@ function Select({
         textContent: option,
       }),
     ),
-  });
+  }) as HTMLSelectElement;
 
-  return createElement('div', {
-    className: 'control',
-    children: [labelElement, select],
-  });
+  const root: SelectElement = Object.assign(
+    createElement('div', {
+      className: 'control',
+      children: [labelElement, select],
+    }),
+    {
+      getValue: () => select.value,
+      setValue: (value: string) => {
+        if (options.includes(value)) {
+          select.value = value;
+        }
+      },
+    },
+  );
+
+  return root;
 }
 
 export { Select };
-export type { SelectOptions };
+export type { SelectOptions, SelectElement };

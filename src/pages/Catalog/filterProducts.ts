@@ -1,0 +1,30 @@
+import type { ProductData } from '@/types';
+
+type FiltersState = {
+  sortValue: string;
+  priceMin: number;
+  priceMax: number;
+  fatGroup: string | null;
+  fillings: string[];
+};
+
+const comparators: Record<string, (a: ProductData, b: ProductData) => number> = {
+  'по популярности': (a, b) => b.rating - a.rating || b.reviews_count - a.reviews_count,
+  'по цене ↑': (a, b) => a.price - b.price,
+  'по цене ↓': (a, b) => b.price - a.price,
+  'по названию': (a, b) => a.name.localeCompare(b.name, 'ru'),
+};
+
+function getFilteredProducts(products: ProductData[], state: FiltersState): ProductData[] {
+  const result = [...products];
+
+  const comparator = comparators[state.sortValue];
+  if (comparator) {
+    result.sort(comparator);
+  }
+
+  return result;
+}
+
+export { getFilteredProducts };
+export type { FiltersState };
