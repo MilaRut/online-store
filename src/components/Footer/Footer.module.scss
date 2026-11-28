@@ -6,20 +6,24 @@
 
   & :global(.container) {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 20px;
   }
 }
 
 .footer__nav {
   display: grid;
-  grid-template-columns: repeat(2, auto);
-  gap: 8px 24px;
-  margin-left: 112px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 8px;
+  margin-left: 0;
+  padding-left: 24px;
+  text-align: center;
 
   a {
-    @include font($ff-base, 400, $fz-default, 1.43);
+    @include font($ff-base, 400, 14px, 20px);
 
     transition: opacity $trans-default;
 
@@ -53,13 +57,14 @@
 .footer__copyright {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 6px;
 }
 
 .footer__copyrightLinks {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -85,12 +90,38 @@
   }
 
   span {
-    @include font($ff-base, 400, 12px, 1);
+    @include font($ff-base, 400, 14px, 26px);
   }
 }
 
 .footer__copyrightText {
-  @include font($ff-base, 400, 12px, 1.33);
+  @include font($ff-base, 400, 14px, 20px);
 
-  text-align: right;
+  text-align: center;
+}
+
+@include vp-768 {
+  .footer {
+    & :global(.container) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .footer__nav {
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    justify-items: center;
+    gap: 8px 24px;
+    text-align: center;
+  }
+
+  .footer__copyright {
+    align-items: flex-end;
+  }
+
+  .footer__copyrightText {
+    text-align: right;
+  }
 }

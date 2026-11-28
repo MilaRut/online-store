@@ -7,7 +7,7 @@
   align-items: center;
   min-height: 492px;
   padding: clamp(20px, calc(20px + (100vw - 375px) * 44 / 905), 64px);
-  background-image: url('../../../../assets/delivery.webp');
+  background-image: url('@/assets/delivery.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -40,7 +40,6 @@
     clamp(26px, calc(26px + (100vw - 375px) * 20 / 1065), 46px)
   );
 
-  margin: 0 0 16px;
   text-align: center;
   color: $basic-extra-dark;
 }

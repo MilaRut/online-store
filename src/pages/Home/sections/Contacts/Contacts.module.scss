@@ -6,7 +6,7 @@
   align-items: center;
   min-height: 316px;
   padding: clamp(20px, calc(20px + (100vw - 375px) * 52 / 1065), 64px);
-  background-image: url('../../../../assets/contacts.webp');
+  background-image: url('@/assets/contacts.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

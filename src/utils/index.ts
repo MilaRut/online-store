@@ -7,3 +7,4 @@ export { formatPrice } from './formatPrice';
 export { getTodayISO } from './date';
 export { feedbackSchema } from './feedbackSchema';
 export { deliverySchema } from './deliverySchema';
+export { getPopularProducts, compareProductsByPopularity } from './productSorting';

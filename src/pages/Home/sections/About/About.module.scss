@@ -1,0 +1,97 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.about {
+  padding: 16px;
+  background: url('@/assets/how.webp') center / cover no-repeat;
+  border-radius: 16px;
+
+  @include vp-768 {
+    padding: 24px;
+  }
+}
+
+.about__container {
+  padding: 24px 16px;
+  background-color: $basic-extra-light;
+  border-radius: 16px;
+
+  @include vp-768 {
+    padding: 40px 32px;
+  }
+
+  @include vp-1280 {
+    padding: 48px 40px;
+  }
+}
+
+.about__title {
+  @include font(
+    $ff-base,
+    900,
+    clamp(20px, calc(20px + (100vw - 320px) * 12 / 448), 32px),
+    clamp(29px, calc(29px + (100vw - 320px) * 17 / 448), 46px)
+  );
+
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  text-align: center;
+  color: $basic-extra-dark;
+}
+
+.about__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.about__item {
+  display: flex;
+  gap: 16px;
+}
+
+.about__iconWrapper {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid $basic-extra-dark;
+  border-radius: 50%;
+}
+
+.about__icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.about__text {
+  @include font(
+    $ff-base,
+    400,
+    clamp(14px, calc(14px + (100vw - 320px) * 2 / 448), 16px),
+    clamp(19px, calc(19px + (100vw - 320px) * 3 / 448), 22px)
+  );
+
+  margin: 0;
+  color: $basic-dark;
+}
+
+@include vp-768 {
+  .about__title {
+    margin-bottom: 56px;
+  }
+
+  .about__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@include vp-1280 {
+  .about__list {
+    gap: 40px 32px;
+  }
+}

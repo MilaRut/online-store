@@ -1,0 +1,43 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.popularProducts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  @include vp-768 {
+    gap: 69px;
+  }
+}
+
+.popularProducts__title {
+  @include font(
+    $ff-base,
+    900,
+    clamp(28px, calc(28px + (100vw - 320px) * 4 / 448), 32px),
+    clamp(36px, calc(36px + (100vw - 320px) * 10 / 448), 46px)
+  );
+
+  max-width: 527px;
+  text-align: center;
+  color: $basic-extra-dark;
+}
+
+.popularProducts__list {
+  display: grid;
+  grid-template-columns: minmax(0, 270px);
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+
+  @include vp-768 {
+    grid-template-columns: repeat(2, minmax(0, 270px));
+    gap: 69px 30px;
+  }
+
+  @include vp-1280 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
