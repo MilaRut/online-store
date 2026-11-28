@@ -53,5 +53,8 @@
     "vite": "^8.3.5",
     "vite-imagetools": "^12.0.2",
     "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
   }
 }

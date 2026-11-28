@@ -1,5 +1,7 @@
 import { createElement } from '@/utils';
 
+import { Contacts } from './sections/Contacts';
+import { Delivery } from './sections/Delivery';
 import { Hero } from './sections/Hero';
 import { Promotions } from './sections/Promotions';
 
@@ -18,23 +20,9 @@ function Home(container: HTMLElement): void {
     ],
   });
 
-  const deliverySection = createElement('section', {
-    attributes: {
-      id: 'delivery',
-    },
-    children: [
-      createElement('h2', {
-        textContent: 'Доставка',
-      }),
-      createElement('p', {
-        textContent: 'Информация об условиях доставки.',
-      }),
-    ],
-  });
-
   const mainContainer = createElement('div', {
     className: 'container',
-    children: [Hero(), Promotions(), aboutSection, deliverySection],
+    children: [Hero(), Promotions(), aboutSection, Delivery(), Contacts()],
   });
 
   container.replaceChildren(mainContainer);

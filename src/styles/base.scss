@@ -33,6 +33,12 @@ body {
   background-color: $special-light;
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background-color: rgb(45 52 64 / 60%);
+}
+
 .wrapper {
   position: relative;
   display: flex;
@@ -69,11 +75,7 @@ main section + section {
   }
 
   @include vp-1024 {
-    padding: 0 32px;
-  }
-
-  @include vp-1280 {
-    padding: 0 98px;
+    padding: 0 clamp(32px, calc(32px + (100vw - 1024px) * 66 / 256), 98px);
   }
 }
 

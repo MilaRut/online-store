@@ -1,5 +1,3 @@
-// import marshmallowImg from '@/assets/marshmallow.webp';
-// import raspberryImg from '@/assets/raspberry.webp';
 import { Button } from '@/components/Button';
 import { createElement, getPageUrl } from '@/utils';
 

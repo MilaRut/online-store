@@ -1,9 +1,13 @@
+import { bindInternalNavigation } from './navigation';
+
 type ElementOptions = {
   className?: string;
   textContent?: string;
   attributes?: Record<string, string>;
   children?: (Node | string)[];
 };
+
+const elementsById = new Map<string, HTMLElement>();
 
 function createElement<K extends keyof HTMLElementTagNameMap>(
   tagName: K,
@@ -25,6 +29,14 @@ function createElement<K extends keyof HTMLElementTagNameMap>(
     });
   }
 
+  if (element.id) {
+    elementsById.set(element.id, element);
+  }
+
+  if (tagName === 'a') {
+    bindInternalNavigation(element as HTMLAnchorElement);
+  }
+
   if (options.children) {
     element.append(...options.children);
   }
@@ -32,4 +44,14 @@ function createElement<K extends keyof HTMLElementTagNameMap>(
   return element;
 }
 
-export { createElement };
+function getRegisteredElement(id: string): HTMLElement | null {
+  const element = elementsById.get(id);
+
+  if (!element?.isConnected) {
+    return null;
+  }
+
+  return element;
+}
+
+export { createElement, getRegisteredElement };
