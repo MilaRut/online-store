@@ -1,0 +1,110 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+
+  > a {
+    margin-right: 0;
+  }
+
+  > ul {
+    flex-shrink: 0;
+  }
+}
+
+.notFound__main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr;
+  align-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  gap: 16px;
+}
+
+.notFound__imageWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  justify-self: center;
+
+  &::before {
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    height: 65%;
+    content: '';
+    background-color: $special-extra-light;
+    border-radius: 50%;
+    opacity: 0.7;
+    transform: translate(-50%, -50%) rotate(-35deg);
+  }
+}
+
+.notFound__image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.notFound__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, calc(10px + (100vw - 320px) * 10 / 448), 20px);
+  text-align: center;
+}
+
+.notFound__title {
+  @include font(
+    $ff-base,
+    900,
+    clamp(72px, calc(72px + (100vw - 320px) * 32 / 448), 104px),
+    clamp(72px, calc(72px + (100vw - 320px) * 32 / 448), 104px)
+  );
+}
+
+.notFound__subtitle {
+  @include font(
+    $ff-base,
+    700,
+    clamp(18px, calc(18px + (100vw - 320px) * 6 / 448), 24px),
+    clamp(24px, calc(24px + (100vw - 320px) * 6 / 448), 30px)
+  );
+}
+
+.notFound__description {
+  @include font(
+    $ff-base,
+    400,
+    clamp(14px, calc(14px + (100vw - 320px) * 2 / 448), 16px),
+    clamp(20px, calc(20px + (100vw - 320px) * 2 / 448), 22px)
+  );
+}
+
+@include vp-768 {
+  .notFound__main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .notFound__imageWrapper {
+    max-width: 400px;
+  }
+}
