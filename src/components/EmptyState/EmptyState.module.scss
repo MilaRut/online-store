@@ -1,0 +1,22 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.emptyState__title {
+  @include font($ff-base, 600, 20px, 1.33);
+}
+
+.emptyState__description {
+  @include font($ff-base, 400, $fz-default, 1.43);
+
+  color: $basic-dark;
+  margin-bottom: 12px;
+}

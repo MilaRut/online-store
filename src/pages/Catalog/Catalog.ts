@@ -1,4 +1,5 @@
 import { Button } from '@/components/Button';
+import { EmptyState } from '@/components/EmptyState';
 import { Fieldset } from '@/components/Fieldset';
 import { Pagination } from '@/components/Pagination';
 import { Product } from '@/components/Product';
@@ -117,6 +118,24 @@ function Catalog(container: HTMLElement): void {
   const renderPage = (page: number): void => {
     currentPage = page;
     totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+
+    if (totalPages === 0) {
+      catalogList.replaceChildren(
+        EmptyState({
+          title: 'Ничего не найдено',
+          description: 'Попробуйте изменить параметры фильтрации',
+          action: Button({
+            as: 'button',
+            variant: 'tertiary',
+            size: 's',
+            textContent: 'Сбросить фильтры',
+            onClick: resetFilters,
+          }),
+        }),
+      );
+      paginationContainer.replaceChildren();
+      return;
+    }
 
     if (currentPage > totalPages) currentPage = totalPages;
 
