@@ -177,6 +177,12 @@ function Catalog(container: HTMLElement): void {
     resetButton.classList.toggle('is-active', hasActiveFilters(filtersState, defaultFiltersState));
   }
 
+  function refresh(): void {
+    filteredProducts = getFilteredProducts(products, filtersState);
+    renderPage(1);
+    updateResetButton();
+  }
+
   function applyFilters(): void {
     filtersState.sortValue = select.getValue();
 
@@ -190,10 +196,7 @@ function Catalog(container: HTMLElement): void {
     const fillingsValue = checkBoxes.getValue();
     filtersState.fillings = Array.isArray(fillingsValue) ? fillingsValue : [];
 
-    filteredProducts = getFilteredProducts(products, filtersState);
-    renderPage(1);
-
-    updateResetButton();
+    refresh();
   }
 
   function resetFilters(): void {
@@ -204,10 +207,7 @@ function Catalog(container: HTMLElement): void {
     radioButtons.setValue(filtersState.fatGroup);
     checkBoxes.setValue(filtersState.fillings);
 
-    filteredProducts = getFilteredProducts(products, filtersState);
-    renderPage(1);
-
-    updateResetButton();
+    refresh();
   }
 
   function showFilters(): void {
