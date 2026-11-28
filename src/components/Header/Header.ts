@@ -1,6 +1,6 @@
-import logo from '@/assets/logo.svg';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
+import { Logo } from '@/components/Logo';
 import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
 
 import styles from './Header.module.scss';
@@ -12,23 +12,6 @@ type HeaderElements = {
 };
 
 function Header(): HeaderElements {
-  const logoImg = createElement('img', {
-    className: styles.header__logo,
-    attributes: {
-      src: logo,
-      alt: 'Логотип',
-      width: '137',
-      height: '56',
-    },
-  });
-
-  const homeLink = createElement('a', {
-    attributes: {
-      href: getPageUrl('home'),
-    },
-    children: [logoImg],
-  });
-
   const aboutLink = createElement('a', {
     className: styles.header__link,
     textContent: 'О нас',
@@ -56,7 +39,7 @@ function Header(): HeaderElements {
 
   const nav = createElement('nav', {
     className: styles.header__nav,
-    children: [homeLink, aboutLink, deliveryLink, catalogLink],
+    children: [aboutLink, deliveryLink, catalogLink],
   });
 
   const phone = createElement('a', {
@@ -91,7 +74,7 @@ function Header(): HeaderElements {
 
   const headerContainer = createElement('div', {
     className: 'container',
-    children: [nav, actions],
+    children: [Logo(), nav, actions],
   });
 
   const element = createElement('header', {
