@@ -10,14 +10,30 @@ import { createElement } from '@/utils';
 
 import styles from './Catalog.module.scss';
 
+import { getFilteredProducts } from './filterProducts';
+import type { FiltersState } from './filterProducts';
+
 const products: ProductData[] = catalog.products;
 const filters: FiltersData = catalog.filters;
+
+function createDefaultFiltersState(): FiltersState {
+  return {
+    sortValue: filters.sort[0],
+    priceMin: filters.price_range.min,
+    priceMax: filters.price_range.max,
+    fatGroup: null,
+    fillings: [],
+  };
+}
+
+const filtersState: FiltersState = createDefaultFiltersState();
 
 function Catalog(container: HTMLElement): void {
   const mql = window.matchMedia('(max-width: 768px)');
   let productsPerPage = getProductsPerPage();
   let currentPage = 1;
-  let totalPages = Math.ceil(products.length / productsPerPage);
+  let filteredProducts: ProductData[] = getFilteredProducts(products, filtersState);
+  let totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
   function getProductsPerPage() {
     return mql.matches ? 6 : 12;
@@ -96,12 +112,12 @@ function Catalog(container: HTMLElement): void {
 
   const renderPage = (page: number): void => {
     currentPage = page;
-    totalPages = Math.ceil(products.length / productsPerPage);
+    totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
     if (currentPage > totalPages) currentPage = totalPages;
 
     const startIndex = (currentPage - 1) * productsPerPage;
-    const pageProducts = products.slice(startIndex, startIndex + productsPerPage);
+    const pageProducts = filteredProducts.slice(startIndex, startIndex + productsPerPage);
 
     catalogList.replaceChildren(...pageProducts.map((product) => Product({ data: product })));
 
@@ -134,12 +150,17 @@ function Catalog(container: HTMLElement): void {
   }
 
   function applyFilters(): void {
-    console.log('filters applied');
+    filtersState.sortValue = select.getValue();
+    filteredProducts = getFilteredProducts(products, filtersState);
+    renderPage(1);
     resetButton.classList.add('is-active');
   }
 
   function resetFilters(): void {
-    console.log('filters reseted');
+    Object.assign(filtersState, createDefaultFiltersState());
+    select.setValue(filtersState.sortValue);
+    filteredProducts = getFilteredProducts(products, filtersState);
+    renderPage(1);
     resetButton.classList.remove('is-active');
   }
 
