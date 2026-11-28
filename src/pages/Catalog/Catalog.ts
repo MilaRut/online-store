@@ -1,4 +1,5 @@
 import { Button } from '@/components/Button';
+import { EmptyState } from '@/components/EmptyState';
 import { Fieldset } from '@/components/Fieldset';
 import { Pagination } from '@/components/Pagination';
 import { Product } from '@/components/Product';
@@ -10,7 +11,7 @@ import { createElement } from '@/utils';
 
 import styles from './Catalog.module.scss';
 
-import { getFilteredProducts } from './filterProducts';
+import { getFilteredProducts, hasActiveFilters } from './filterProducts';
 import type { FiltersState } from './filterProducts';
 
 const products: ProductData[] = catalog.products;
@@ -21,11 +22,12 @@ function createDefaultFiltersState(): FiltersState {
     sortValue: filters.sort[0],
     priceMin: filters.price_range.min,
     priceMax: filters.price_range.max,
-    fatGroup: null,
+    fatGroup: 'все',
     fillings: [],
   };
 }
 
+const defaultFiltersState: FiltersState = createDefaultFiltersState();
 const filtersState: FiltersState = createDefaultFiltersState();
 
 function Catalog(container: HTMLElement): void {
@@ -61,7 +63,11 @@ function Catalog(container: HTMLElement): void {
     type: 'radio',
     legend: 'Жирность:',
     name: 'fat_percent',
-    items: filters.fat_groups.map((group) => ({ textContent: group, value: group })),
+    items: filters.fat_groups.map((group) => ({
+      textContent: group,
+      value: group,
+      attributes: group === 'все' ? { checked: '' } : undefined,
+    })),
   });
 
   const checkBoxes = Fieldset({
@@ -114,6 +120,24 @@ function Catalog(container: HTMLElement): void {
     currentPage = page;
     totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
+    if (totalPages === 0) {
+      catalogList.replaceChildren(
+        EmptyState({
+          title: 'Ничего не найдено',
+          description: 'Попробуйте изменить параметры фильтрации',
+          action: Button({
+            as: 'button',
+            variant: 'tertiary',
+            size: 's',
+            textContent: 'Сбросить фильтры',
+            onClick: resetFilters,
+          }),
+        }),
+      );
+      paginationContainer.replaceChildren();
+      return;
+    }
+
     if (currentPage > totalPages) currentPage = totalPages;
 
     const startIndex = (currentPage - 1) * productsPerPage;
@@ -149,24 +173,41 @@ function Catalog(container: HTMLElement): void {
     renderPage(1);
   }
 
+  function updateResetButton(): void {
+    resetButton.classList.toggle('is-active', hasActiveFilters(filtersState, defaultFiltersState));
+  }
+
   function applyFilters(): void {
     filtersState.sortValue = select.getValue();
+
     const priceRange = range.getValue();
     filtersState.priceMin = priceRange.min;
     filtersState.priceMax = priceRange.max;
 
+    const fatValue = radioButtons.getValue();
+    filtersState.fatGroup = typeof fatValue === 'string' ? fatValue : 'все';
+
+    const fillingsValue = checkBoxes.getValue();
+    filtersState.fillings = Array.isArray(fillingsValue) ? fillingsValue : [];
+
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
-    resetButton.classList.add('is-active');
+
+    updateResetButton();
   }
 
   function resetFilters(): void {
     Object.assign(filtersState, createDefaultFiltersState());
+
     select.setValue(filtersState.sortValue);
     range.setValue({ min: filtersState.priceMin, max: filtersState.priceMax });
+    radioButtons.setValue(filtersState.fatGroup);
+    checkBoxes.setValue(filtersState.fillings);
+
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
-    resetButton.classList.remove('is-active');
+
+    updateResetButton();
   }
 
   function showFilters(): void {

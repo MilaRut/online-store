@@ -18,7 +18,16 @@ const comparators: Record<string, (a: ProductData, b: ProductData) => number> = 
 
 function getFilteredProducts(products: ProductData[], state: FiltersState): ProductData[] {
   const filtered = products.filter((product) => {
-    return product.price >= state.priceMin && product.price <= state.priceMax;
+    const matchesPrice = product.price >= state.priceMin && product.price <= state.priceMax;
+
+    const matchesFatGroup =
+      state.fatGroup === 'все' || state.fatGroup === null || product.fat_group === state.fatGroup;
+
+    const matchesFillings =
+      state.fillings.length === 0 ||
+      product.fillings.some((f) => state.fillings.includes(f.category));
+
+    return matchesPrice && matchesFatGroup && matchesFillings;
   });
 
   const result = [...filtered];
@@ -32,5 +41,16 @@ function getFilteredProducts(products: ProductData[], state: FiltersState): Prod
   return result;
 }
 
-export { getFilteredProducts };
+function hasActiveFilters(state: FiltersState, defaults: FiltersState): boolean {
+  return (
+    state.sortValue !== defaults.sortValue ||
+    state.priceMin !== defaults.priceMin ||
+    state.priceMax !== defaults.priceMax ||
+    state.fatGroup !== defaults.fatGroup ||
+    state.fillings.length !== defaults.fillings.length ||
+    state.fillings.some((filling) => !defaults.fillings.includes(filling))
+  );
+}
+
+export { getFilteredProducts, hasActiveFilters };
 export type { FiltersState };
