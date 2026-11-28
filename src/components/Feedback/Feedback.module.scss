@@ -11,9 +11,9 @@
   width: min(570px, 100vw);
   min-width: 320px;
   max-width: none;
-  min-height: 545px;
+  min-height: 0;
+  padding: clamp(32px, calc(32px + (100vw - 768px) * 16 / 256), 48px);
   overflow-y: auto;
-  padding: 48px;
   border: none;
   border-radius: 8px;
   background-color: $basic-extra-light;
@@ -37,8 +37,8 @@
 
 .feedback__close {
   position: absolute;
-  top: 24px;
-  right: 24px;
+  top: clamp(16px, calc(16px + (100vw - 768px) * 8 / 256), 24px);
+  right: clamp(16px, calc(16px + (100vw - 768px) * 8 / 256), 24px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,6 +83,7 @@
   @include font($ff-base, 900, 20px, 26px);
 
   margin: 0;
+  padding-right: clamp(20px, calc(20px - (100vw - 768px) * 20 / 256), 0px);
   color: $basic-extra-dark;
 }
 
@@ -173,20 +174,4 @@ textarea.feedback__input {
 .feedback__form[hidden],
 .feedback__success[hidden] {
   display: none;
-}
-
-@media (width <= 600px) {
-  .feedback__dialog {
-    min-height: 0;
-    padding: 48px 24px 32px;
-  }
-
-  .feedback__close {
-    top: 16px;
-    right: 16px;
-  }
-
-  .feedback__title {
-    padding-right: 20px;
-  }
 }
