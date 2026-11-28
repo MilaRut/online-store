@@ -36,8 +36,8 @@
   @include font(
     $ff-base,
     900,
-    clamp(18px, calc(18px + (100vw - 375px) * 14 / 649), 32px),
-    clamp(26px, calc(26px + (100vw - 375px) * 20 / 649), 46px)
+    clamp(18px, calc(18px + (100vw - 375px) * 14 / 1065), 32px),
+    clamp(26px, calc(26px + (100vw - 375px) * 20 / 1065), 46px)
   );
 
   margin: 0 0 16px;
@@ -196,6 +196,13 @@
     place-self: center end;
   }
 
+  .delivery__fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@include vp-1440 {
   .delivery__fields {
     grid-template-columns: minmax(170px, 0.4fr) minmax(0, 1fr);
     gap: 20px 16px;
