@@ -129,10 +129,95 @@ describe('getFilteredProducts - фильтрация по цене', () => {
 
     expect(result.map((p) => p.id)).toEqual([]);
   });
-
-  // TODO
-  // it('комбинируется с сортировкой', () => {});
 });
+
+describe('getFilteredProducts - фильтрация по жирности', () => {
+  it('при "все" не фильтрует', () => {
+    const products = [
+      makeProduct({ id: 1, fat_group: '0%' }),
+      makeProduct({ id: 2, fat_group: 'до 30%' }),
+      makeProduct({ id: 3, fat_group: 'выше 30%' }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ fatGroup: 'все' }));
+
+    expect(result.map((p) => p.id)).toEqual([1, 2, 3]);
+  });
+
+  it('при null не фильтрует', () => {
+    const products = [
+      makeProduct({ id: 1, fat_group: '0%' }),
+      makeProduct({ id: 2, fat_group: 'до 30%' }),
+      makeProduct({ id: 3, fat_group: 'выше 30%' }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ fatGroup: null }));
+
+    expect(result.map((p) => p.id)).toEqual([1, 2, 3]);
+  });
+
+  it('оставляет только товары с указанной группой', () => {
+    const products = [
+      makeProduct({ id: 1, fat_group: '0%' }),
+      makeProduct({ id: 2, fat_group: 'до 10%' }),
+      makeProduct({ id: 3, fat_group: 'до 30%' }),
+      makeProduct({ id: 4, fat_group: 'выше 30%' }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ fatGroup: 'до 10%' }));
+
+    expect(result.map((p) => p.id)).toEqual([2]);
+  });
+});
+
+describe('getFilteredProducts — фильтрация по наполнителям', () => {
+  it('при пустом массиве не фильтрует (включая товары без наполнителей)', () => {
+    const products = [
+      makeProduct({ id: 1, fillings: [{ category: 'джемы', name: 'малиновый' }] }),
+      makeProduct({ id: 2, fillings: [] }),
+      makeProduct({ id: 3, fillings: [{ category: 'фрукты', name: 'банан' }] }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ fillings: [] }));
+
+    expect(result.map((p) => p.id)).toEqual([1, 2, 3]);
+  });
+
+  it('оставляет товары, у которых хотя бы один наполнитель из выбранных', () => {
+    const products = [
+      makeProduct({ id: 1, fillings: [{ category: 'джемы', name: 'малиновый' }] }),
+      makeProduct({
+        id: 2,
+        fillings: [
+          { category: 'сиропы', name: 'карамель' },
+          { category: 'шоколадные', name: 'шарики' },
+        ],
+      }),
+      makeProduct({ id: 3, fillings: [{ category: 'фрукты', name: 'банан' }] }),
+      makeProduct({ id: 4, fillings: [] }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ fillings: ['джемы', 'шоколадные'] }));
+
+    expect(result.map((p) => p.id)).toEqual([1, 2]);
+  });
+
+  it('товары без наполнителей не проходят при непустом фильтре', () => {
+    const products = [
+      makeProduct({ id: 1, fillings: [{ category: 'джемы', name: 'малиновый' }] }),
+      makeProduct({ id: 2, fillings: [] }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ fillings: ['джемы'] }));
+
+    expect(result.map((p) => p.id)).toEqual([1]);
+  });
+});
+
+// TODO
+// describe('getFilteredProducts — комбинация фильтров', () => {
+//   it('применяет цену + жирность + наполнители + сортировку', () => {});
+// });
 
 describe('getFilteredProducts — иммутабельность', () => {
   it('не мутирует входной массив', () => {
