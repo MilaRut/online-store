@@ -151,6 +151,10 @@ function Catalog(container: HTMLElement): void {
 
   function applyFilters(): void {
     filtersState.sortValue = select.getValue();
+    const priceRange = range.getValue();
+    filtersState.priceMin = priceRange.min;
+    filtersState.priceMax = priceRange.max;
+
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
     resetButton.classList.add('is-active');
@@ -159,6 +163,7 @@ function Catalog(container: HTMLElement): void {
   function resetFilters(): void {
     Object.assign(filtersState, createDefaultFiltersState());
     select.setValue(filtersState.sortValue);
+    range.setValue({ min: filtersState.priceMin, max: filtersState.priceMax });
     filteredProducts = getFilteredProducts(products, filtersState);
     renderPage(1);
     resetButton.classList.remove('is-active');

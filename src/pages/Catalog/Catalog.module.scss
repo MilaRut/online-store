@@ -75,12 +75,13 @@
 }
 
 .catalog__list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 350px);
   justify-content: center;
   gap: 0 30px;
 
   @include vp-768 {
+    grid-template-columns: repeat(auto-fit, 270px);
     gap: 50px 30px;
   }
 }

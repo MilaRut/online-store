@@ -32,7 +32,7 @@ function makeState(overrides: Partial<FiltersState> = {}): FiltersState {
   };
 }
 
-describe('getFilteredProducts — сортировка', () => {
+describe('getFilteredProducts — сортировка по популярности', () => {
   it('сортирует по рейтингу по убыванию', () => {
     const products = [
       makeProduct({ id: 1, rating: 4.2, reviews_count: 999 }),
@@ -45,7 +45,8 @@ describe('getFilteredProducts — сортировка', () => {
     expect(result.map((p) => p.id)).toEqual([2, 3, 1]);
   });
 
-  // TODO: добавить сортировку при равном рейтинге
+  // TODO
+  // it('при равном рейтинге сортирует по количеству отзывов по убыванию', () => {});
 
   it('при полном равенстве сохраняет исходный порядок (стабильная сортировка)', () => {
     const products = [
@@ -68,17 +69,6 @@ describe('getFilteredProducts — сортировка', () => {
   });
 });
 
-describe('getFilteredProducts — иммутабельность', () => {
-  it('не мутирует входной массив', () => {
-    const products = [makeProduct({ id: 1, rating: 4.2 }), makeProduct({ id: 2, rating: 4.9 })];
-    const originalOrder = products.map((p) => p.id);
-
-    getFilteredProducts(products, makeState());
-
-    expect(products.map((p) => p.id)).toEqual(originalOrder);
-  });
-});
-
 describe('getFilteredProducts — сортировка по цене', () => {
   it('сортирует по возрастанию цены', () => {
     const products = [
@@ -92,7 +82,8 @@ describe('getFilteredProducts — сортировка по цене', () => {
     expect(result.map((p) => p.id)).toEqual([2, 3, 1]);
   });
 
-  // TODO: добавить сортировку по убыванию цены
+  // TODO
+  // it('сортирует по убыванию цены', () => {});
 });
 
 describe('getFilteredProducts — сортировка по названию', () => {
@@ -106,5 +97,50 @@ describe('getFilteredProducts — сортировка по названию', (
     const result = getFilteredProducts(products, makeState({ sortValue: 'по названию' }));
 
     expect(result.map((p) => p.id)).toEqual([1, 3, 2]);
+  });
+});
+
+describe('getFilteredProducts - фильтрация по цене', () => {
+  it('оставляет товары в диапазоне включительно', () => {
+    const products = [
+      makeProduct({ id: 1, price: 100 }),
+      makeProduct({ id: 2, price: 300 }),
+      makeProduct({ id: 3, price: 500 }),
+      makeProduct({ id: 4, price: 501 }),
+      makeProduct({ id: 5, price: 99 }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ priceMin: 100, priceMax: 500 }));
+    expect(result.map((p) => p.id)).toEqual([1, 2, 3]);
+  });
+
+  it('при дефолтном диапазоне пропускает все товары', () => {
+    const products = [makeProduct({ id: 1, price: 101 }), makeProduct({ id: 2, price: 490 })];
+
+    const result = getFilteredProducts(products, makeState({ priceMin: 100, priceMax: 500 }));
+
+    expect(result.map((p) => p.id)).toEqual([1, 2]);
+  });
+
+  it('возвращает пустой массив, если ничего не попало в диапазон', () => {
+    const products = [makeProduct({ id: 1, price: 99 }), makeProduct({ id: 2, price: 501 })];
+
+    const result = getFilteredProducts(products, makeState({ priceMin: 100, priceMax: 500 }));
+
+    expect(result.map((p) => p.id)).toEqual([]);
+  });
+
+  // TODO
+  // it('комбинируется с сортировкой', () => {});
+});
+
+describe('getFilteredProducts — иммутабельность', () => {
+  it('не мутирует входной массив', () => {
+    const products = [makeProduct({ id: 1, rating: 4.2 }), makeProduct({ id: 2, rating: 4.9 })];
+    const originalOrder = products.map((p) => p.id);
+
+    getFilteredProducts(products, makeState());
+
+    expect(products.map((p) => p.id)).toEqual(originalOrder);
   });
 });

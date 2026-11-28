@@ -17,7 +17,11 @@ const comparators: Record<string, (a: ProductData, b: ProductData) => number> = 
 };
 
 function getFilteredProducts(products: ProductData[], state: FiltersState): ProductData[] {
-  const result = [...products];
+  const filtered = products.filter((product) => {
+    return product.price >= state.priceMin && product.price <= state.priceMax;
+  });
+
+  const result = [...filtered];
 
   const comparator = comparators[state.sortValue];
 

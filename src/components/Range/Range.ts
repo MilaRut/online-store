@@ -5,13 +5,18 @@ import styles from './Range.module.scss';
 
 import { Input } from '../Input';
 
+type RangeElement = HTMLElement & {
+  getValue(): { min: number; max: number };
+  setValue(value: { min: number; max: number }): void;
+};
+
 function initRangeSlider(
   minInput: HTMLInputElement,
   maxInput: HTMLInputElement,
   minOutput: HTMLElement,
   maxOutput: HTMLElement,
   progress: HTMLElement,
-): void {
+): () => void {
   const MIN = Number(minInput.min);
   const MAX = Number(maxInput.max);
 
@@ -37,11 +42,16 @@ function initRangeSlider(
   minInput.addEventListener('input', update);
   maxInput.addEventListener('input', update);
   update();
+
+  return update;
 }
 
-function Range({ min, max }: PriceRange): HTMLElement {
+function Range({ min, max }: PriceRange): RangeElement {
   let minInput: HTMLInputElement | null = null;
   let maxInput: HTMLInputElement | null = null;
+
+  const MIN = min;
+  const MAX = max;
 
   const minOutput = createElement('span', {
     className: styles.range__minOutput,
@@ -106,7 +116,10 @@ function Range({ min, max }: PriceRange): HTMLElement {
     throw new Error('Не удалось создать поля диапазона цены');
   }
 
-  initRangeSlider(minInput, maxInput, minOutput, maxOutput, progress);
+  const minEl: HTMLInputElement = minInput;
+  const maxEl: HTMLInputElement = maxInput;
+
+  const update = initRangeSlider(minEl, maxEl, minOutput, maxOutput, progress);
 
   const rangeInputs = createElement('div', {
     className: styles.range__inputs,
@@ -118,10 +131,34 @@ function Range({ min, max }: PriceRange): HTMLElement {
     children: [slider, rangeInputs],
   });
 
-  return createElement('div', {
-    className: styles.range,
-    children: [legend, rangeWrapper],
-  });
+  const root: RangeElement = Object.assign(
+    createElement('div', {
+      className: styles.range,
+      children: [legend, rangeWrapper],
+    }),
+    {
+      getValue: () => ({
+        min: Number(minEl.value),
+        max: Number(maxEl.value),
+      }),
+
+      setValue: ({ min: nextMin, max: nextMax }: { min: number; max: number }) => {
+        let clampedMin = Math.max(MIN, Math.min(MAX, nextMin));
+        let clampedMax = Math.max(MIN, Math.min(MAX, nextMax));
+
+        if (clampedMin > clampedMax) {
+          [clampedMin, clampedMax] = [clampedMax, clampedMin];
+        }
+
+        minEl.value = String(clampedMin);
+        maxEl.value = String(clampedMax);
+        update();
+      },
+    },
+  );
+
+  return root;
 }
 
 export { Range };
+export type { RangeElement };
