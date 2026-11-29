@@ -1,0 +1,214 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.menu {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.menu__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba($basic-extra-dark, 0.55);
+  border: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.menu__panel {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  min-height: 100%;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: $basic-extra-light;
+  box-shadow: 0 8px 30px rgba($basic-extra-dark, 0.15);
+  transform: translateX(-100%);
+  transition: transform 300ms ease;
+}
+
+.menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+
+  > a {
+    margin-right: 0;
+  }
+}
+
+.menu__close {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: transparent;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition:
+    background-color $trans-default,
+    border-color $trans-default;
+
+  @include hover {
+    background-color: $special-bright;
+    border-color: $special-bright;
+
+    .menu__closeLine {
+      background-color: $basic-extra-light;
+    }
+  }
+
+  &:focus-visible {
+    background-color: $special-bright;
+    border-color: $special-bright;
+    outline: 2px solid $special-bright;
+    outline-offset: 3px;
+
+    .menu__closeLine {
+      background-color: $basic-extra-light;
+    }
+  }
+}
+
+.menu__closeLine {
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background-color: $basic-extra-dark;
+  border-radius: 2px;
+  transition: background-color $trans-default;
+
+  &:first-child {
+    transform: rotate(45deg);
+  }
+
+  &:last-child {
+    transform: rotate(-45deg);
+  }
+}
+
+.menu__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu__link {
+  display: block;
+  padding: 14px 16px;
+
+  @include font($ff-base, 500, 20px, 25px);
+
+  border-radius: 20px;
+  transition:
+    color $trans-default,
+    background-color $trans-default;
+
+  &:not(:global(.current)) {
+    @include hover {
+      background-color: rgba($special-extra-light, 0.5);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $basic-extra-dark;
+    outline-offset: 2px;
+  }
+}
+
+:global(.current) {
+  color: $special-extra-bright;
+  background-color: rgba($special-extra-light, 0.5);
+}
+
+.menu__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: auto;
+  padding-top: 32px;
+  border-top: 1px solid $basic-light;
+}
+
+.menu__phone {
+  @include font($ff-base, 700, 20px, 1.25);
+
+  transition: opacity $trans-default;
+
+  @include hover {
+    opacity: 0.7;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $basic-extra-dark;
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+}
+
+.menu__footer {
+  > ul {
+    gap: 16px;
+
+    a {
+      border-color: $special-bright;
+      transition:
+        background-color $trans-default,
+        border-color $trans-default;
+
+      svg {
+        color: $special-bright;
+        transition: color $trans-default;
+      }
+
+      @include hover {
+        background-color: $special-bright;
+        border-color: $special-bright;
+
+        svg {
+          color: $basic-extra-light;
+        }
+      }
+    }
+  }
+}
+
+.menu_open {
+  .menu__panel {
+    transform: translateX(0);
+  }
+
+  .menu__backdrop {
+    opacity: 1;
+  }
+}

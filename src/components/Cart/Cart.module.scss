@@ -1,0 +1,227 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.cart {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: flex;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+}
+
+.cart__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba($basic-extra-dark, 0.55);
+  border: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.cart__panel {
+  position: relative;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(320px, 100%);
+  min-height: 100%;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: $basic-extra-light;
+  box-shadow: 0 8px 30px rgba($basic-extra-dark, 0.15);
+  transform: translateX(100%);
+  transition: transform 300ms ease;
+}
+
+.cart__header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.cart__title {
+  margin: 0;
+  color: $basic-extra-dark;
+
+  @include font($ff-base, 700, 24px, 1.2);
+}
+
+.cart__close {
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  transition:
+    background-color $trans-default,
+    border-color $trans-default;
+
+  @include hover {
+    background-color: $special-bright;
+    border-color: $special-bright;
+
+    .cart__closeLine {
+      background-color: $basic-extra-light;
+    }
+  }
+
+  &:focus-visible {
+    background-color: $special-bright;
+    border-color: $special-bright;
+
+    .cart__closeLine {
+      background-color: $basic-extra-light;
+    }
+  }
+}
+
+.cart__closeLine {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 2px;
+  background-color: $basic-extra-dark;
+  border-radius: 2px;
+  transition: background-color $trans-default;
+
+  &:first-child {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  &:last-child {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+}
+
+.cart__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+.cart__panel:has(.cart__items) > .cart__header {
+  margin-bottom: 20px;
+}
+
+.cart__panel .cart__emptyState {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  gap: 0;
+}
+
+.cart__panel .cart__emptyState > p:first-child {
+  max-width: 192px;
+  margin: 0;
+
+  @include font($ff-base, 700, 24px, 30px);
+
+  text-align: center;
+  color: $basic-extra-dark;
+}
+
+.cart_open {
+  .cart__panel {
+    transform: translateX(0);
+  }
+
+  .cart__backdrop {
+    opacity: 1;
+  }
+}
+
+@include vp-768 {
+  .cart {
+    position: absolute;
+    inset: auto;
+    top: calc(100% + 8px);
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(490px, calc(100vw - 32px));
+    min-height: 0;
+    height: auto;
+    max-height: calc(100vh - 26px);
+    padding: 0;
+    overflow: visible;
+    background-color: $basic-extra-light;
+    border-radius: 4px;
+    box-shadow: 0 8px 16px 0 rgba($basic-extra-dark, 0.12);
+
+    &[open] {
+      display: flex;
+    }
+  }
+
+  .cart:has(.cart__emptyState) {
+    width: 288px;
+  }
+
+  .cart__backdrop {
+    display: none;
+  }
+
+  .cart__panel {
+    position: static;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 0;
+    padding: 35px 44px;
+    overflow-y: auto;
+    background: transparent;
+    border-radius: 4px;
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+
+  .cart__header {
+    display: flex;
+  }
+
+  .cart__close {
+    display: none;
+  }
+
+  .cart__content {
+    flex: 0 0 auto;
+  }
+
+  :global(html:has(dialog[open][aria-label='Корзина'])) {
+    overflow-y: auto;
+  }
+}
