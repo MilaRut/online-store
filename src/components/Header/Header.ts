@@ -1,6 +1,8 @@
 import { Button } from '@/components/Button';
-import { Icon } from '@/components/Icon';
+import { Cart } from '@/components/Cart';
+import { CartButton } from '@/components/CartButton';
 import { Logo } from '@/components/Logo';
+import { Menu } from '@/components/Menu';
 import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
 
 import styles from './Header.module.scss';
@@ -8,10 +10,35 @@ import styles from './Header.module.scss';
 type HeaderElements = {
   element: HTMLElement;
   catalogLink: HTMLAnchorElement;
-  cartButton: HTMLElement;
+  cartButton: ReturnType<typeof CartButton>;
+  menu: ReturnType<typeof Menu>;
 };
 
 function Header(): HeaderElements {
+  const menuIcon = createElement('span', {
+    className: styles.header__menuIcon,
+    children: [createElement('span'), createElement('span')],
+  });
+
+  const menuButton = Button({
+    className: styles.header__menuButton,
+    variant: 'custom',
+    size: 's',
+    attributes: {
+      'aria-label': 'Открыть меню',
+      'aria-expanded': 'false',
+      'data-header': 'menu',
+    },
+    children: [menuIcon],
+  });
+
+  const menuSlot = createElement('div', {
+    className: styles.header__menuSlot,
+    children: [menuButton],
+  });
+
+  const menu = Menu(menuButton);
+
   const aboutLink = createElement('a', {
     className: styles.header__link,
     textContent: 'О нас',
@@ -50,31 +77,22 @@ function Header(): HeaderElements {
     },
   });
 
-  const cartButton = Button({
-    className: styles.header__cart,
-    variant: 'custom',
-    attributes: {
-      'data-header': 'cart',
-    },
-    children: [
-      Icon({ name: 'cart-small' }),
-      createElement('span', {
-        textContent: 'Пусто',
-        className: styles.header__cartText,
-      }),
-    ],
-  });
+  const cartButton = CartButton();
+  const cart = Cart(cartButton);
 
-  cartButton.hidden = true;
+  const cartSlot = createElement('div', {
+    className: styles.header__cartSlot,
+    children: [cartButton.element, cart.element],
+  });
 
   const actions = createElement('div', {
     className: styles.header__actions,
-    children: [phone, cartButton],
+    children: [phone, cartSlot],
   });
 
   const headerContainer = createElement('div', {
     className: 'container',
-    children: [Logo(), nav, actions],
+    children: [menuSlot, Logo(), nav, actions, menu.element],
   });
 
   const element = createElement('header', {
@@ -86,6 +104,7 @@ function Header(): HeaderElements {
     element,
     catalogLink,
     cartButton,
+    menu,
   };
 }
 

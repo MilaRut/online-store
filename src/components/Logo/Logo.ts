@@ -8,7 +8,7 @@ function Logo(): HTMLElement {
     className: styles.logo__image,
     attributes: {
       src: logo,
-      alt: 'EllacyShop',
+      alt: 'GllacyShop',
       width: '137',
       height: '56',
     },
@@ -18,7 +18,7 @@ function Logo(): HTMLElement {
     className: styles.logo,
     attributes: {
       href: getPageUrl('home'),
-      'aria-label': 'EllacyShop — на главную',
+      'aria-label': 'GllacyShop — на главную',
     },
     children: [logoImage],
   });
