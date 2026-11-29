@@ -3,6 +3,8 @@ type ProductFilling = {
   name: string;
 };
 
+type GiftCategory = 'fruit' | 'plombir' | null;
+
 type ProductData = {
   id: number | string;
   name: string;
@@ -14,6 +16,7 @@ type ProductData = {
   fat_percent: number;
   fat_group: string;
   fillings: ProductFilling[];
+  giftCategory?: GiftCategory;
 };
 
-export type { ProductData, ProductFilling };
+export type { ProductData, ProductFilling, GiftCategory };

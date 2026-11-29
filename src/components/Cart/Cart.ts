@@ -1,9 +1,11 @@
 import { Button } from '@/components/Button';
 import type { CartButtonElements } from '@/components/CartButton';
 import { EmptyState } from '@/components/EmptyState';
+import type { Gift } from '@/data/gifts';
 import { PROMO_CODES } from '@/data/promocodes';
 import type { ProductData } from '@/types';
 import { createElement, resolveProductImage } from '@/utils';
+import { getCartGifts } from '@/utils/getCartGifts';
 
 import styles from './Cart.module.scss';
 
@@ -136,7 +138,6 @@ function Cart(trigger: CartButtonElements): CartElements {
   function createQuantityControl(product: ProductData, quantity: number): HTMLElement {
     const minusButton = createElement('button', {
       className: styles.cart__quantityButton,
-      textContent: '−',
       attributes: {
         type: 'button',
         'aria-label': 'Уменьшить количество',
@@ -156,8 +157,7 @@ function Cart(trigger: CartButtonElements): CartElements {
     });
 
     const plusButton = createElement('button', {
-      className: styles.cart__quantityButton,
-      textContent: '+',
+      className: `${styles.cart__quantityButton} ${styles.cart__quantityButtonPlus}`,
       attributes: {
         type: 'button',
         'aria-label': 'Увеличить количество',
@@ -230,7 +230,6 @@ function Cart(trigger: CartButtonElements): CartElements {
 
     const removeButton = createElement('button', {
       className: styles.cart__remove,
-      textContent: '×',
       attributes: {
         type: 'button',
         'aria-label': `Удалить ${product.name}`,
@@ -319,8 +318,59 @@ function Cart(trigger: CartButtonElements): CartElements {
     });
   }
 
+  function createGiftSection(gifts: Gift[]): HTMLElement {
+    const title = createElement('h3', {
+      className: styles.cart__giftsTitle,
+      textContent: 'Подарки к заказу',
+    });
+
+    const giftItems = gifts.map((gift) => {
+      const image = createElement('img', {
+        className: styles.cart__giftImage,
+        attributes: {
+          src: gift.image,
+          alt: '',
+          width: '48',
+          height: '48',
+          loading: 'lazy',
+        },
+      });
+
+      const name = createElement('h4', {
+        className: styles.cart__giftName,
+        textContent: gift.name,
+      });
+
+      const description = createElement('p', {
+        className: styles.cart__giftDescription,
+        textContent: gift.description,
+      });
+
+      const status = createElement('span', {
+        className: styles.cart__giftStatus,
+        textContent: 'Бесплатно · 1 шт.',
+      });
+
+      const info = createElement('div', {
+        className: styles.cart__giftInfo,
+        children: [name, description, status],
+      });
+
+      return createElement('div', {
+        className: styles.cart__gift,
+        children: [image, info],
+      });
+    });
+
+    return createElement('section', {
+      className: styles.cart__gifts,
+      children: [title, ...giftItems],
+    });
+  }
+
   function renderCart(): void {
     const items = getCartItems();
+    const gifts = getCartGifts(items);
 
     headerTitle.hidden = items.length === 0;
     trigger.setCount(getCartCount());
@@ -347,6 +397,8 @@ function Cart(trigger: CartButtonElements): CartElements {
       children: items.map(createCartItem),
     });
 
+    const giftSection = gifts.length > 0 ? createGiftSection(gifts) : null;
+
     const promoSection = createPromoSection();
 
     const checkoutButton = Button({
@@ -356,7 +408,12 @@ function Cart(trigger: CartButtonElements): CartElements {
       textContent: `Оформить заказ * ${formatMoney(calculateTotal())}`,
     });
 
-    content.replaceChildren(itemList, promoSection, checkoutButton);
+    content.replaceChildren(
+      itemList,
+      ...(giftSection ? [giftSection] : []),
+      promoSection,
+      checkoutButton,
+    );
   }
 
   function handlePanelTransitionEnd(event: TransitionEvent): void {
@@ -441,10 +498,16 @@ function Cart(trigger: CartButtonElements): CartElements {
     }
   }
 
-  function handleDesktopScroll(): void {
-    if (element.open && !mobileMedia.matches) {
-      close(false);
+  function handleDesktopScroll(event: Event): void {
+    if (!element.open || mobileMedia.matches) {
+      return;
     }
+
+    if (event.target instanceof Node && panel.contains(event.target)) {
+      return;
+    }
+
+    close(false);
   }
 
   panel.addEventListener('transitionend', handlePanelTransitionEnd);
