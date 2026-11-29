@@ -35,13 +35,33 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   gap: 24px;
 
-  label {
-    flex-grow: 1;
-    max-width: 332px;
+  @include vp-1024 {
+    flex-wrap: nowrap;
   }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.subscription__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 4px;
+  width: 100%;
+  max-width: 332px;
+}
+
+.subscription__error {
+  @include font($ff-base, 400, 12px, 17px);
+
+  color: $status-error;
+  visibility: hidden;
 }
 
 .subscription__input {
@@ -71,4 +91,23 @@
       box-shadow: 0 0 0 2px $basic-extra-dark;
     }
   }
+
+  &[aria-invalid='true'] {
+    box-shadow: 0 0 0 1px $status-error;
+
+    @include hover {
+      box-shadow: 0 0 0 1px $status-error;
+    }
+  }
+}
+
+.subscription__success {
+  @include font($ff-base, 400, 16px, 22px);
+
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  color: $basic-extra-dark;
+  background-color: $basic-extra-light;
+  border-radius: 4px;
 }
