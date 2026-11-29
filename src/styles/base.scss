@@ -16,7 +16,8 @@ body {
   min-height: 100dvh;
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 20px;
+  scroll-padding-top: 70px;
+  scrollbar-color: $special-extra-bright $special-neutral;
 }
 
 html {
@@ -86,4 +87,23 @@ main section + section {
 
   margin-bottom: 8px;
   padding-left: 16px;
+}
+
+::-webkit-scrollbar {
+  @include vp-1024 {
+    width: 12px;
+  }
+}
+
+::-webkit-scrollbar-track {
+  @include vp-1024 {
+    background: $special-neutral;
+  }
+}
+
+::-webkit-scrollbar-thumb {
+  @include vp-1024 {
+    background: $special-extra-bright;
+    border-radius: 10px;
+  }
 }

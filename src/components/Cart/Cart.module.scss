@@ -164,6 +164,7 @@
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: $basic-neutral transparent;
+  scrollbar-color: $special-neutral transparent;
 
   &::-webkit-scrollbar {
     width: 5px;
@@ -175,6 +176,7 @@
 
   &::-webkit-scrollbar-thumb {
     background-color: $basic-neutral;
+    background-color: $special-neutral;
     border-radius: 4px;
   }
 }
@@ -606,7 +608,7 @@
   }
 }
 
-@media (width <= 767px) {
+@media (width <=767px) {
   .cart__panel {
     width: min(360px, 100%);
     padding: 24px 20px;

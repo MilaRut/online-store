@@ -76,7 +76,7 @@
 
 .catalog__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, 350px);
+  grid-template-columns: minmax(0, 343px);
   justify-content: center;
   gap: 0 30px;
 

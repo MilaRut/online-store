@@ -111,10 +111,9 @@
 
   .footer__nav {
     grid-template-columns: repeat(2, auto);
-    justify-content: center;
-    justify-items: center;
+    justify-items: flex-start;
     gap: 8px 24px;
-    text-align: center;
+    text-align: left;
   }
 
   .footer__copyright {
