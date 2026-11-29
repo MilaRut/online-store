@@ -1,0 +1,54 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.article {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: $basic-white;
+}
+
+.article__content {
+  position: relative;
+  padding: 24px;
+
+  @include vp-768 {
+    padding: 32px;
+  }
+}
+
+.article__image {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  opacity: 0.4;
+  transform: translateY(-50%);
+
+  @include vp-1024 {
+    opacity: 1;
+    right: -64px;
+  }
+}
+
+.article__title {
+  @include font($ff-base, 400, $fz-default, 1.25);
+
+  color: $basic-dark;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.artlcie__link {
+  @include font($ff-base, 700, 24px, 1.25);
+
+  display: block;
+  max-width: 303px;
+  position: relative;
+  z-index: 1;
+  transition: color $trans-default;
+
+  @include hover {
+    color: $special-extra-bright;
+  }
+}
