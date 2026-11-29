@@ -1,4 +1,5 @@
 import { Button } from '@/components/Button';
+import { Cart } from '@/components/Cart';
 import { CartButton } from '@/components/CartButton';
 import { Logo } from '@/components/Logo';
 import { Menu } from '@/components/Menu';
@@ -77,12 +78,11 @@ function Header(): HeaderElements {
   });
 
   const cartButton = CartButton();
-
-  cartButton.element.hidden = true;
+  const cart = Cart(cartButton);
 
   const cartSlot = createElement('div', {
     className: styles.header__cartSlot,
-    children: [cartButton.element],
+    children: [cartButton.element, cart.element],
   });
 
   const actions = createElement('div', {

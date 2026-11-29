@@ -139,6 +139,7 @@
 }
 
 .header__cartSlot {
+  position: relative;
   grid-area: cart;
   justify-self: end;
   width: 55px;
@@ -153,22 +154,6 @@
 }
 
 @include vp-768 {
-  .header__menuButton {
-    position: relative;
-    top: 0;
-    left: 0;
-  }
-
-  .header__cartSlot {
-    > [data-header='cart'] {
-      position: relative;
-      top: 0;
-      right: 0;
-    }
-  }
-}
-
-@include vp-1024 {
   .header {
     & :global(.container) {
       display: flex;
@@ -186,7 +171,7 @@
     left: 50%;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: clamp(10px, calc(10px + (100vw - 768px) * 6 / 256), 16px);
     transform: translateX(-50%);
   }
 
@@ -198,11 +183,17 @@
   .header__actions {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: clamp(10px, calc(10px + (100vw - 768px) * 5 / 256), 15px);
   }
 
   .header__cartSlot {
     width: auto;
     height: auto;
+
+    > [data-header='cart'] {
+      position: relative;
+      top: auto;
+      right: auto;
+    }
   }
 }

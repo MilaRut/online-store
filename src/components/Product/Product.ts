@@ -1,4 +1,5 @@
 import { Button } from '@/components/Button';
+import { addProductToCart, isProductInCart } from '@/components/Cart/cartStore';
 import { Icon } from '@/components/Icon';
 import type { ProductData } from '@/types';
 import { createElement, resolveProductImage, formatPrice } from '@/utils';
@@ -50,13 +51,25 @@ function Product({
   const addBtn = Button({
     className: styles.product__button,
     variant: 'custom',
-    disabled: addButtonDisabled,
+    disabled: addButtonDisabled || isProductInCart(productId),
     attributes: {
       'data-id': productId,
+      'data-product-cart-button': 'true',
+      'data-product-disabled': String(addButtonDisabled),
       'aria-label': `Добавить «${data.name}» в корзину`,
     },
     children: [Icon({ name: 'cart-add' })],
-    onClick: onAddToCart ? () => onAddToCart(data) : undefined,
+    onClick: () => {
+      if (addButtonDisabled || isProductInCart(productId)) {
+        return;
+      }
+
+      if (onAddToCart) {
+        onAddToCart(data);
+      } else {
+        addProductToCart(data);
+      }
+    },
   });
 
   const cardFooter = createElement('div', {
