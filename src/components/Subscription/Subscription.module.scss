@@ -1,0 +1,74 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.subscription {
+  background: repeating-linear-gradient(
+    -45deg,
+    #69a9ff 0 8px,
+    #edf1f5 8px 22px,
+    #ff2f64 22px 30px,
+    #edf1f5 30px 44px
+  );
+  padding: 6px;
+  border-radius: 16px;
+}
+
+.subscription__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: $basic-extra-light;
+  border-radius: 16px;
+  padding: 26px;
+  height: 100%;
+}
+
+.subscription__text {
+  @include font($ff-base, 400, $fz-default, 1.38);
+
+  color: $basic-dark;
+}
+
+.subscription__form {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+
+  label {
+    flex-grow: 1;
+    max-width: 332px;
+  }
+}
+
+.subscription__input {
+  @include font($ff-base, 400, $fz-default, 1.25);
+
+  width: 100%;
+  box-shadow: 0 0 0 1px $basic-neutral;
+  border: none;
+  border-radius: 4px;
+  padding: 14px 16px;
+
+  &::placeholder {
+    font: inherit;
+    color: $basic-neutral;
+    opacity: 1;
+  }
+
+  @include hover {
+    box-shadow: 0 0 0 1px $basic-extra-dark;
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px $basic-extra-dark;
+
+    @include hover {
+      box-shadow: 0 0 0 2px $basic-extra-dark;
+    }
+  }
+}
