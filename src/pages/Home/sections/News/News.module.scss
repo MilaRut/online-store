@@ -1,0 +1,12 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.news {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+
+  @include vp-768 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
