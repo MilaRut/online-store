@@ -18,6 +18,7 @@
       "reviews_count": 1840,
       "fat_percent": 12,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "джемы",
@@ -35,6 +36,7 @@
       "reviews_count": 1320,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "шоколадные",
@@ -52,6 +54,7 @@
       "reviews_count": 980,
       "fat_percent": 14,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "джемы",
@@ -69,6 +72,7 @@
       "reviews_count": 1150,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "сахарные посыпки",
@@ -86,6 +90,7 @@
       "reviews_count": 610,
       "fat_percent": 12,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "джемы",
@@ -103,6 +108,7 @@
       "reviews_count": 540,
       "fat_percent": 14,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "фрукты",
@@ -120,6 +126,7 @@
       "reviews_count": 2100,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "шоколадные",
@@ -137,6 +144,7 @@
       "reviews_count": 1470,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "фрукты",
@@ -154,6 +162,7 @@
       "reviews_count": 420,
       "fat_percent": 0,
       "fat_group": "0%",
+      "giftCategory": "fruit",
       "fillings": [],
       "image": "img/09.jpg"
     },
@@ -166,6 +175,7 @@
       "reviews_count": 380,
       "fat_percent": 14,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "сиропы",
@@ -183,6 +193,7 @@
       "reviews_count": 1260,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "сиропы",
@@ -200,6 +211,7 @@
       "reviews_count": 890,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [],
       "image": "img/12.jpg"
     },
@@ -212,6 +224,7 @@
       "reviews_count": 560,
       "fat_percent": 0,
       "fat_group": "0%",
+      "giftCategory": "fruit",
       "fillings": [
         {
           "category": "фрукты",
@@ -229,6 +242,7 @@
       "reviews_count": 720,
       "fat_percent": 16,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "фрукты",
@@ -246,6 +260,7 @@
       "reviews_count": 1010,
       "fat_percent": 18,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "сиропы",
@@ -267,6 +282,7 @@
       "reviews_count": 640,
       "fat_percent": 22,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "сиропы",
@@ -288,6 +304,7 @@
       "reviews_count": 1190,
       "fat_percent": 14,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "джемы",
@@ -309,6 +326,7 @@
       "reviews_count": 700,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "шоколадные",
@@ -326,6 +344,7 @@
       "reviews_count": 530,
       "fat_percent": 17,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "сиропы",
@@ -347,6 +366,7 @@
       "reviews_count": 340,
       "fat_percent": 6,
       "fat_group": "до 10%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "джемы",
@@ -364,6 +384,7 @@
       "reviews_count": 450,
       "fat_percent": 3.5,
       "fat_group": "до 10%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "фрукты",
@@ -389,6 +410,7 @@
       "reviews_count": 1380,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "шоколадные",
@@ -406,6 +428,7 @@
       "reviews_count": 410,
       "fat_percent": 12,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "шоколадные",
@@ -423,6 +446,7 @@
       "reviews_count": 980,
       "fat_percent": 14,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "сиропы",
@@ -440,6 +464,7 @@
       "reviews_count": 260,
       "fat_percent": 0,
       "fat_group": "0%",
+      "giftCategory": "fruit",
       "fillings": [
         {
           "category": "фрукты",
@@ -457,6 +482,7 @@
       "reviews_count": 240,
       "fat_percent": 0,
       "fat_group": "0%",
+      "giftCategory": "fruit",
       "fillings": [
         {
           "category": "фрукты",
@@ -474,6 +500,7 @@
       "reviews_count": 860,
       "fat_percent": 13,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "сахарные посыпки",
@@ -495,6 +522,7 @@
       "reviews_count": 1230,
       "fat_percent": 16,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "шоколадные",
@@ -512,6 +540,7 @@
       "reviews_count": 2400,
       "fat_percent": 15,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [],
       "image": "img/29.jpg"
     },
@@ -524,6 +553,7 @@
       "reviews_count": 590,
       "fat_percent": 18,
       "fat_group": "до 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "шоколадные",
@@ -545,6 +575,7 @@
       "reviews_count": 300,
       "fat_percent": 0,
       "fat_group": "0%",
+      "giftCategory": "fruit",
       "fillings": [
         {
           "category": "фрукты",
@@ -570,6 +601,7 @@
       "reviews_count": 670,
       "fat_percent": 20,
       "fat_group": "до 30%",
+      "giftCategory": "plombir",
       "fillings": [
         {
           "category": "сиропы",
@@ -591,6 +623,7 @@
       "reviews_count": 220,
       "fat_percent": 9,
       "fat_group": "до 10%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "джемы",
@@ -608,6 +641,7 @@
       "reviews_count": 310,
       "fat_percent": 33,
       "fat_group": "выше 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "сиропы",
@@ -625,6 +659,7 @@
       "reviews_count": 480,
       "fat_percent": 32,
       "fat_group": "выше 30%",
+      "giftCategory": null,
       "fillings": [
         {
           "category": "фрукты",
@@ -646,6 +681,7 @@
       "reviews_count": 130,
       "fat_percent": 0,
       "fat_group": "0%",
+      "giftCategory": "fruit",
       "fillings": [
         {
           "category": "фрукты",
