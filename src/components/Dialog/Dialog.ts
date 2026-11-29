@@ -6,6 +6,7 @@ import { Button } from '../Button';
 
 type DialogOptions = {
   className?: string;
+  contentClassName?: string;
   children: (Node | string)[];
   closeOnBackdrop?: boolean;
   onClose?: () => void;
@@ -14,13 +15,14 @@ type DialogOptions = {
 
 function Dialog({
   className,
+  contentClassName,
   children,
   closeOnBackdrop = true,
   onClose,
   attributes,
 }: DialogOptions): HTMLDialogElement {
   const content = createElement('div', {
-    className: styles.dialog__content,
+    className: [styles.dialog__content, contentClassName].filter(Boolean).join(' '),
     children: [...children],
   });
 

@@ -1,4 +1,5 @@
 import { Product } from '@/components/Product';
+import { ProductDialog } from '@/components/ProductDialog';
 import catalog from '@/data/catalog.json';
 import type { ProductData } from '@/types';
 import { createElement, getPopularProducts } from '@/utils';
@@ -9,6 +10,7 @@ const products: ProductData[] = catalog.products;
 
 function PopularProducts(): HTMLElement {
   const popularProducts = getPopularProducts(products);
+  const productDialog = ProductDialog();
 
   const title = createElement('h2', {
     className: styles.popularProducts__title,
@@ -20,13 +22,14 @@ function PopularProducts(): HTMLElement {
     children: popularProducts.map((product) =>
       Product({
         data: product,
+        onOpen: productDialog.showProduct,
       }),
     ),
   });
 
   return createElement('section', {
     className: styles.popularProducts,
-    children: [title, list],
+    children: [title, list, productDialog],
   });
 }
 

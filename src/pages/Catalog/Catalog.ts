@@ -3,6 +3,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { Fieldset } from '@/components/Fieldset';
 import { Pagination } from '@/components/Pagination';
 import { Product } from '@/components/Product';
+import { ProductDialog } from '@/components/ProductDialog';
 import { Range } from '@/components/Range';
 import { Select } from '@/components/Select';
 import catalog from '@/data/catalog.json';
@@ -116,6 +117,8 @@ function Catalog(container: HTMLElement): void {
 
   const paginationContainer = createElement('div');
 
+  const productDialog = ProductDialog();
+
   const renderPage = (page: number): void => {
     currentPage = page;
     totalPages = Math.ceil(filteredProducts.length / productsPerPage);
@@ -143,7 +146,11 @@ function Catalog(container: HTMLElement): void {
     const startIndex = (currentPage - 1) * productsPerPage;
     const pageProducts = filteredProducts.slice(startIndex, startIndex + productsPerPage);
 
-    catalogList.replaceChildren(...pageProducts.map((product) => Product({ data: product })));
+    catalogList.replaceChildren(
+      ...pageProducts.map((product) =>
+        Product({ data: product, onOpen: productDialog.showProduct }),
+      ),
+    );
 
     paginationContainer.replaceChildren(
       Pagination({
@@ -161,7 +168,14 @@ function Catalog(container: HTMLElement): void {
 
   const pageContainer = createElement('div', {
     className: 'container',
-    children: [heading, filtersToggle, filtersContainer, catalogList, paginationContainer],
+    children: [
+      heading,
+      filtersToggle,
+      filtersContainer,
+      catalogList,
+      paginationContainer,
+      productDialog,
+    ],
   });
 
   container.replaceChildren(pageContainer);
