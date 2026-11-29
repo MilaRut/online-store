@@ -3,8 +3,8 @@
 .logo {
   display: block;
   flex-shrink: 0;
-  margin-right: 16px;
   transition: opacity $trans-default;
+  width: clamp(120px, calc(120px + (100vw - 320px) * 20 / 160), 137px);
 
   &:hover {
     opacity: 0.7;
@@ -19,7 +19,7 @@
 
 .logo__image {
   display: block;
-  width: 137px;
-  height: 56px;
+  width: clamp(120px, calc(120px + (100vw - 320px) * 17 / 160), 137px);
+  height: clamp(49px, calc(49px + (100vw - 320px) * 7 / 160), 56px);
   object-fit: contain;
 }

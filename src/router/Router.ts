@@ -30,7 +30,7 @@ function updatePage(
   header.element.hidden = route === routes['*'];
   footer.hidden = route === routes['*'];
 
-  updateHeader(header.catalogLink, header.cartButton, pathname);
+  updateHeader(header.catalogLink, header.cartButton.element, header.menu.catalogLink, pathname);
 
   document.title = route.title;
   route.page(container);
@@ -68,6 +68,7 @@ function initRouter(container: HTMLElement, header: HeaderElements, footer: HTML
   });
 
   window.addEventListener('popstate', () => {
+    header.menu.close(false);
     updatePage(container, header, footer, window.location.hash);
   });
 

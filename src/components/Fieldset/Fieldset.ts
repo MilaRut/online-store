@@ -22,7 +22,7 @@ type FieldsetOptions = {
   itemClassName?: string;
 };
 
-type FieldsetElement = HTMLElement & {
+type FieldsetElement = HTMLFieldSetElement & {
   getValue(): string | string[] | null;
   setValue(value: string | string[] | null): void;
 };
@@ -30,12 +30,14 @@ type FieldsetElement = HTMLElement & {
 function Fieldset(options: FieldsetOptions): FieldsetElement {
   const { type, legend, name, items, className, itemClassName } = options;
 
-  const legendEl = createElement('p', {
+  const inputs: HTMLInputElement[] = [];
+
+  const legendEl = createElement('legend', {
     className: 'control-label',
     textContent: legend,
   });
 
-  const list = createElement('fieldset', {
+  const list = createElement('div', {
     className: styles.fieldset__list,
     children: items.map((item) =>
       Input({
@@ -48,39 +50,41 @@ function Fieldset(options: FieldsetOptions): FieldsetElement {
           ...item.attributes,
         },
         events: item.events,
+        onInputCreated: (input) => {
+          inputs.push(input);
+        },
       }),
     ),
   });
 
   const root: FieldsetElement = Object.assign(
-    createElement('div', {
+    createElement('fieldset', {
       className: [styles.fieldset, className].filter(Boolean).join(' '),
       children: [legendEl, list],
     }),
     {
       getValue(): string | string[] | null {
-        const inputs = list.querySelectorAll<HTMLInputElement>('input');
-
         if (type === 'radio') {
-          const checked = [...inputs].find((input) => input.checked);
+          const checked = inputs.find((input) => input.checked);
           return checked ? checked.value : null;
         }
 
-        return [...inputs].filter((input) => input.checked).map((input) => input.value);
+        return inputs.filter((input) => input.checked).map((input) => input.value);
       },
 
       setValue(value: string | string[] | null): void {
-        const inputs = list.querySelectorAll<HTMLInputElement>('input');
-
         if (type === 'radio') {
           const target = typeof value === 'string' ? value : null;
+
           inputs.forEach((input) => {
             input.checked = input.value === target;
           });
+
           return;
         }
 
         const targets = Array.isArray(value) ? value : [];
+
         inputs.forEach((input) => {
           input.checked = targets.includes(input.value);
         });
