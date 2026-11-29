@@ -1,0 +1,80 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 32px;
+  width: min(570px, 100vw);
+  min-width: 320px;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: none;
+  border-radius: 8px;
+  background-color: $basic-extra-light;
+  box-shadow: 0 15px 40px 0 rgb(45 52 64 / 12%);
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background-color: rgb(45 52 64 / 60%);
+    backdrop-filter: blur(2px);
+  }
+}
+
+.dialog[open] {
+  display: flex;
+}
+
+.dialog__content {
+  position: relative;
+  padding: clamp(32px, calc(32px + (100vw - 768px) * 16 / 256), 48px);
+}
+
+.dialog__close {
+  position: absolute;
+  top: clamp(16px, calc(16px + (100vw - 768px) * 8 / 256), 24px);
+  right: clamp(16px, calc(16px + (100vw - 768px) * 8 / 256), 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  font-size: 0;
+  color: $basic-extra-dark;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &::before,
+  &::after {
+    position: absolute;
+    width: 17px;
+    height: 1px;
+    background-color: currentcolor;
+    content: '';
+  }
+
+  &::before {
+    transform: rotate(45deg);
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+
+  &:hover {
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $basic-extra-dark;
+    outline-offset: 3px;
+  }
+}
