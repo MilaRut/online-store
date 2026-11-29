@@ -11,6 +11,7 @@ type ProductOptions = {
   className?: string;
   addButtonDisabled?: boolean;
   onAddToCart?: (product: ProductData) => void;
+  onOpen?: (product: ProductData) => void;
 };
 
 function Product({
@@ -18,6 +19,7 @@ function Product({
   className,
   addButtonDisabled = false,
   onAddToCart,
+  onOpen,
 }: ProductOptions): HTMLElement {
   const productId = String(data.id);
 
@@ -41,6 +43,16 @@ function Product({
   const description = createElement('p', {
     className: styles.product__descr,
     textContent: data.description,
+  });
+
+  const infoButton = Button({
+    className: styles.product__infoBtn,
+    textContent: 'Подробнее',
+    type: 'button',
+    variant: 'custom',
+    size: 's',
+    attributes: { 'aria-label': `Подробнее о «${data.name}»` },
+    onClick: () => onOpen?.(data),
   });
 
   const price = createElement('p', {
@@ -82,7 +94,7 @@ function Product({
     attributes: {
       'data-id': productId,
     },
-    children: [image, title, description, cardFooter],
+    children: [image, title, description, infoButton, cardFooter],
   });
 }
 

@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { emailSchema } from './emailSchema';
+
 const feedbackSchema = z.object({
   name: z
     .string()
@@ -12,11 +14,7 @@ const feedbackSchema = z.object({
     .max(60, 'Имя не должно быть длиннее 60 символов')
     .regex(/^[a-zа-яё\s'-]+$/i, 'Проверьте имя'),
 
-  email: z
-    .string()
-    .trim()
-    .email('Укажите корректный email. Например: name@example.com')
-    .max(254, 'Слишком длинный email'),
+  email: emailSchema,
 
   message: z
     .string()

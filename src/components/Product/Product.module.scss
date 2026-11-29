@@ -52,11 +52,24 @@
 .product__descr {
   @include font($ff-base, 400, $fz-default, 1.38);
 
+  flex-grow: 1;
   text-align: right;
   margin-bottom: 16px;
 
   @include vp-768 {
     text-align: center;
+  }
+}
+
+.product__infoBtn {
+  margin-bottom: 8px;
+  padding: 8px;
+  color: $special-extra-bright;
+  opacity: 0.7;
+  transition: opacity $trans-default;
+
+  @include hover {
+    opacity: 1;
   }
 }
 

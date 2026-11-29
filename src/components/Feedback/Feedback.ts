@@ -1,5 +1,5 @@
 import { Button } from '@/components/Button';
-import { createElement, feedbackSchema } from '@/utils';
+import { createElement, feedbackSchema, setFieldError } from '@/utils';
 
 import styles from './Feedback.module.scss';
 
@@ -74,20 +74,6 @@ function Feedback(): HTMLDialogElement {
     message: createFeedbackField('Сообщение', 'message', 'В свободной форме', 'textarea'),
   };
 
-  function setFieldError(name: FeedbackFieldName, message: string): void {
-    const { input, error } = fields[name];
-
-    error.textContent = message;
-    error.style.visibility = message ? 'visible' : 'hidden';
-    error.setAttribute('aria-hidden', String(!message));
-
-    if (message) {
-      input.setAttribute('aria-invalid', 'true');
-    } else {
-      input.removeAttribute('aria-invalid');
-    }
-  }
-
   const fieldNames: FeedbackFieldName[] = ['name', 'email', 'message'];
 
   fieldNames.forEach((name) => {
@@ -99,7 +85,7 @@ function Feedback(): HTMLDialogElement {
       }
 
       const result = feedbackSchema.shape[name].safeParse(field.input.value);
-      setFieldError(name, result.success ? '' : result.error.issues[0].message);
+      setFieldError(field, result.success ? '' : result.error.issues[0].message);
     });
   });
 
@@ -179,7 +165,7 @@ function Feedback(): HTMLDialogElement {
     });
 
     Object.keys(fields).forEach((name) => {
-      setFieldError(name as FeedbackFieldName, '');
+      setFieldError(fields[name as FeedbackFieldName], '');
     });
 
     if (!result.success) {
@@ -187,7 +173,7 @@ function Feedback(): HTMLDialogElement {
         const name = issue.path[0] as FeedbackFieldName;
 
         if (name in fields) {
-          setFieldError(name, issue.message);
+          setFieldError(fields[name], issue.message);
         }
       });
 
@@ -209,7 +195,7 @@ function Feedback(): HTMLDialogElement {
     success.hidden = true;
 
     Object.keys(fields).forEach((name) => {
-      setFieldError(name as FeedbackFieldName, '');
+      setFieldError(fields[name as FeedbackFieldName], '');
     });
   });
 

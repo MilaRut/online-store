@@ -6,5 +6,8 @@ export { updateHeader } from './updateHeader';
 export { formatPrice } from './formatPrice';
 export { getTodayISO } from './date';
 export { feedbackSchema } from './feedbackSchema';
+export { emailSchema } from './emailSchema';
 export { deliverySchema } from './deliverySchema';
+export { setFieldError } from './fieldError';
+export type { FieldRefs } from './fieldError';
 export { getPopularProducts, compareProductsByPopularity } from './productSorting';

@@ -1,5 +1,5 @@
 import { Button } from '@/components/Button';
-import { createElement, getTodayISO, deliverySchema } from '@/utils';
+import { createElement, getTodayISO, deliverySchema, setFieldError } from '@/utils';
 
 import styles from './Delivery.module.scss';
 
@@ -171,24 +171,14 @@ function Delivery(): HTMLElement {
     address: addressField,
   };
 
-  function setFieldError(name: FieldName, message: string): void {
-    const { input, error } = fields[name];
-
-    error.textContent = message;
-    error.style.visibility = message ? 'visible' : 'hidden';
-    error.setAttribute('aria-hidden', String(!message));
-
-    if (message) {
-      input.setAttribute('aria-invalid', 'true');
-    } else {
-      input.removeAttribute('aria-invalid');
-    }
+  function setError(name: FieldName, message: string): void {
+    setFieldError(fields[name], message);
   }
 
   function validateField(name: FieldName): boolean {
     const result = deliverySchema.shape[name].safeParse(fields[name].input.value);
 
-    setFieldError(name, result.success ? '' : result.error.issues[0].message);
+    setError(name, result.success ? '' : result.error.issues[0].message);
 
     return result.success;
   }
@@ -208,11 +198,11 @@ function Delivery(): HTMLElement {
 
   phoneField.input.addEventListener('input', () => {
     phoneField.input.value = formatPhone(phoneField.input.value);
-    setFieldError('phone', '');
+    setError('phone', '');
   });
 
   addressField.input.addEventListener('input', () => {
-    setFieldError('address', '');
+    setError('address', '');
   });
 
   Object.entries(fields).forEach(([name, field]) => {
@@ -232,14 +222,14 @@ function Delivery(): HTMLElement {
 
     if (!result.success) {
       Object.keys(fields).forEach((name) => {
-        setFieldError(name as FieldName, '');
+        setError(name as FieldName, '');
       });
 
       result.error.issues.forEach((issue) => {
         const name = issue.path[0] as FieldName;
 
         if (name in fields) {
-          setFieldError(name, issue.message);
+          setError(name, issue.message);
         }
       });
 
