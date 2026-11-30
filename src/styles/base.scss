@@ -30,6 +30,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizelegibility;
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
 }
 
 body {
@@ -91,7 +92,7 @@ main section + section {
 
 ::-webkit-scrollbar {
   @include vp-1024 {
-    width: 12px;
+    width: 7px;
   }
 }
 

@@ -188,6 +188,7 @@
     display: flex;
     align-items: center;
     gap: clamp(10px, calc(10px + (100vw - 768px) * 6 / 256), 16px);
+    transform: translateX(40px);
   }
 
   .header__phone {
