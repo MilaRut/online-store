@@ -45,8 +45,17 @@ describe('getFilteredProducts — сортировка по популярнос
     expect(result.map((p) => p.id)).toEqual([2, 3, 1]);
   });
 
-  // TODO
-  // it('при равном рейтинге сортирует по количеству отзывов по убыванию', () => {});
+  it('при равном рейтинге сортирует по количеству отзывов по убыванию', () => {
+    const products = [
+      makeProduct({ id: 1, rating: 4.6, reviews_count: 999 }),
+      makeProduct({ id: 2, rating: 4.6, reviews_count: 10 }),
+      makeProduct({ id: 3, rating: 4.6, reviews_count: 500 }),
+    ];
+
+    const result = getFilteredProducts(products, makeState());
+
+    expect(result.map((p) => p.id)).toEqual([1, 3, 2]);
+  });
 
   it('при полном равенстве сохраняет исходный порядок (стабильная сортировка)', () => {
     const products = [
@@ -82,8 +91,17 @@ describe('getFilteredProducts — сортировка по цене', () => {
     expect(result.map((p) => p.id)).toEqual([2, 3, 1]);
   });
 
-  // TODO
-  // it('сортирует по убыванию цены', () => {});
+  it('сортирует по убыванию цены', () => {
+    const products = [
+      makeProduct({ id: 1, price: 350 }),
+      makeProduct({ id: 2, price: 190 }),
+      makeProduct({ id: 3, price: 280 }),
+    ];
+
+    const result = getFilteredProducts(products, makeState({ sortValue: 'по цене ↓' }));
+
+    expect(result.map((p) => p.id)).toEqual([1, 3, 2]);
+  });
 });
 
 describe('getFilteredProducts — сортировка по названию', () => {
@@ -214,10 +232,53 @@ describe('getFilteredProducts — фильтрация по наполнител
   });
 });
 
-// TODO
-// describe('getFilteredProducts — комбинация фильтров', () => {
-//   it('применяет цену + жирность + наполнители + сортировку', () => {});
-// });
+describe('getFilteredProducts — комбинация фильтров', () => {
+  it('применяет цену + жирность + наполнители + сортировку', () => {
+    const products = [
+      makeProduct({
+        id: 1,
+        price: 300,
+        fat_group: 'до 30%',
+        fillings: [{ category: 'джемы', name: 'малиновый' }],
+        rating: 4.5,
+      }),
+      makeProduct({
+        id: 2,
+        price: 400,
+        fat_group: 'до 30%',
+        fillings: [{ category: 'джемы', name: 'банан' }],
+        rating: 4.9,
+      }),
+      makeProduct({
+        id: 3,
+        price: 300,
+        fat_group: '0%',
+        fillings: [{ category: 'джемы', name: 'банан' }],
+        rating: 4.9,
+      }),
+      makeProduct({
+        id: 4,
+        price: 300,
+        fat_group: 'до 30%',
+        fillings: [{ category: 'фрукты', name: 'банан' }],
+        rating: 4.9,
+      }),
+    ];
+
+    const result = getFilteredProducts(
+      products,
+      makeState({
+        priceMin: 250,
+        priceMax: 350,
+        fatGroup: 'до 30%',
+        fillings: ['джемы'],
+        sortValue: 'по популярности',
+      }),
+    );
+
+    expect(result.map((p) => p.id)).toEqual([1]);
+  });
+});
 
 describe('getFilteredProducts — иммутабельность', () => {
   it('не мутирует входной массив', () => {
