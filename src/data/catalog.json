@@ -43,7 +43,7 @@
           "name": "кусочки шоколада"
         }
       ],
-      "image": "img/02.jpg"
+      "image": "img/04.jpg"
     },
     {
       "id": 3,
@@ -79,7 +79,7 @@
           "name": "цветная сахарная посыпка"
         }
       ],
-      "image": "img/04.jpg"
+      "image": "img/05.jpg"
     },
     {
       "id": 5,
@@ -97,7 +97,7 @@
           "name": "ежевичный джем"
         }
       ],
-      "image": "img/05.jpg"
+      "image": "img/02.jpg"
     },
     {
       "id": 6,
@@ -231,7 +231,7 @@
           "name": "кусочки манго"
         }
       ],
-      "image": "img/13.jpg"
+      "image": "img/14.jpg"
     },
     {
       "id": 14,
@@ -249,7 +249,7 @@
           "name": "кокосовая стружка"
         }
       ],
-      "image": "img/14.jpg"
+      "image": "img/15.jpg"
     },
     {
       "id": 15,
@@ -271,7 +271,7 @@
           "name": "шоколадные шарики"
         }
       ],
-      "image": "img/15.jpg"
+      "image": "img/16.jpg"
     },
     {
       "id": 16,
@@ -293,7 +293,7 @@
           "name": "какао-крошка"
         }
       ],
-      "image": "img/16.jpg"
+      "image": "img/13.jpg"
     },
     {
       "id": 17,
@@ -399,7 +399,7 @@
           "name": "ягодный джем"
         }
       ],
-      "image": "img/21.jpg"
+      "image": "img/24.jpg"
     },
     {
       "id": 22,
@@ -417,7 +417,7 @@
           "name": "шоколадная глазурь"
         }
       ],
-      "image": "img/22.jpg"
+      "image": "img/21.jpg"
     },
     {
       "id": 23,
@@ -435,7 +435,7 @@
           "name": "белый шоколад"
         }
       ],
-      "image": "img/23.jpg"
+      "image": "img/22.jpg"
     },
     {
       "id": 24,
@@ -453,7 +453,7 @@
           "name": "кофейный сироп"
         }
       ],
-      "image": "img/24.jpg"
+      "image": "img/23.jpg"
     },
     {
       "id": 25,
@@ -511,7 +511,7 @@
           "name": "клубничный сироп"
         }
       ],
-      "image": "img/27.jpg"
+      "image": "img/30.jpg"
     },
     {
       "id": 28,
@@ -529,7 +529,7 @@
           "name": "крошка шоколадного печенья"
         }
       ],
-      "image": "img/28.jpg"
+      "image": "img/27.jpg"
     },
     {
       "id": 29,
@@ -542,7 +542,7 @@
       "fat_group": "до 30%",
       "giftCategory": "plombir",
       "fillings": [],
-      "image": "img/29.jpg"
+      "image": "img/28.jpg"
     },
     {
       "id": 30,
@@ -564,7 +564,7 @@
           "name": "какао-нибсы"
         }
       ],
-      "image": "img/30.jpg"
+      "image": "img/29.jpg"
     },
     {
       "id": 31,
@@ -612,7 +612,7 @@
           "name": "шоколадная крошка"
         }
       ],
-      "image": "img/32.jpg"
+      "image": "img/33.jpg"
     },
     {
       "id": 33,
@@ -630,7 +630,7 @@
           "name": "облепиховый джем"
         }
       ],
-      "image": "img/33.jpg"
+      "image": "img/32.jpg"
     },
     {
       "id": 34,
