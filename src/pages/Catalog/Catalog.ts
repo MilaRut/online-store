@@ -15,7 +15,7 @@ import styles from './Catalog.module.scss';
 import { getFilteredProducts, hasActiveFilters } from './filterProducts';
 import type { FiltersState } from './filterProducts';
 
-const products: ProductData[] = catalog.products;
+const products = catalog.products as ProductData[];
 const filters: FiltersData = catalog.filters;
 
 function createDefaultFiltersState(): FiltersState {

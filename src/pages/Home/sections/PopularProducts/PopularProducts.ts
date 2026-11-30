@@ -6,7 +6,7 @@ import { createElement, getPopularProducts } from '@/utils';
 
 import styles from './PopularProducts.module.scss';
 
-const products: ProductData[] = catalog.products;
+const products = catalog.products as ProductData[];
 
 function PopularProducts(): HTMLElement {
   const popularProducts = getPopularProducts(products);
