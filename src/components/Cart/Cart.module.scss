@@ -209,6 +209,7 @@
   margin: 0;
   overflow-wrap: anywhere;
   color: $basic-extra-dark;
+  hyphens: auto;
 
   @include font($ff-base, 700, 18px, 22px);
 }
