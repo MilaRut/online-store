@@ -4,7 +4,7 @@ import { EmptyState } from '@/components/EmptyState';
 import type { Gift } from '@/data/gifts';
 import { PROMO_CODES } from '@/data/promocodes';
 import type { ProductData } from '@/types';
-import { createElement, resolveProductImage } from '@/utils';
+import { createElement, getPageUrl, getPathname, resolveProductImage } from '@/utils';
 import { getCartGifts } from '@/utils/getCartGifts';
 
 import styles from './Cart.module.scss';
@@ -382,10 +382,23 @@ function Cart(trigger: CartButtonElements): CartElements {
       promoFeedback = '';
       promoApplied = false;
 
+      const isHomePage = getPathname(window.location.pathname) === '/home';
+
       content.replaceChildren(
         EmptyState({
           title: 'Ваша корзина пока пуста',
           className: styles.cart__emptyState,
+          action: isHomePage
+            ? Button({
+                as: 'a',
+                href: getPageUrl('catalog'),
+                variant: 'secondary',
+                size: 'm',
+                textContent: 'Начать покупки',
+                className: styles.cart__ctaButton,
+                onClick: () => close(),
+              })
+            : undefined,
         }),
       );
 
@@ -446,6 +459,7 @@ function Cart(trigger: CartButtonElements): CartElements {
       return;
     }
 
+    renderCart();
     element.show();
 
     trigger.element.setAttribute('aria-expanded', 'true');
