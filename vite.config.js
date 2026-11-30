@@ -1,8 +1,37 @@
+import { copyFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
 import svgSpritemap from '@spiriit/vite-plugin-svg-spritemap';
 import { imagetools } from 'vite-imagetools';
 import { defineConfig } from 'vitest/config';
+
+// Статические маршруты из src/router/routes.ts, для которых нужен отдельный index.html.
+const staticRoutes = ['home', 'catalog'];
+
+function githubPagesSpaFallback() {
+  let outDir = '';
+
+  return {
+    name: 'github-pages-spa-fallback',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const indexHtml = resolve(outDir, 'index.html');
+
+      copyFileSync(indexHtml, resolve(outDir, '404.html'));
+
+      for (const route of staticRoutes) {
+        const routeDir = resolve(outDir, route);
+
+        mkdirSync(routeDir, { recursive: true });
+        copyFileSync(indexHtml, resolve(routeDir, 'index.html'));
+      }
+    },
+  };
+}
 
 export default defineConfig(({ mode }) => ({
   root: 'src',
@@ -35,6 +64,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
+    githubPagesSpaFallback(),
     imagetools({
       removeMetadata: true,
       defaultDirectives: (url) => {
