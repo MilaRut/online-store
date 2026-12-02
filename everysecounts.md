@@ -26,4 +26,4 @@
 - **Деплой:** [Online Store](https://milarut.github.io/online-store/)
 - **Общий репозиторий:** [Github](https://github.com/MilaRut/online-store)
 - **Доска задач:** [GitHub Projects](https://github.com/users/MilaRut/projects/3/views/1)
-- **Интервью:** [YouTube](https://youtu.be/0L6WWAJQNNA)
+- **Интервью:** [YouTube](https://youtu.be/xjD6gzdrPSA)
