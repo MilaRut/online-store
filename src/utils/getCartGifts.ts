@@ -8,7 +8,7 @@ type CartGiftItem = {
 
 function getCartGifts(items: CartGiftItem[]): Gift[] {
   const fruitQuantity = items.reduce((total, item) => {
-    if (item.product.giftCategory !== 'fruit') {
+    if (!item.product.giftCategories.includes('fruit')) {
       return total;
     }
 
@@ -16,7 +16,7 @@ function getCartGifts(items: CartGiftItem[]): Gift[] {
   }, 0);
 
   const plombirQuantity = items.reduce((total, item) => {
-    if (item.product.giftCategory !== 'plombir') {
+    if (!item.product.giftCategories.includes('plombir')) {
       return total;
     }
 
