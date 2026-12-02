@@ -23,6 +23,8 @@ type CartElements = {
   close: (restoreFocus?: boolean) => void;
 };
 
+type PromoCode = keyof typeof PROMO_CODES;
+
 const MIN_QUANTITY = 0.1;
 const MAX_QUANTITY = 99.9;
 const QUANTITY_STEP = 0.1;
@@ -40,7 +42,7 @@ function formatQuantity(value: number): string {
 }
 
 function Cart(trigger: CartButtonElements): CartElements {
-  let activePromoCode = '';
+  let activePromoCode: PromoCode | '' = '';
   let promoInputValue = '';
   let promoFeedback = '';
   let promoApplied = false;
@@ -105,6 +107,10 @@ function Cart(trigger: CartButtonElements): CartElements {
     return getCartItems().reduce((total, item) => total + item.product.price * item.quantity, 0);
   }
 
+  function isPromoCode(value: string): value is PromoCode {
+    return Object.hasOwn(PROMO_CODES, value);
+  }
+
   function calculateTotal(): number {
     const subtotal = calculateSubtotal();
 
@@ -112,7 +118,7 @@ function Cart(trigger: CartButtonElements): CartElements {
       return subtotal;
     }
 
-    const promo = PROMO_CODES[activePromoCode as keyof typeof PROMO_CODES];
+    const promo = PROMO_CODES[activePromoCode];
 
     return subtotal * (1 - promo.discountPercent / 100);
   }
@@ -262,16 +268,14 @@ function Cart(trigger: CartButtonElements): CartElements {
       onClick: () => {
         const code = promoInputValue.trim();
 
-        if (!Object.prototype.hasOwnProperty.call(PROMO_CODES, code)) {
+        if (!isPromoCode(code)) {
           activePromoCode = '';
           promoApplied = false;
           promoFeedback = 'Промокод не найден';
         } else {
           activePromoCode = code;
           promoApplied = true;
-          promoFeedback = `Промокод применён. Скидка ${
-            PROMO_CODES[code as keyof typeof PROMO_CODES].discountPercent
-          }%`;
+          promoFeedback = `Промокод применён. Скидка ${PROMO_CODES[code].discountPercent}%`;
         }
 
         renderCart();

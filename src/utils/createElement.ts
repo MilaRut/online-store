@@ -33,8 +33,8 @@ function createElement<K extends keyof HTMLElementTagNameMap>(
     elementsById.set(element.id, element);
   }
 
-  if (tagName === 'a') {
-    bindInternalNavigation(element as HTMLAnchorElement);
+  if (element instanceof HTMLAnchorElement) {
+    bindInternalNavigation(element);
   }
 
   if (options.children) {

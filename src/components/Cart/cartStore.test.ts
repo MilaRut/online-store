@@ -98,10 +98,7 @@ describe('cartStore', () => {
 
     store.addProductToCart(product);
 
-    const storedItems = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as {
-      productId: string;
-      quantity: number;
-    }[];
+    const storedItems: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
 
     expect(storedItems).toEqual([{ productId: String(product.id), quantity: 1 }]);
   });

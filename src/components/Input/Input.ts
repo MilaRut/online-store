@@ -38,13 +38,13 @@ function Input(options: InputOptions = {}): HTMLElement {
 
   options.onInputCreated?.(input);
 
-  if (options.events) {
-    for (const [name, handler] of Object.entries(options.events)) {
-      if (handler) {
-        input.addEventListener(name, handler as EventListener);
-      }
-    }
-  }
+  const events = options.events;
+
+  if (events?.input) input.addEventListener('input', events.input);
+  if (events?.change) input.addEventListener('change', events.change);
+  if (events?.focus) input.addEventListener('focus', events.focus);
+  if (events?.blur) input.addEventListener('blur', events.blur);
+  if (events?.click) input.addEventListener('click', events.click);
 
   const children: (Node | string)[] = [input];
 
