@@ -1,12 +1,11 @@
 import { Product } from '@/components/Product';
 import { ProductDialog } from '@/components/ProductDialog';
-import catalog from '@/data/catalog.json';
-import type { ProductData } from '@/types';
+import { catalog } from '@/data/catalog';
 import { createElement, getPopularProducts } from '@/utils';
 
 import styles from './PopularProducts.module.scss';
 
-const products = catalog.products as ProductData[];
+const products = catalog.products;
 
 function PopularProducts(): HTMLElement {
   const popularProducts = getPopularProducts(products);

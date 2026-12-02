@@ -1,5 +1,6 @@
 import { Button } from '@/components/Button';
-import { createElement, getTodayISO, deliverySchema, setFieldError } from '@/utils';
+import { createElement, getTodayISO, setFieldError } from '@/utils';
+import { deliverySchema } from '@/utils/validation';
 
 import styles from './Delivery.module.scss';
 

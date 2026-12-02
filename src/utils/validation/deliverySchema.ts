@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { getTodayISO } from './date';
+import { getTodayISO } from '@/utils/date';
 
 function isRealDate(value: string): boolean {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);

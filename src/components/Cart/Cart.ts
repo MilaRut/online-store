@@ -12,7 +12,6 @@ import styles from './Cart.module.scss';
 import {
   getCartCount,
   getCartItems,
-  isProductInCart,
   removeProductFromCart,
   setCartItemQuantity,
   subscribeToCart,
@@ -101,23 +100,6 @@ function Cart(trigger: CartButtonElements): CartElements {
   const mobileMedia = window.matchMedia('(max-width: 767px)');
 
   let restoreFocusOnClose = true;
-
-  function syncProductButtons(): void {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-product-cart-button]');
-
-    buttons.forEach((button) => {
-      const productId = button.dataset.id;
-
-      if (!productId) {
-        return;
-      }
-
-      const inCart = isProductInCart(productId);
-      const originallyDisabled = button.dataset.productDisabled === 'true';
-
-      button.disabled = inCart || originallyDisabled;
-    });
-  }
 
   function calculateSubtotal(): number {
     return getCartItems().reduce((total, item) => total + item.product.price * item.quantity, 0);
@@ -374,7 +356,6 @@ function Cart(trigger: CartButtonElements): CartElements {
 
     headerTitle.hidden = items.length === 0;
     trigger.setCount(getCartCount());
-    syncProductButtons();
 
     if (items.length === 0) {
       activePromoCode = '';

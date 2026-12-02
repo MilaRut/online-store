@@ -37,7 +37,7 @@ function Select({
         textContent: option,
       }),
     ),
-  }) as HTMLSelectElement;
+  });
 
   const root: SelectElement = Object.assign(
     createElement('div', {

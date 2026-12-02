@@ -6,8 +6,8 @@ import { Product } from '@/components/Product';
 import { ProductDialog } from '@/components/ProductDialog';
 import { Range } from '@/components/Range';
 import { Select } from '@/components/Select';
-import catalog from '@/data/catalog.json';
-import type { FiltersData, ProductData } from '@/types';
+import { catalog } from '@/data/catalog';
+import type { ProductData } from '@/types';
 import { createElement } from '@/utils';
 
 import styles from './Catalog.module.scss';
@@ -15,8 +15,8 @@ import styles from './Catalog.module.scss';
 import { getFilteredProducts, hasActiveFilters } from './filterProducts';
 import type { FiltersState } from './filterProducts';
 
-const products = catalog.products as ProductData[];
-const filters: FiltersData = catalog.filters;
+const products = catalog.products;
+const filters = catalog.filters;
 
 function createDefaultFiltersState(): FiltersState {
   return {
@@ -28,10 +28,9 @@ function createDefaultFiltersState(): FiltersState {
   };
 }
 
-const defaultFiltersState: FiltersState = createDefaultFiltersState();
-const filtersState: FiltersState = createDefaultFiltersState();
-
 function Catalog(container: HTMLElement): void {
+  const defaultFiltersState = createDefaultFiltersState();
+  const filtersState = createDefaultFiltersState();
   const mql = window.matchMedia('(max-width: 768px)');
   let productsPerPage = getProductsPerPage();
   let currentPage = 1;

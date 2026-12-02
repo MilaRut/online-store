@@ -1,6 +1,7 @@
 import { Button } from '@/components/Button';
 import { Input } from '@/components/Input';
-import { createElement, emailSchema, setFieldError } from '@/utils';
+import { createElement, setFieldError } from '@/utils';
+import { emailSchema } from '@/utils/validation';
 
 import styles from './Subscription.module.scss';
 

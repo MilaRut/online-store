@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import catalog from '@/data/catalog.json';
-import type { ProductData } from '@/types';
+import { catalog } from '@/data/catalog';
 
 type StorageMock = {
   getItem: (key: string) => string | null;
@@ -20,7 +19,11 @@ function createStorage(): StorageMock {
 }
 
 const STORAGE_KEY = 'ice-cream-cart';
-const product = catalog.products[0] as ProductData;
+const product = catalog.products[0];
+
+if (!product) {
+  throw new Error('В каталоге отсутствуют товары для тестирования');
+}
 
 describe('cartStore', () => {
   beforeEach(() => {

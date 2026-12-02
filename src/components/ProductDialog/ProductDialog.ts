@@ -1,5 +1,9 @@
 import { Button } from '@/components/Button';
-import { addProductToCart, isProductInCart } from '@/components/Cart/cartStore';
+import {
+  addProductToCart,
+  isProductInCart,
+  registerProductCartButton,
+} from '@/components/Cart/cartStore';
 import { Dialog } from '@/components/Dialog';
 import type { ProductData } from '@/types';
 import { createElement, formatPrice, resolveProductImage } from '@/utils';
@@ -58,10 +62,6 @@ function ProductDialog(): ProductDialogElement {
     variant: 'custom',
     size: 's',
     children: [Icon({ name: 'cart-add' })],
-    attributes: {
-      'data-product-cart-button': 'true',
-      'data-product-disabled': 'false',
-    },
     onClick: () => {
       if (!activeProduct || isProductInCart(activeProduct.id)) {
         return;
@@ -69,7 +69,7 @@ function ProductDialog(): ProductDialogElement {
 
       addProductToCart(activeProduct);
     },
-  }) as HTMLButtonElement;
+  });
 
   const productDialogFooter = createElement('div', {
     className: styles.productDialog__footer,
@@ -103,9 +103,8 @@ function ProductDialog(): ProductDialogElement {
       fillings.textContent = `Наполнители: ${fillingsNames}`;
       price.textContent = formatPrice(product.price);
 
-      addBtn.dataset.id = productId;
       addBtn.setAttribute('aria-label', `Добавить «${product.name}» в корзину`);
-      addBtn.disabled = isProductInCart(productId);
+      registerProductCartButton(productId, addBtn);
 
       if (!dialog.open) {
         dialog.showModal();
