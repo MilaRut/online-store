@@ -11,7 +11,7 @@ const productSchema: z.ZodType<ProductData> = z.object({
   reviews_count: z.number(),
   fat_percent: z.number(),
   fat_group: z.string(),
-  giftCategory: z.enum(['fruit', 'plombir']).nullable().optional(),
+  giftCategories: z.array(z.enum(['fruit', 'plombir'])),
   fillings: z.array(
     z.object({
       category: z.string(),
