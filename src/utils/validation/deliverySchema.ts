@@ -47,5 +47,4 @@ const deliverySchema = z.object({
 
 type DeliveryFormData = z.infer<typeof deliverySchema>;
 
-export { deliverySchema };
-export type { DeliveryFormData };
+export { deliverySchema, type DeliveryFormData };

@@ -2,8 +2,7 @@ import { describe, it, expect } from 'vitest';
 
 import type { ProductData } from '@/types';
 
-import { getFilteredProducts } from './filterProducts';
-import type { FiltersState } from './filterProducts';
+import { getFilteredProducts, type FiltersState } from './filterProducts';
 
 function makeProduct(overrides: Partial<ProductData> = {}): ProductData {
   return {

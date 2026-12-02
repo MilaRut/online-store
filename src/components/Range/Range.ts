@@ -160,5 +160,4 @@ function Range({ min, max }: PriceRange): RangeElement {
   return root;
 }
 
-export { Range };
-export type { RangeElement };
+export { Range, type RangeElement };

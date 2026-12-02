@@ -25,5 +25,4 @@ const feedbackSchema = z.object({
 
 type FeedbackFormData = z.infer<typeof feedbackSchema>;
 
-export { feedbackSchema };
-export type { FeedbackFormData };
+export { feedbackSchema, type FeedbackFormData };

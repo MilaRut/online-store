@@ -56,5 +56,4 @@ function Dialog({
   return dialog;
 }
 
-export { Dialog };
-export type { DialogOptions };
+export { Dialog, type DialogOptions };

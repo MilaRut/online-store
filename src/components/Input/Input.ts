@@ -63,5 +63,4 @@ function Input(options: InputOptions = {}): HTMLElement {
   });
 }
 
-export { Input };
-export type { InputOptions, InputTypes, InputEvents };
+export { Input, type InputOptions, type InputTypes, type InputEvents };

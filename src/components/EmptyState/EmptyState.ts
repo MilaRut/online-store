@@ -37,5 +37,4 @@ function EmptyState({ title, description, action, className }: EmptyStateOptions
   });
 }
 
-export { EmptyState };
-export type { EmptyStateOptions };
+export { EmptyState, type EmptyStateOptions };

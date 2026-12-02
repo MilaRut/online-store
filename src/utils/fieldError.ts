@@ -15,5 +15,4 @@ function setFieldError({ input, error }: FieldRefs, message: string): void {
   }
 }
 
-export { setFieldError };
-export type { FieldRefs };
+export { setFieldError, type FieldRefs };

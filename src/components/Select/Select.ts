@@ -57,5 +57,4 @@ function Select({
   return root;
 }
 
-export { Select };
-export type { SelectOptions, SelectElement };
+export { Select, type SelectOptions, type SelectElement };

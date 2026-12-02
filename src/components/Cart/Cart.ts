@@ -534,5 +534,4 @@ function Cart(trigger: CartButtonElements): CartElements {
   };
 }
 
-export { Cart };
-export type { CartElements };
+export { Cart, type CartElements };

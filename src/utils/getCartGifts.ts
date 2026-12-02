@@ -1,5 +1,4 @@
-import { GIFT_PROMOTIONS } from '@/data/gifts';
-import type { Gift } from '@/data/gifts';
+import { GIFT_PROMOTIONS, type Gift } from '@/data/gifts';
 import type { ProductData } from '@/types';
 
 type CartGiftItem = {

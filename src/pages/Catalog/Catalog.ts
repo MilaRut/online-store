@@ -12,8 +12,7 @@ import { createElement } from '@/utils';
 
 import styles from './Catalog.module.scss';
 
-import { getFilteredProducts, hasActiveFilters } from './filterProducts';
-import type { FiltersState } from './filterProducts';
+import { getFilteredProducts, hasActiveFilters, type FiltersState } from './filterProducts';
 
 const products = catalog.products;
 const filters = catalog.filters;

@@ -1,2 +1,1 @@
-export { Icon } from './Icon';
-export type { IconOptions } from './Icon';
+export { Icon, type IconOptions } from './Icon';

@@ -101,5 +101,4 @@ function Product({
   });
 }
 
-export { Product };
-export type { ProductOptions };
+export { Product, type ProductOptions };

@@ -1,2 +1,1 @@
-export { Menu } from './Menu';
-export type { MenuElements } from './Menu';
+export { Menu, type MenuElements } from './Menu';

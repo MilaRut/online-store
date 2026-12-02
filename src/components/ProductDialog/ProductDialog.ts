@@ -113,5 +113,4 @@ function ProductDialog(): ProductDialogElement {
   });
 }
 
-export { ProductDialog };
-export type { ProductDialogElement };
+export { ProductDialog, type ProductDialogElement };

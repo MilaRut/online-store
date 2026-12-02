@@ -82,5 +82,4 @@ function Button(options: ButtonOptions = {}): HTMLButtonElement | HTMLAnchorElem
   return button;
 }
 
-export { Button };
-export type { ButtonOptions, ButtonVariant, ButtonSize };
+export { Button, type ButtonOptions, type ButtonVariant, type ButtonSize };

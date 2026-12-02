@@ -22,5 +22,4 @@ const GIFT_PROMOTIONS = {
 
 type Gift = (typeof GIFT_PROMOTIONS)[keyof typeof GIFT_PROMOTIONS];
 
-export { GIFT_PROMOTIONS };
-export type { Gift };
+export { GIFT_PROMOTIONS, type Gift };

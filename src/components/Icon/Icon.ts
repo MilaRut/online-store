@@ -32,5 +32,4 @@ function Icon({ name, className, label }: IconOptions): SVGSVGElement {
   return svg;
 }
 
-export { Icon };
-export type { IconOptions };
+export { Icon, type IconOptions };

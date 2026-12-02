@@ -1,2 +1,1 @@
-export { ProductDialog } from './ProductDialog';
-export type { ProductDialogElement } from './ProductDialog';
+export { ProductDialog, type ProductDialogElement } from './ProductDialog';

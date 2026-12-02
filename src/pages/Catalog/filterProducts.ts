@@ -52,5 +52,4 @@ function hasActiveFilters(state: FiltersState, defaults: FiltersState): boolean 
   );
 }
 
-export { getFilteredProducts, hasActiveFilters };
-export type { FiltersState };
+export { getFilteredProducts, hasActiveFilters, type FiltersState };
