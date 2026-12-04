@@ -17,6 +17,7 @@ function makeProduct(overrides: Partial<ProductData> = {}): ProductData {
     fillings: [],
     image: '',
     ...overrides,
+    giftCategories: overrides.giftCategories ?? [],
   };
 }
 
