@@ -36,7 +36,9 @@ function getClassName(variant: ButtonVariant, size: ButtonSize, className?: stri
     .join(' ');
 }
 
-function Button(options: ButtonOptions = {}): HTMLElement {
+function Button(options: ButtonAsLinkOptions): HTMLAnchorElement;
+function Button(options?: ButtonAsButtonOptions): HTMLButtonElement;
+function Button(options: ButtonOptions = {}): HTMLButtonElement | HTMLAnchorElement {
   const className = getClassName(
     options.variant ?? 'primary',
     options.size ?? 'm',
@@ -80,5 +82,4 @@ function Button(options: ButtonOptions = {}): HTMLElement {
   return button;
 }
 
-export { Button };
-export type { ButtonOptions, ButtonVariant, ButtonSize };
+export { Button, type ButtonOptions, type ButtonVariant, type ButtonSize };

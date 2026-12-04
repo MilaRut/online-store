@@ -42,5 +42,4 @@ function CartButton(): CartButtonElements {
   };
 }
 
-export { CartButton };
-export type { CartButtonElements };
+export { CartButton, type CartButtonElements };

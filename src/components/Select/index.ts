@@ -1,2 +1,1 @@
-export { Select } from './Select';
-export type { SelectOptions } from './Select';
+export { Select, type SelectOptions } from './Select';

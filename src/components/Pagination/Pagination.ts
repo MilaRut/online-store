@@ -111,5 +111,4 @@ function Pagination({
   return nav;
 }
 
-export { Pagination };
-export type { PaginationOptions };
+export { Pagination, type PaginationOptions };

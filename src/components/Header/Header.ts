@@ -133,5 +133,4 @@ function Header(): HeaderElements {
   };
 }
 
-export { Header };
-export type { HeaderElements };
+export { Header, type HeaderElements };

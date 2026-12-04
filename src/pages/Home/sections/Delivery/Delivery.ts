@@ -1,5 +1,6 @@
 import { Button } from '@/components/Button';
-import { createElement, getTodayISO, deliverySchema, setFieldError } from '@/utils';
+import { createElement, getTodayISO, setFieldError } from '@/utils';
+import { deliverySchema } from '@/utils/validation';
 
 import styles from './Delivery.module.scss';
 
@@ -171,6 +172,8 @@ function Delivery(): HTMLElement {
     address: addressField,
   };
 
+  const fieldNames: FieldName[] = ['date', 'phone', 'address'];
+
   function setError(name: FieldName, message: string): void {
     setFieldError(fields[name], message);
   }
@@ -205,9 +208,9 @@ function Delivery(): HTMLElement {
     setError('address', '');
   });
 
-  Object.entries(fields).forEach(([name, field]) => {
-    field.input.addEventListener('blur', () => {
-      validateField(name as FieldName);
+  fieldNames.forEach((name) => {
+    fields[name].input.addEventListener('blur', () => {
+      validateField(name);
     });
   });
 
@@ -221,14 +224,14 @@ function Delivery(): HTMLElement {
     });
 
     if (!result.success) {
-      Object.keys(fields).forEach((name) => {
-        setError(name as FieldName, '');
+      fieldNames.forEach((name) => {
+        setError(name, '');
       });
 
       result.error.issues.forEach((issue) => {
-        const name = issue.path[0] as FieldName;
+        const name = fieldNames.find((fieldName) => fieldName === issue.path[0]);
 
-        if (name in fields) {
+        if (name) {
           setError(name, issue.message);
         }
       });

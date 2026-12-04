@@ -1,2 +1,1 @@
-export { Product } from './Product';
-export type { ProductOptions } from './Product';
+export { Product, type ProductOptions } from './Product';

@@ -1,4 +1,4 @@
-import catalog from '@/data/catalog.json';
+import { catalog } from '@/data/catalog';
 import type { ProductData } from '@/types';
 
 type CartItem = {
@@ -18,14 +18,19 @@ const MAX_QUANTITY = 99.9;
 const QUANTITY_STEP = 0.1;
 
 const productsById = new Map<string, ProductData>(
-  catalog.products.map((product): [string, ProductData] => [
-    String(product.id),
-    product as ProductData,
-  ]),
+  catalog.products.map((product) => [String(product.id), product]),
 );
 
 const cartItems = new Map<string, CartItem>();
 const listeners = new Set<() => void>();
+
+type RegisteredProductButton = {
+  productId: string;
+  button: WeakRef<HTMLButtonElement>;
+  initiallyDisabled: boolean;
+};
+
+const registeredProductButtons = new Set<RegisteredProductButton>();
 
 function normalizeQuantity(quantity: number): number {
   const clamped = Math.min(MAX_QUANTITY, Math.max(MIN_QUANTITY, quantity));
@@ -33,7 +38,45 @@ function normalizeQuantity(quantity: number): number {
   return Number((Math.round(clamped / QUANTITY_STEP) * QUANTITY_STEP).toFixed(1));
 }
 
+function registerProductCartButton(
+  productId: number | string,
+  button: HTMLButtonElement,
+  initiallyDisabled = false,
+): void {
+  const id = String(productId);
+  const existingRegistration = Array.from(registeredProductButtons).find(
+    (registration) => registration.button.deref() === button,
+  );
+
+  if (existingRegistration) {
+    existingRegistration.productId = id;
+    existingRegistration.initiallyDisabled = initiallyDisabled;
+  } else {
+    registeredProductButtons.add({
+      productId: id,
+      button: new WeakRef(button),
+      initiallyDisabled,
+    });
+  }
+
+  button.disabled = initiallyDisabled || isProductInCart(id);
+}
+
+function syncRegisteredProductButtons(): void {
+  registeredProductButtons.forEach((registration) => {
+    const button = registration.button.deref();
+
+    if (!button) {
+      registeredProductButtons.delete(registration);
+      return;
+    }
+
+    button.disabled = registration.initiallyDisabled || isProductInCart(registration.productId);
+  });
+}
+
 function notify(): void {
+  syncRegisteredProductButtons();
   listeners.forEach((listener) => listener());
 }
 
@@ -164,6 +207,7 @@ export {
   getCartCount,
   getCartItems,
   isProductInCart,
+  registerProductCartButton,
   removeProductFromCart,
   setCartItemQuantity,
   subscribeToCart,

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { getTodayISO } from './date';
+import { getTodayISO } from '@/utils/date';
 
 function isRealDate(value: string): boolean {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -47,5 +47,4 @@ const deliverySchema = z.object({
 
 type DeliveryFormData = z.infer<typeof deliverySchema>;
 
-export { deliverySchema };
-export type { DeliveryFormData };
+export { deliverySchema, type DeliveryFormData };

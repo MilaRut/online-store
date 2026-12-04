@@ -1,2 +1,1 @@
-export { Input } from './Input';
-export type { InputOptions, InputTypes, InputEvents } from './Input';
+export { Input, type InputOptions, type InputTypes, type InputEvents } from './Input';

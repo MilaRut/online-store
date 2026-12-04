@@ -2,8 +2,7 @@ import { createElement } from '@/utils';
 
 import styles from './Fieldset.module.scss';
 
-import { Input } from '../Input';
-import type { InputEvents } from '../Input';
+import { Input, type InputEvents } from '../Input';
 
 type FieldsetItem = {
   textContent: string;
@@ -95,5 +94,4 @@ function Fieldset(options: FieldsetOptions): FieldsetElement {
   return root;
 }
 
-export { Fieldset };
-export type { FieldsetOptions, FieldsetItem, FieldsetElement };
+export { Fieldset, type FieldsetOptions, type FieldsetItem, type FieldsetElement };

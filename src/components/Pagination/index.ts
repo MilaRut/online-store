@@ -1,2 +1,1 @@
-export { Pagination } from './Pagination';
-export type { PaginationOptions } from './Pagination';
+export { Pagination, type PaginationOptions } from './Pagination';

@@ -1,2 +1,1 @@
-export { CartButton } from './CartButton';
-export type { CartButtonElements } from './CartButton';
+export { CartButton, type CartButtonElements } from './CartButton';

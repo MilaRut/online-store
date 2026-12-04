@@ -1,18 +1,16 @@
 import { Button } from '@/components/Button';
 import type { CartButtonElements } from '@/components/CartButton';
 import { EmptyState } from '@/components/EmptyState';
-import type { Gift } from '@/data/gifts';
+import { GIFT_PROMOTIONS } from '@/data/gifts';
 import { PROMO_CODES } from '@/data/promocodes';
 import type { ProductData } from '@/types';
 import { createElement, getPageUrl, getPathname, resolveProductImage } from '@/utils';
-import { getCartGifts } from '@/utils/getCartGifts';
 
 import styles from './Cart.module.scss';
 
 import {
   getCartCount,
   getCartItems,
-  isProductInCart,
   removeProductFromCart,
   setCartItemQuantity,
   subscribeToCart,
@@ -23,6 +21,8 @@ type CartElements = {
   open: () => void;
   close: (restoreFocus?: boolean) => void;
 };
+
+type PromoCode = keyof typeof PROMO_CODES;
 
 const MIN_QUANTITY = 0.1;
 const MAX_QUANTITY = 99.9;
@@ -41,10 +41,12 @@ function formatQuantity(value: number): string {
 }
 
 function Cart(trigger: CartButtonElements): CartElements {
-  let activePromoCode = '';
+  let activePromoCode: PromoCode | '' = '';
   let promoInputValue = '';
   let promoFeedback = '';
   let promoApplied = false;
+  let activeTab: 'promo' | 'promotions' = 'promo';
+  let activePromotionIndex = 0;
 
   const closeButton = Button({
     className: styles.cart__close,
@@ -102,25 +104,12 @@ function Cart(trigger: CartButtonElements): CartElements {
 
   let restoreFocusOnClose = true;
 
-  function syncProductButtons(): void {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-product-cart-button]');
-
-    buttons.forEach((button) => {
-      const productId = button.dataset.id;
-
-      if (!productId) {
-        return;
-      }
-
-      const inCart = isProductInCart(productId);
-      const originallyDisabled = button.dataset.productDisabled === 'true';
-
-      button.disabled = inCart || originallyDisabled;
-    });
-  }
-
   function calculateSubtotal(): number {
     return getCartItems().reduce((total, item) => total + item.product.price * item.quantity, 0);
+  }
+
+  function isPromoCode(value: string): value is PromoCode {
+    return Object.hasOwn(PROMO_CODES, value);
   }
 
   function calculateTotal(): number {
@@ -130,7 +119,7 @@ function Cart(trigger: CartButtonElements): CartElements {
       return subtotal;
     }
 
-    const promo = PROMO_CODES[activePromoCode as keyof typeof PROMO_CODES];
+    const promo = PROMO_CODES[activePromoCode];
 
     return subtotal * (1 - promo.discountPercent / 100);
   }
@@ -280,16 +269,14 @@ function Cart(trigger: CartButtonElements): CartElements {
       onClick: () => {
         const code = promoInputValue.trim();
 
-        if (!Object.prototype.hasOwnProperty.call(PROMO_CODES, code)) {
+        if (!isPromoCode(code)) {
           activePromoCode = '';
           promoApplied = false;
           promoFeedback = 'Промокод не найден';
         } else {
           activePromoCode = code;
           promoApplied = true;
-          promoFeedback = `Промокод применён. Скидка ${
-            PROMO_CODES[code as keyof typeof PROMO_CODES].discountPercent
-          }%`;
+          promoFeedback = `Промокод применён. Скидка ${PROMO_CODES[code].discountPercent}%`;
         }
 
         renderCart();
@@ -318,63 +305,217 @@ function Cart(trigger: CartButtonElements): CartElements {
     });
   }
 
-  function createGiftSection(gifts: Gift[]): HTMLElement {
-    const title = createElement('h3', {
-      className: styles.cart__giftsTitle,
-      textContent: 'Подарки к заказу',
+  function createTabs(): HTMLElement {
+    const promoTab = createElement('button', {
+      className: [styles.cart__tab, activeTab === 'promo' ? styles.cart__tab_active : '']
+        .filter(Boolean)
+        .join(' '),
+      attributes: {
+        type: 'button',
+        role: 'tab',
+        'aria-selected': String(activeTab === 'promo'),
+      },
+      textContent: 'Промокод',
     });
 
-    const giftItems = gifts.map((gift) => {
-      const image = createElement('img', {
-        className: styles.cart__giftImage,
+    const promotionsTab = createElement('button', {
+      className: [styles.cart__tab, activeTab === 'promotions' ? styles.cart__tab_active : '']
+        .filter(Boolean)
+        .join(' '),
+      attributes: {
+        type: 'button',
+        role: 'tab',
+        'aria-selected': String(activeTab === 'promotions'),
+      },
+      textContent: 'Акции (2)',
+    });
+
+    promoTab.addEventListener('click', () => {
+      activeTab = 'promo';
+      renderCart();
+    });
+
+    promotionsTab.addEventListener('click', () => {
+      activeTab = 'promotions';
+      renderCart();
+    });
+
+    return createElement('div', {
+      className: styles.cart__tabs,
+      attributes: {
+        role: 'tablist',
+        'aria-label': 'Дополнительные предложения',
+      },
+      children: [promoTab, promotionsTab],
+    });
+  }
+
+  function createTabContent(): HTMLElement {
+    if (activeTab === 'promo') {
+      return createPromoSection();
+    }
+
+    return createGiftSection();
+  }
+
+  function createGiftSection(): HTMLElement {
+    const promotions = Object.values(GIFT_PROMOTIONS);
+    const promotion = promotions[activePromotionIndex];
+
+    const currentQuantity = getCartItems().reduce((total, item) => {
+      if (!item.product.giftCategories.includes(promotion.category)) {
+        return total;
+      }
+
+      return total + Math.round(item.quantity * 10);
+    }, 0);
+
+    const requiredQuantity = promotion.requiredQuantity;
+    const displayedQuantity = Math.min(currentQuantity, requiredQuantity);
+    const isCompleted = currentQuantity >= requiredQuantity;
+    const progress = Math.min((currentQuantity / requiredQuantity) * 100, 100);
+
+    const card = createElement('div', {
+      className: styles.cart__promotion,
+    });
+
+    card.style.backgroundImage = `url("${promotion.image}")`;
+
+    const name = createElement('h3', {
+      className: styles.cart__promotionName,
+      textContent: promotion.name,
+    });
+
+    const description = createElement('p', {
+      className: styles.cart__promotionDescription,
+      textContent: promotion.description,
+    });
+
+    const quantity = createElement('span', {
+      className: styles.cart__promotionQuantity,
+      textContent: `${(displayedQuantity / 10).toFixed(1)} из ${(requiredQuantity / 10).toFixed(1)} кг`,
+    });
+
+    const percentage = createElement('span', {
+      className: styles.cart__promotionPercentage,
+      textContent: `${Math.round(progress)}%`,
+    });
+
+    const progressTrack = createElement('div', {
+      className: styles.cart__promotionProgress,
+    });
+
+    const progressBar = createElement('div', {
+      className: [
+        styles.cart__promotionProgressBar,
+        isCompleted ? styles.cart__promotionProgressBar_completed : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+    });
+
+    progressBar.style.width = `${progress}%`;
+    progressTrack.append(progressBar);
+
+    const status = createElement('div', {
+      className: [
+        styles.cart__promotionStatus,
+        isCompleted ? styles.cart__promotionStatus_completed : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+      textContent: isCompleted
+        ? '✓ Подарок получен'
+        : `Ещё ${((requiredQuantity - currentQuantity) / 10).toFixed(1)} кг до подарка`,
+    });
+
+    const progressInfo = createElement('div', {
+      className: styles.cart__promotionProgressInfo,
+      children: [quantity, percentage],
+    });
+
+    card.append(name, description, progressInfo, progressTrack, status);
+
+    const previousButton = createElement('button', {
+      className: styles.cart__promotionArrow,
+      attributes: {
+        type: 'button',
+        'aria-label': 'Предыдущая акция',
+      },
+      textContent: '‹',
+    });
+
+    previousButton.disabled = activePromotionIndex === 0;
+
+    const nextButton = createElement('button', {
+      className: styles.cart__promotionArrow,
+      attributes: {
+        type: 'button',
+        'aria-label': 'Следующая акция',
+      },
+      textContent: '›',
+    });
+
+    nextButton.disabled = activePromotionIndex === promotions.length - 1;
+
+    previousButton.addEventListener('click', () => {
+      activePromotionIndex = (activePromotionIndex - 1 + promotions.length) % promotions.length;
+      renderCart();
+    });
+
+    nextButton.addEventListener('click', () => {
+      activePromotionIndex = (activePromotionIndex + 1) % promotions.length;
+      renderCart();
+    });
+
+    const dots = createElement('div', {
+      className: styles.cart__promotionDots,
+    });
+
+    promotions.forEach((_, index) => {
+      const dot = createElement('button', {
+        className: [
+          styles.cart__promotionDot,
+          index === activePromotionIndex ? styles.cart__promotionDot_active : '',
+        ]
+          .filter(Boolean)
+          .join(' '),
         attributes: {
-          src: gift.image,
-          alt: '',
-          width: '48',
-          height: '48',
-          loading: 'lazy',
+          type: 'button',
+          'aria-label': `Показать акцию ${index + 1}`,
+          'aria-current': String(index === activePromotionIndex),
         },
       });
 
-      const name = createElement('h4', {
-        className: styles.cart__giftName,
-        textContent: gift.name,
+      dot.addEventListener('click', () => {
+        activePromotionIndex = index;
+        renderCart();
       });
 
-      const description = createElement('p', {
-        className: styles.cart__giftDescription,
-        textContent: gift.description,
-      });
-
-      const status = createElement('span', {
-        className: styles.cart__giftStatus,
-        textContent: 'Бесплатно · 1 шт.',
-      });
-
-      const info = createElement('div', {
-        className: styles.cart__giftInfo,
-        children: [name, description, status],
-      });
-
-      return createElement('div', {
-        className: styles.cart__gift,
-        children: [image, info],
-      });
+      dots.append(dot);
     });
 
     return createElement('section', {
-      className: styles.cart__gifts,
-      children: [title, ...giftItems],
+      className: styles.cart__promotions,
+      children: [previousButton, card, nextButton, dots],
     });
   }
 
   function renderCart(): void {
     const items = getCartItems();
-    const gifts = getCartGifts(items);
+
+    const previousItemList = content.firstElementChild;
+
+    const itemsScrollTop =
+      previousItemList instanceof HTMLElement &&
+      previousItemList.classList.contains(styles.cart__items)
+        ? previousItemList.scrollTop
+        : 0;
+
+    const panelScrollTop = panel.scrollTop;
 
     headerTitle.hidden = items.length === 0;
     trigger.setCount(getCartCount());
-    syncProductButtons();
 
     if (items.length === 0) {
       activePromoCode = '';
@@ -410,9 +551,8 @@ function Cart(trigger: CartButtonElements): CartElements {
       children: items.map(createCartItem),
     });
 
-    const giftSection = gifts.length > 0 ? createGiftSection(gifts) : null;
-
-    const promoSection = createPromoSection();
+    const tabs = createTabs();
+    const tabContent = createTabContent();
 
     const checkoutButton = Button({
       className: styles.cart__checkout,
@@ -421,12 +561,10 @@ function Cart(trigger: CartButtonElements): CartElements {
       textContent: `Оформить заказ * ${formatMoney(calculateTotal())}`,
     });
 
-    content.replaceChildren(
-      itemList,
-      ...(giftSection ? [giftSection] : []),
-      promoSection,
-      checkoutButton,
-    );
+    content.replaceChildren(itemList, tabs, tabContent, checkoutButton);
+
+    itemList.scrollTop = itemsScrollTop;
+    panel.scrollTop = panelScrollTop;
   }
 
   function handlePanelTransitionEnd(event: TransitionEvent): void {
@@ -553,5 +691,4 @@ function Cart(trigger: CartButtonElements): CartElements {
   };
 }
 
-export { Cart };
-export type { CartElements };
+export { Cart, type CartElements };

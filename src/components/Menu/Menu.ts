@@ -203,5 +203,4 @@ function Menu(trigger: HTMLElement): MenuElements {
   };
 }
 
-export { Menu };
-export type { MenuElements };
+export { Menu, type MenuElements };

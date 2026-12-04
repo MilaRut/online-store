@@ -1,5 +1,6 @@
 import { Button } from '@/components/Button';
-import { createElement, feedbackSchema, setFieldError } from '@/utils';
+import { createElement, setFieldError } from '@/utils';
+import { feedbackSchema } from '@/utils/validation';
 
 import styles from './Feedback.module.scss';
 
@@ -164,15 +165,15 @@ function Feedback(): HTMLDialogElement {
       message: fields.message.input.value,
     });
 
-    Object.keys(fields).forEach((name) => {
-      setFieldError(fields[name as FeedbackFieldName], '');
+    fieldNames.forEach((name) => {
+      setFieldError(fields[name], '');
     });
 
     if (!result.success) {
       result.error.issues.forEach((issue) => {
-        const name = issue.path[0] as FeedbackFieldName;
+        const name = fieldNames.find((fieldName) => fieldName === issue.path[0]);
 
-        if (name in fields) {
+        if (name) {
           setFieldError(fields[name], issue.message);
         }
       });
@@ -194,8 +195,8 @@ function Feedback(): HTMLDialogElement {
     form.hidden = false;
     success.hidden = true;
 
-    Object.keys(fields).forEach((name) => {
-      setFieldError(fields[name as FeedbackFieldName], '');
+    fieldNames.forEach((name) => {
+      setFieldError(fields[name], '');
     });
   });
 
