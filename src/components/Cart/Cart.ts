@@ -1,17 +1,20 @@
 import { Button } from '@/components/Button';
 import type { CartButtonElements } from '@/components/CartButton';
+import type { OrderSnapshot } from '@/components/Checkout';
 import { EmptyState } from '@/components/EmptyState';
 import { GIFT_PROMOTIONS } from '@/data/gifts';
 import { PROMO_CODES } from '@/data/promocodes';
 import type { ProductData } from '@/types';
-import { createElement, getPageUrl, getPathname, resolveProductImage } from '@/utils';
+import { createElement, getCartGifts, getPageUrl, getPathname, resolveProductImage } from '@/utils';
 
 import styles from './Cart.module.scss';
 
 import {
+  getActivePromoCode,
   getCartCount,
   getCartItems,
   removeProductFromCart,
+  setActivePromoCode,
   setCartItemQuantity,
   subscribeToCart,
 } from './cartStore';
@@ -40,11 +43,16 @@ function formatQuantity(value: number): string {
   return value.toFixed(1);
 }
 
-function Cart(trigger: CartButtonElements): CartElements {
-  let activePromoCode: PromoCode | '' = '';
-  let promoInputValue = '';
-  let promoFeedback = '';
-  let promoApplied = false;
+function Cart(
+  trigger: CartButtonElements,
+  onCheckout: (snapshot: OrderSnapshot) => void,
+): CartElements {
+  const restoredPromoCode = getActivePromoCode();
+
+  let promoInputValue: string = restoredPromoCode;
+  let promoFeedback = restoredPromoCode
+    ? `Промокод применён. Скидка ${PROMO_CODES[restoredPromoCode].discountPercent}%`
+    : '';
   let activeTab: 'promo' | 'promotions' = 'promo';
   let activePromotionIndex = 0;
 
@@ -114,14 +122,48 @@ function Cart(trigger: CartButtonElements): CartElements {
 
   function calculateTotal(): number {
     const subtotal = calculateSubtotal();
+    const promoCode = getActivePromoCode();
 
-    if (!promoApplied || !activePromoCode) {
+    if (!promoCode) {
       return subtotal;
     }
 
-    const promo = PROMO_CODES[activePromoCode];
+    const promo = PROMO_CODES[promoCode];
 
     return subtotal * (1 - promo.discountPercent / 100);
+  }
+
+  function createOrderSnapshot(): OrderSnapshot {
+    const items = getCartItems();
+    const subtotal = calculateSubtotal();
+    const total = calculateTotal();
+    const promoCode = getActivePromoCode();
+    const discountPercent = promoCode ? PROMO_CODES[promoCode].discountPercent : 0;
+
+    const gifts = getCartGifts(items);
+
+    return {
+      items: items.map(({ product, quantity }) => ({
+        id: String(product.id),
+        name: product.name,
+        image: resolveProductImage(product.image),
+        price: product.price,
+        quantity,
+        total: product.price * quantity,
+      })),
+      gifts: gifts.map((gift) => ({
+        id: gift.id,
+        name: gift.name,
+        description: gift.description,
+        image: gift.image,
+      })),
+      promoCode,
+      discountPercent,
+      subtotal,
+      discountAmount: subtotal - total,
+      total,
+      totalWeight: items.reduce((weight, item) => weight + item.quantity, 0),
+    };
   }
 
   function createQuantityControl(product: ProductData, quantity: number): HTMLElement {
@@ -270,12 +312,12 @@ function Cart(trigger: CartButtonElements): CartElements {
         const code = promoInputValue.trim();
 
         if (!isPromoCode(code)) {
-          activePromoCode = '';
-          promoApplied = false;
+          setActivePromoCode('');
+          promoInputValue = '';
           promoFeedback = 'Промокод не найден';
         } else {
-          activePromoCode = code;
-          promoApplied = true;
+          setActivePromoCode(code);
+          promoInputValue = code;
           promoFeedback = `Промокод применён. Скидка ${PROMO_CODES[code].discountPercent}%`;
         }
 
@@ -518,10 +560,9 @@ function Cart(trigger: CartButtonElements): CartElements {
     trigger.setCount(getCartCount());
 
     if (items.length === 0) {
-      activePromoCode = '';
+      setActivePromoCode('');
       promoInputValue = '';
       promoFeedback = '';
-      promoApplied = false;
 
       const isHomePage = getPathname(window.location.pathname) === '/home';
 
@@ -559,6 +600,11 @@ function Cart(trigger: CartButtonElements): CartElements {
       variant: 'secondary',
       size: 'm',
       textContent: `Оформить заказ * ${formatMoney(calculateTotal())}`,
+      onClick: () => {
+        const snapshot = createOrderSnapshot();
+        close(false);
+        onCheckout(snapshot);
+      },
     });
 
     content.replaceChildren(itemList, tabs, tabContent, checkoutButton);

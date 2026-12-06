@@ -63,6 +63,20 @@ describe('cartStore', () => {
     expect(store.getCartCount()).toBe(0);
   });
 
+  it('полностью очищает корзину и localStorage', async () => {
+    const store = await import('./cartStore');
+
+    store.addProductToCart(product);
+    store.setActivePromoCode('PROMO10');
+
+    store.clearCart();
+
+    expect(store.getCartItems()).toEqual([]);
+    expect(store.getCartCount()).toBe(0);
+    expect(store.getActivePromoCode()).toBe('');
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
   it('изменяет количество товара', async () => {
     const store = await import('./cartStore');
 
@@ -98,9 +112,26 @@ describe('cartStore', () => {
 
     store.addProductToCart(product);
 
-    const storedItems: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    const storedItems: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
 
-    expect(storedItems).toEqual([{ productId: String(product.id), quantity: 1 }]);
+    expect(storedItems).toEqual({
+      items: [{ productId: String(product.id), quantity: 1 }],
+      promoCode: '',
+    });
+  });
+
+  it('сохраняет применённый промокод в localStorage', async () => {
+    const store = await import('./cartStore');
+
+    store.addProductToCart(product);
+    store.setActivePromoCode('PROMO10');
+
+    const storedItems: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
+
+    expect(storedItems).toEqual({
+      items: [{ productId: String(product.id), quantity: 1 }],
+      promoCode: 'PROMO10',
+    });
   });
 
   it('восстанавливает товар и количество из localStorage', async () => {
@@ -112,6 +143,35 @@ describe('cartStore', () => {
     const store = await import('./cartStore');
 
     expect(store.getCartItems()).toEqual([{ product, quantity: 1.7 }]);
+  });
+
+  it('восстанавливает применённый промокод из localStorage', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        items: [{ productId: String(product.id), quantity: 1.7 }],
+        promoCode: 'PROMO10',
+      }),
+    );
+
+    const store = await import('./cartStore');
+
+    expect(store.getActivePromoCode()).toBe('PROMO10');
+    expect(store.getCartItems()).toEqual([{ product, quantity: 1.7 }]);
+  });
+
+  it('игнорирует неизвестный промокод при восстановлении', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        items: [{ productId: String(product.id), quantity: 1 }],
+        promoCode: 'UNKNOWN',
+      }),
+    );
+
+    const store = await import('./cartStore');
+
+    expect(store.getActivePromoCode()).toBe('');
   });
 
   it('уведомляет подписчиков об изменении корзины', async () => {

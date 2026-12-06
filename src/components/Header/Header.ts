@@ -1,6 +1,7 @@
 import { Button } from '@/components/Button';
 import { Cart } from '@/components/Cart';
 import { CartButton } from '@/components/CartButton';
+import { Checkout } from '@/components/Checkout';
 import { Logo } from '@/components/Logo';
 import { Menu } from '@/components/Menu';
 import { createElement, getHomeHashUrl, getPageUrl } from '@/utils';
@@ -100,7 +101,12 @@ function Header(): HeaderElements {
   });
 
   const cartButton = CartButton();
-  const cart = Cart(cartButton);
+  const checkout = Checkout();
+
+  const cart = Cart(cartButton, (snapshot) => {
+    checkout.setOrderSnapshot(snapshot);
+    checkout.open();
+  });
 
   const cartSlot = createElement('div', {
     className: styles.header__cartSlot,
@@ -119,7 +125,7 @@ function Header(): HeaderElements {
 
   const element = createElement('header', {
     className: styles.header,
-    children: [headerContainer],
+    children: [headerContainer, checkout.element, checkout.successElement],
   });
 
   const cleanupScroll = setHeaderOnScroll(element);

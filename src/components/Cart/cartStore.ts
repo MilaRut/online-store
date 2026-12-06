@@ -1,4 +1,5 @@
 import { catalog } from '@/data/catalog';
+import { PROMO_CODES } from '@/data/promocodes';
 import type { ProductData } from '@/types';
 
 type CartItem = {
@@ -9,6 +10,13 @@ type CartItem = {
 type StoredCartItem = {
   productId: string;
   quantity: number;
+};
+
+type PromoCode = keyof typeof PROMO_CODES;
+
+type StoredCart = {
+  items: StoredCartItem[];
+  promoCode: PromoCode | '';
 };
 
 const STORAGE_KEY = 'ice-cream-cart';
@@ -23,6 +31,8 @@ const productsById = new Map<string, ProductData>(
 
 const cartItems = new Map<string, CartItem>();
 const listeners = new Set<() => void>();
+
+let activePromoCode: PromoCode | '' = '';
 
 type RegisteredProductButton = {
   productId: string;
@@ -81,12 +91,39 @@ function notify(): void {
 }
 
 function saveCart(): void {
-  const storedItems: StoredCartItem[] = Array.from(cartItems.entries(), ([productId, item]) => ({
-    productId,
-    quantity: item.quantity,
-  }));
+  const storedCart: StoredCart = {
+    items: Array.from(cartItems.entries(), ([productId, item]) => ({
+      productId,
+      quantity: item.quantity,
+    })),
+    promoCode: activePromoCode,
+  };
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(storedItems));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(storedCart));
+}
+
+function isPromoCode(value: unknown): value is PromoCode {
+  return typeof value === 'string' && Object.hasOwn(PROMO_CODES, value);
+}
+
+function getActivePromoCode(): PromoCode | '' {
+  return activePromoCode;
+}
+
+function setActivePromoCode(value: string): void {
+  const promoCode = isPromoCode(value) ? value : '';
+  if (activePromoCode === promoCode) {
+    return;
+  }
+  activePromoCode = promoCode;
+  saveCart();
+}
+
+function clearCart(): void {
+  cartItems.clear();
+  activePromoCode = '';
+  localStorage.removeItem(STORAGE_KEY);
+  notify();
 }
 
 function restoreCart(): void {
@@ -96,11 +133,25 @@ function restoreCart(): void {
     return;
   }
 
-  let storedItems: unknown;
+  let parsedValue: unknown;
 
   try {
-    storedItems = JSON.parse(storedValue);
+    parsedValue = JSON.parse(storedValue);
   } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return;
+  }
+
+  let storedItems: unknown;
+  let storedPromoCode: unknown = '';
+
+  if (Array.isArray(parsedValue)) {
+    storedItems = parsedValue;
+  } else if (typeof parsedValue === 'object' && parsedValue !== null && 'items' in parsedValue) {
+    const storedCart = parsedValue as Partial<StoredCart>;
+    storedItems = storedCart.items;
+    storedPromoCode = storedCart.promoCode;
+  } else {
     localStorage.removeItem(STORAGE_KEY);
     return;
   }
@@ -134,6 +185,8 @@ function restoreCart(): void {
       quantity: normalizeQuantity(item.quantity),
     });
   });
+
+  activePromoCode = isPromoCode(storedPromoCode) ? storedPromoCode : '';
 
   saveCart();
 }
@@ -204,11 +257,14 @@ restoreCart();
 
 export {
   addProductToCart,
+  clearCart,
+  getActivePromoCode,
   getCartCount,
   getCartItems,
   isProductInCart,
   registerProductCartButton,
   removeProductFromCart,
+  setActivePromoCode,
   setCartItemQuantity,
   subscribeToCart,
 };

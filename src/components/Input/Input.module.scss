@@ -1,8 +1,6 @@
 @use '@/styles/variables' as *;
 @use '@/styles/mixins' as *;
 
-// Radio + checkbox
-
 .input__text {
   @include font($ff-base, 400, 14px, 1.43);
 
