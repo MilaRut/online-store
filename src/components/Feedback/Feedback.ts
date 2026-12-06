@@ -173,7 +173,6 @@ function Feedback(): HTMLDialogElement {
   });
 
   dialog.addEventListener('close', () => {
-    form.reset();
     form.hidden = false;
     success.hidden = true;
 
