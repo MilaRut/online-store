@@ -155,6 +155,7 @@ function Feedback(): HTMLDialogElement {
     }
 
     clearFieldErrors(fields, fieldNames);
+    form.reset();
 
     form.hidden = true;
     success.hidden = false;

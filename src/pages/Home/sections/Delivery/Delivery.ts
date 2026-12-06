@@ -1,6 +1,13 @@
 import { Button } from '@/components/Button';
 import { FormField, type FormFieldElements } from '@/components/FormField';
-import { applyFieldErrors, createElement, formatPhone, getTodayISO, setFieldError } from '@/utils';
+import {
+  applyFieldErrors,
+  clearFieldErrors,
+  createElement,
+  formatPhone,
+  getTodayISO,
+  setFieldError,
+} from '@/utils';
 import { deliverySchema } from '@/utils/validation';
 
 import styles from './Delivery.module.scss';
@@ -110,6 +117,12 @@ function Delivery(): HTMLElement {
     ],
   });
 
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      modal.close();
+    }
+  });
+
   const fields: Record<DeliveryFieldName, FormFieldElements> = {
     date: dateField,
     phone: phoneField,
@@ -173,6 +186,10 @@ function Delivery(): HTMLElement {
       applyFieldErrors(fields, fieldNames, result.error.issues);
       return;
     }
+
+    form.reset();
+    clearFieldErrors(fields, fieldNames);
+    isSubmitted = false;
 
     modal.showModal();
   });

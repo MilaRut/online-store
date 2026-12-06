@@ -512,6 +512,12 @@ function Checkout(): CheckoutElements {
     ],
   });
 
+  successElement.addEventListener('click', (event) => {
+    if (event.target === successElement) {
+      successElement.close();
+    }
+  });
+
   function open(): void {
     if (!element.open) {
       element.showModal();
