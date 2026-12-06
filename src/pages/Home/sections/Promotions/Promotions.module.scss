@@ -36,28 +36,45 @@
 }
 
 .promotions__item {
+  position: relative;
   display: flex;
   min-width: 0;
   padding: 40px;
   overflow: hidden;
   background-color: $special-neutral;
-  background-repeat: no-repeat;
   border-radius: 16px;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-repeat: no-repeat;
+    opacity: clamp(0.4, calc(0.4 + (100vw - 320px) / 448px * 0.6), 1);
+    transition: opacity 0.2s ease;
+    content: '';
+    pointer-events: none;
+  }
 }
 
 .promotions__item--raspberry {
-  background-image: url('@/assets/raspberry.webp');
-  background-position: right 8px bottom;
-  background-size: clamp(56.32px, calc(56.32px + (100vw - 375px) * 124.68 / 393), 181px);
+  &::before {
+    background-image: url('@/assets/raspberry.webp');
+    background-position: right 15px bottom;
+    background-size: 181px auto;
+  }
 }
 
 .promotions__item--marshmallow {
-  background-image: url('@/assets/marshmallow.webp');
-  background-position: right bottom;
-  background-size: clamp(71.68px, calc(71.68px + (100vw - 375px) * 160.32 / 393), 232px);
+  &::before {
+    background-image: url('@/assets/marshmallow.webp');
+    background-position: right bottom;
+    background-size: 232px auto;
+  }
 }
 
 .promotions__content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -68,17 +85,6 @@
 
   @include vp-1280 {
     max-width: clamp(289px, calc(20vw + 33px), 321px);
-  }
-}
-
-@include vp-768 {
-  .promotions__item--raspberry {
-    background-position: right 15px bottom;
-    background-size: 181px auto;
-  }
-
-  .promotions__item--marshmallow {
-    background-size: 232px auto;
   }
 }
 
@@ -97,7 +103,7 @@
 }
 
 .promotions__description {
-  @include font($ff-base, 400, 16px, 22px);
+  @include font($ff-base, 500, 16px, 22px);
 
   width: 100%;
   margin-bottom: 16px;

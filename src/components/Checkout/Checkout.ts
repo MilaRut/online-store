@@ -206,15 +206,6 @@ function Checkout(): CheckoutElements {
     });
 
     const gifts = snapshot.gifts.map((gift) => {
-      const image = createElement('img', {
-        className: styles.checkout__giftImage,
-        attributes: {
-          src: gift.image,
-          alt: gift.name,
-          loading: 'lazy',
-        },
-      });
-
       const name = createElement('p', {
         className: styles.checkout__giftName,
         textContent: gift.name,
@@ -232,12 +223,12 @@ function Checkout(): CheckoutElements {
 
       const label = createElement('span', {
         className: styles.checkout__giftLabel,
-        textContent: 'В подарок',
+        textContent: 'Подарок',
       });
 
       return createElement('li', {
         className: styles.checkout__gift,
-        children: [image, info, label],
+        children: [info, label],
       });
     });
 
