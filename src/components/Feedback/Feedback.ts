@@ -1,6 +1,6 @@
 import { Button } from '@/components/Button';
 import { FormField, type FormFieldElements } from '@/components/FormField';
-import { createElement, setFieldError } from '@/utils';
+import { applyFieldErrors, clearFieldErrors, createElement, setFieldError } from '@/utils';
 import { feedbackSchema } from '@/utils/validation';
 
 import styles from './Feedback.module.scss';
@@ -58,12 +58,13 @@ function Feedback(): HTMLDialogElement {
   };
 
   const fieldNames: FeedbackFieldName[] = ['name', 'email', 'message'];
+  let isSubmitted = false;
 
   fieldNames.forEach((name) => {
     const field = fields[name];
 
     field.input.addEventListener('input', () => {
-      if (field.input.getAttribute('aria-invalid') !== 'true') {
+      if (!isSubmitted) {
         return;
       }
 
@@ -140,6 +141,7 @@ function Feedback(): HTMLDialogElement {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    isSubmitted = true;
 
     const result = feedbackSchema.safeParse({
       name: fields.name.input.value,
@@ -147,26 +149,12 @@ function Feedback(): HTMLDialogElement {
       message: fields.message.input.value,
     });
 
-    fieldNames.forEach((name) => {
-      setFieldError(fields[name], '');
-    });
-
     if (!result.success) {
-      result.error.issues.forEach((issue) => {
-        const name = fieldNames.find((fieldName) => fieldName === issue.path[0]);
-
-        if (name) {
-          setFieldError(fields[name], issue.message);
-        }
-      });
-
-      const firstInvalidField = Object.values(fields).find(
-        ({ input }) => input.getAttribute('aria-invalid') === 'true',
-      );
-
-      firstInvalidField?.input.focus();
+      applyFieldErrors(fields, fieldNames, result.error.issues);
       return;
     }
+
+    clearFieldErrors(fields, fieldNames);
 
     form.hidden = true;
     success.hidden = false;
@@ -175,10 +163,9 @@ function Feedback(): HTMLDialogElement {
   dialog.addEventListener('close', () => {
     form.hidden = false;
     success.hidden = true;
+    isSubmitted = false;
 
-    fieldNames.forEach((name) => {
-      setFieldError(fields[name], '');
-    });
+    clearFieldErrors(fields, fieldNames);
   });
 
   return dialog;

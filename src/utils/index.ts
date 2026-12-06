@@ -6,6 +6,6 @@ export { updateHeader } from './updateHeader';
 export { formatPrice } from './formatPrice';
 export { formatPhone } from './formatPhone';
 export { getTodayISO } from './date';
-export { setFieldError, type FieldRefs } from './fieldError';
+export { setFieldError, clearFieldErrors, applyFieldErrors, type FieldRefs } from './fieldError';
 export { getPopularProducts, compareProductsByPopularity } from './productSorting';
 export { getCartGifts } from './getCartGifts';

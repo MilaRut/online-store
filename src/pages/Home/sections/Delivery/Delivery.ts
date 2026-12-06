@@ -1,6 +1,6 @@
 import { Button } from '@/components/Button';
 import { FormField, type FormFieldElements } from '@/components/FormField';
-import { createElement, formatPhone, getTodayISO, setFieldError } from '@/utils';
+import { applyFieldErrors, createElement, formatPhone, getTodayISO, setFieldError } from '@/utils';
 import { deliverySchema } from '@/utils/validation';
 
 import styles from './Delivery.module.scss';
@@ -170,20 +170,7 @@ function Delivery(): HTMLElement {
     });
 
     if (!result.success) {
-      fieldNames.forEach((name) => {
-        const issue = result.error.issues.find((item) => item.path[0] === name);
-
-        setError(name, issue?.message ?? '');
-      });
-
-      const firstInvalidField = fieldNames.find(
-        (name) => fields[name].input.getAttribute('aria-invalid') === 'true',
-      );
-
-      if (firstInvalidField) {
-        fields[firstInvalidField].input.focus();
-      }
-
+      applyFieldErrors(fields, fieldNames, result.error.issues);
       return;
     }
 
