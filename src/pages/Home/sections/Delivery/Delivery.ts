@@ -1,113 +1,57 @@
 import { Button } from '@/components/Button';
-import { createElement, getTodayISO, setFieldError } from '@/utils';
+import { FormField, type FormFieldElements } from '@/components/FormField';
+import { applyFieldErrors, createElement, formatPhone, getTodayISO, setFieldError } from '@/utils';
 import { deliverySchema } from '@/utils/validation';
 
 import styles from './Delivery.module.scss';
 
-type DeliveryField = {
-  wrapper: HTMLElement;
-  input: HTMLInputElement;
-  error: HTMLElement;
-};
-
-type FieldName = 'date' | 'phone' | 'address';
-
-function formatPhone(value: string): string {
-  const hasCountryCode = value.trim().startsWith('+7');
-
-  let digits = value.replace(/\D/g, '');
-
-  if (hasCountryCode) {
-    digits = digits.slice(1);
-  } else if (digits.length === 11 && /^[78]/.test(digits)) {
-    digits = digits.slice(1);
-  }
-
-  digits = digits.slice(0, 10);
-
-  let result = '+7';
-
-  if (digits.length > 0) {
-    result += ` ${digits.slice(0, 3)}`;
-  }
-
-  if (digits.length > 3) {
-    result += ` ${digits.slice(3, 6)}`;
-  }
-
-  if (digits.length > 6) {
-    result += `-${digits.slice(6, 8)}`;
-  }
-
-  if (digits.length > 8) {
-    result += `-${digits.slice(8, 10)}`;
-  }
-
-  return result;
-}
-
-function createField(
-  label: string,
-  name: FieldName,
-  placeholder: string,
-  type: 'date' | 'tel' | 'text',
-  className = '',
-): DeliveryField {
-  const input = createElement('input', {
-    className: styles.delivery__input,
-    attributes: {
-      type,
-      name,
-      placeholder,
-      required: 'true',
-      ...(name === 'date'
-        ? {
-            min: getTodayISO(),
-            max: '9999-12-31',
-          }
-        : {}),
-      ...(name === 'phone' ? { inputmode: 'numeric', maxlength: '16' } : {}),
-      ...(name === 'address' ? { maxlength: '200' } : {}),
-      autocomplete: name === 'phone' ? 'tel' : name === 'address' ? 'street-address' : 'off',
-      'aria-describedby': `delivery-${name}-error`,
-    },
-  });
-
-  const error = createElement('span', {
-    className: styles.delivery__error,
-    attributes: {
-      id: `delivery-${name}-error`,
-      role: 'alert',
-      'aria-hidden': 'true',
-    },
-  });
-
-  const wrapper = createElement('label', {
-    className: [styles.delivery__field, className].filter(Boolean).join(' '),
-    children: [
-      createElement('span', {
-        textContent: label,
-      }),
-      input,
-      error,
-    ],
-  });
-
-  return { wrapper, input, error };
-}
+type DeliveryFieldName = 'date' | 'phone' | 'address';
 
 function Delivery(): HTMLElement {
-  const dateField = createField('Дата', 'date', '', 'date', styles.delivery__field_date);
+  const dateField = FormField({
+    label: 'Дата',
+    name: 'date',
+    type: 'date',
+    wrapperClassName: `${styles.delivery__field} ${styles.delivery__field_date}`,
+    inputClassName: styles.delivery__input,
+    errorClassName: styles.delivery__error,
+    idPrefix: 'delivery',
+    attributes: {
+      min: getTodayISO(),
+      max: '9999-12-31',
+    },
+  });
 
-  const phoneField = createField('Телефон', 'phone', '+7 800 999-00-00', 'tel');
+  const phoneField = FormField({
+    label: 'Телефон',
+    name: 'phone',
+    type: 'tel',
+    placeholder: '+7 800 999-00-00',
+    wrapperClassName: styles.delivery__field,
+    inputClassName: styles.delivery__input,
+    errorClassName: styles.delivery__error,
+    idPrefix: 'delivery',
+    attributes: {
+      inputmode: 'numeric',
+      maxlength: '16',
+      autocomplete: 'tel',
+    },
+  });
 
-  const addressField = createField(
-    'Адрес',
-    'address',
-    'ул. Большая Конюшенная, 19/8',
-    'text',
-    styles.delivery__field_address,
-  );
+  const addressField = FormField({
+    label: 'Адрес',
+    name: 'address',
+    type: 'text',
+    placeholder: 'ул. Большая Конюшенная, 19/8',
+    wrapperClassName: `${styles.delivery__field} ${styles.delivery__field_address}`,
+    inputClassName: styles.delivery__input,
+    errorClassName: styles.delivery__error,
+    idPrefix: 'delivery',
+    attributes: {
+      maxlength: '200',
+      autocomplete: 'street-address',
+    },
+  });
 
   const description = createElement('div', {
     className: styles.delivery__description,
@@ -166,19 +110,21 @@ function Delivery(): HTMLElement {
     ],
   });
 
-  const fields: Record<FieldName, DeliveryField> = {
+  const fields: Record<DeliveryFieldName, FormFieldElements> = {
     date: dateField,
     phone: phoneField,
     address: addressField,
   };
 
-  const fieldNames: FieldName[] = ['date', 'phone', 'address'];
+  const fieldNames: DeliveryFieldName[] = ['date', 'phone', 'address'];
 
-  function setError(name: FieldName, message: string): void {
+  let isSubmitted = false;
+
+  function setError(name: DeliveryFieldName, message: string): void {
     setFieldError(fields[name], message);
   }
 
-  function validateField(name: FieldName): boolean {
+  function validateField(name: DeliveryFieldName): boolean {
     const result = deliverySchema.shape[name].safeParse(fields[name].input.value);
 
     setError(name, result.success ? '' : result.error.issues[0].message);
@@ -187,35 +133,35 @@ function Delivery(): HTMLElement {
   }
 
   dateField.input.addEventListener('input', () => {
-    if (dateField.input.getAttribute('aria-invalid') !== 'true') {
-      return;
+    if (isSubmitted) {
+      validateField('date');
     }
-
-    validateField('date');
   });
 
   dateField.input.addEventListener('focus', () => {
-    dateField.input.min = getTodayISO();
-    dateField.input.max = '9999-12-31';
+    if (dateField.input instanceof HTMLInputElement) {
+      dateField.input.min = getTodayISO();
+      dateField.input.max = '9999-12-31';
+    }
   });
 
   phoneField.input.addEventListener('input', () => {
     phoneField.input.value = formatPhone(phoneField.input.value);
-    setError('phone', '');
+
+    if (isSubmitted) {
+      validateField('phone');
+    }
   });
 
   addressField.input.addEventListener('input', () => {
-    setError('address', '');
-  });
-
-  fieldNames.forEach((name) => {
-    fields[name].input.addEventListener('blur', () => {
-      validateField(name);
-    });
+    if (isSubmitted) {
+      validateField('address');
+    }
   });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    isSubmitted = true;
 
     const result = deliverySchema.safeParse({
       date: dateField.input.value,
@@ -224,24 +170,7 @@ function Delivery(): HTMLElement {
     });
 
     if (!result.success) {
-      fieldNames.forEach((name) => {
-        setError(name, '');
-      });
-
-      result.error.issues.forEach((issue) => {
-        const name = fieldNames.find((fieldName) => fieldName === issue.path[0]);
-
-        if (name) {
-          setError(name, issue.message);
-        }
-      });
-
-      const firstInvalidField = Object.values(fields).find(
-        ({ input }) => input.getAttribute('aria-invalid') === 'true',
-      );
-
-      firstInvalidField?.input.focus();
-
+      applyFieldErrors(fields, fieldNames, result.error.issues);
       return;
     }
 

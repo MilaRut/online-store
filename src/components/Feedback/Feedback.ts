@@ -1,87 +1,70 @@
 import { Button } from '@/components/Button';
-import { createElement, setFieldError } from '@/utils';
+import { FormField, type FormFieldElements } from '@/components/FormField';
+import { applyFieldErrors, clearFieldErrors, createElement, setFieldError } from '@/utils';
 import { feedbackSchema } from '@/utils/validation';
 
 import styles from './Feedback.module.scss';
 
 type FeedbackFieldName = 'name' | 'email' | 'message';
 
-type FeedbackField = {
-  wrapper: HTMLElement;
-  input: HTMLInputElement | HTMLTextAreaElement;
-  error: HTMLElement;
-};
-
-function createFeedbackField(
-  label: string,
-  name: FeedbackFieldName,
-  placeholder: string,
-  type: 'text' | 'email' | 'textarea',
-): FeedbackField {
-  const input: HTMLInputElement | HTMLTextAreaElement =
-    type === 'textarea'
-      ? createElement('textarea', {
-          className: styles.feedback__input,
-          attributes: {
-            name,
-            placeholder,
-            rows: '5',
-            maxlength: '1000',
-            required: 'true',
-            'aria-describedby': `feedback-${name}-error`,
-          },
-        })
-      : createElement('input', {
-          className: styles.feedback__input,
-          attributes: {
-            type,
-            name,
-            placeholder,
-            maxlength: name === 'name' ? '60' : '254',
-            autocomplete: name === 'name' ? 'name' : 'email',
-            required: 'true',
-            'aria-describedby': `feedback-${name}-error`,
-          },
-        });
-
-  const error = createElement('span', {
-    className: styles.feedback__error,
-    attributes: {
-      id: `feedback-${name}-error`,
-      role: 'alert',
-      'aria-hidden': 'true',
-    },
-  });
-
-  const wrapper = createElement('label', {
-    className: styles.feedback__field,
-    children: [
-      createElement('span', {
-        className: styles.feedback__label,
-        textContent: label,
-      }),
-      input,
-      error,
-    ],
-  });
-
-  return { wrapper, input, error };
-}
-
 function Feedback(): HTMLDialogElement {
-  const fields: Record<FeedbackFieldName, FeedbackField> = {
-    name: createFeedbackField('Имя и фамилия', 'name', 'Имя и фамилия', 'text'),
-    email: createFeedbackField('Email', 'email', 'email@example.com', 'email'),
-    message: createFeedbackField('Сообщение', 'message', 'В свободной форме', 'textarea'),
+  const fields: Record<FeedbackFieldName, FormFieldElements> = {
+    name: FormField({
+      label: 'Имя и фамилия',
+      name: 'name',
+      type: 'text',
+      placeholder: 'Имя и фамилия',
+      wrapperClassName: styles.feedback__field,
+      labelClassName: styles.feedback__label,
+      inputClassName: styles.feedback__input,
+      errorClassName: styles.feedback__error,
+      idPrefix: 'feedback',
+      attributes: {
+        maxlength: '60',
+        autocomplete: 'name',
+      },
+    }),
+
+    email: FormField({
+      label: 'Email',
+      name: 'email',
+      type: 'email',
+      placeholder: 'email@example.com',
+      wrapperClassName: styles.feedback__field,
+      labelClassName: styles.feedback__label,
+      inputClassName: styles.feedback__input,
+      errorClassName: styles.feedback__error,
+      idPrefix: 'feedback',
+      attributes: {
+        maxlength: '254',
+        autocomplete: 'email',
+      },
+    }),
+
+    message: FormField({
+      label: 'Сообщение',
+      name: 'message',
+      type: 'textarea',
+      placeholder: 'В свободной форме',
+      wrapperClassName: styles.feedback__field,
+      labelClassName: styles.feedback__label,
+      inputClassName: styles.feedback__input,
+      errorClassName: styles.feedback__error,
+      idPrefix: 'feedback',
+      attributes: {
+        maxlength: '1000',
+      },
+    }),
   };
 
   const fieldNames: FeedbackFieldName[] = ['name', 'email', 'message'];
+  let isSubmitted = false;
 
   fieldNames.forEach((name) => {
     const field = fields[name];
 
     field.input.addEventListener('input', () => {
-      if (field.input.getAttribute('aria-invalid') !== 'true') {
+      if (!isSubmitted) {
         return;
       }
 
@@ -158,6 +141,7 @@ function Feedback(): HTMLDialogElement {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    isSubmitted = true;
 
     const result = feedbackSchema.safeParse({
       name: fields.name.input.value,
@@ -165,39 +149,23 @@ function Feedback(): HTMLDialogElement {
       message: fields.message.input.value,
     });
 
-    fieldNames.forEach((name) => {
-      setFieldError(fields[name], '');
-    });
-
     if (!result.success) {
-      result.error.issues.forEach((issue) => {
-        const name = fieldNames.find((fieldName) => fieldName === issue.path[0]);
-
-        if (name) {
-          setFieldError(fields[name], issue.message);
-        }
-      });
-
-      const firstInvalidField = Object.values(fields).find(
-        ({ input }) => input.getAttribute('aria-invalid') === 'true',
-      );
-
-      firstInvalidField?.input.focus();
+      applyFieldErrors(fields, fieldNames, result.error.issues);
       return;
     }
+
+    clearFieldErrors(fields, fieldNames);
 
     form.hidden = true;
     success.hidden = false;
   });
 
   dialog.addEventListener('close', () => {
-    form.reset();
     form.hidden = false;
     success.hidden = true;
+    isSubmitted = false;
 
-    fieldNames.forEach((name) => {
-      setFieldError(fields[name], '');
-    });
+    clearFieldErrors(fields, fieldNames);
   });
 
   return dialog;
