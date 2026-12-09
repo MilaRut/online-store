@@ -209,6 +209,10 @@ function isProductInCart(productId: number | string): boolean {
   return cartItems.has(String(productId));
 }
 
+function getCartItemQuantity(productId: number | string): number | null {
+  return cartItems.get(String(productId))?.quantity ?? null;
+}
+
 function addProductToCart(product: ProductData): void {
   const id = String(product.id);
 
@@ -260,6 +264,7 @@ export {
   clearCart,
   getActivePromoCode,
   getCartCount,
+  getCartItemQuantity,
   getCartItems,
   isProductInCart,
   registerProductCartButton,

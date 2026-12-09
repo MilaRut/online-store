@@ -32,15 +32,27 @@
   width: 100%;
 }
 
+.productDialog__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+
+  &:has(input[type='number']) {
+    padding-left: 8px;
+    border: 2px solid $special-extra-light;
+    border-radius: 26px;
+    overflow: hidden;
+  }
+}
+
 .productDialog__price {
   @include font($ff-base, 700, 20px, 1.2);
 }
 
 .productDialog__addButton {
-  width: 32px;
   height: 32px;
-  border-radius: 50%;
-  padding: 0;
+  padding: 0 14px;
   background-color: $special-extra-bright;
   border: 2px solid $special-extra-bright;
   transition:
@@ -48,9 +60,27 @@
     color $trans-default;
   color: $basic-extra-light;
 
+  span {
+    transform: translateX(13px);
+    transition: transform $trans-default;
+  }
+
+  svg {
+    transform: scale(0);
+    transition: transform $trans-default;
+  }
+
   @include hover {
     background-color: $color-transparent;
     color: $basic-extra-dark;
+
+    span {
+      transform: translateX(0);
+    }
+
+    svg {
+      transform: scale(1);
+    }
   }
 
   &:focus-visible {

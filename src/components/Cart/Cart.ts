@@ -2,6 +2,8 @@ import { Button } from '@/components/Button';
 import type { CartButtonElements } from '@/components/CartButton';
 import type { OrderSnapshot } from '@/components/Checkout';
 import { EmptyState } from '@/components/EmptyState';
+import { QuantityControl } from '@/components/QuantityControl';
+import { RemoveButton } from '@/components/RemoveButton';
 import { GIFT_PROMOTIONS } from '@/data/gifts';
 import { PROMO_CODES } from '@/data/promocodes';
 import type { ProductData } from '@/types';
@@ -15,7 +17,6 @@ import {
   getCartItems,
   removeProductFromCart,
   setActivePromoCode,
-  setCartItemQuantity,
   subscribeToCart,
 } from './cartStore';
 
@@ -27,20 +28,12 @@ type CartElements = {
 
 type PromoCode = keyof typeof PROMO_CODES;
 
-const MIN_QUANTITY = 0.1;
-const MAX_QUANTITY = 99.9;
-const QUANTITY_STEP = 0.1;
-
 const currencyFormatter = new Intl.NumberFormat('ru-RU', {
   maximumFractionDigits: 2,
 });
 
 function formatMoney(value: number): string {
   return `${currencyFormatter.format(value)} ₽`;
-}
-
-function formatQuantity(value: number): string {
-  return value.toFixed(1);
 }
 
 function Cart(
@@ -166,63 +159,6 @@ function Cart(
     };
   }
 
-  function createQuantityControl(product: ProductData, quantity: number): HTMLElement {
-    const minusButton = createElement('button', {
-      className: styles.cart__quantityButton,
-      attributes: {
-        type: 'button',
-        'aria-label': 'Уменьшить количество',
-      },
-    });
-
-    const input = createElement('input', {
-      className: styles.cart__quantityInput,
-      attributes: {
-        type: 'number',
-        min: String(MIN_QUANTITY),
-        max: String(MAX_QUANTITY),
-        step: String(QUANTITY_STEP),
-        value: formatQuantity(quantity),
-        'aria-label': `Количество ${product.name} в килограммах`,
-      },
-    });
-
-    const plusButton = createElement('button', {
-      className: `${styles.cart__quantityButton} ${styles.cart__quantityButtonPlus}`,
-      attributes: {
-        type: 'button',
-        'aria-label': 'Увеличить количество',
-      },
-    });
-
-    minusButton.disabled = quantity <= MIN_QUANTITY;
-    plusButton.disabled = quantity >= MAX_QUANTITY;
-
-    minusButton.addEventListener('click', () => {
-      setCartItemQuantity(product.id, quantity - QUANTITY_STEP);
-    });
-
-    plusButton.addEventListener('click', () => {
-      setCartItemQuantity(product.id, quantity + QUANTITY_STEP);
-    });
-
-    input.addEventListener('change', () => {
-      const value = Number(input.value);
-
-      if (input.value.trim() === '' || !Number.isFinite(value)) {
-        renderCart();
-        return;
-      }
-
-      setCartItemQuantity(product.id, value);
-    });
-
-    return createElement('div', {
-      className: styles.cart__quantity,
-      children: [minusButton, input, plusButton],
-    });
-  }
-
   function createCartItem(item: { product: ProductData; quantity: number }): HTMLElement {
     const { product, quantity } = item;
 
@@ -252,28 +188,28 @@ function Cart(
       children: [name, unitPrice],
     });
 
-    const quantityControl = createQuantityControl(product, quantity);
+    const quantityControl = QuantityControl({ product, quantity }).element;
 
     const total = createElement('p', {
       className: styles.cart__itemTotal,
       textContent: formatMoney(product.price * quantity),
     });
 
-    const removeButton = createElement('button', {
-      className: styles.cart__remove,
-      attributes: {
-        type: 'button',
-        'aria-label': `Удалить ${product.name}`,
+    const removeButton = RemoveButton({
+      label: `Удалить ${product.name}`,
+      onClick: () => {
+        removeProductFromCart(product.id);
       },
     });
 
-    removeButton.addEventListener('click', () => {
-      removeProductFromCart(product.id);
+    const actions = createElement('div', {
+      className: styles.cart__actions,
+      children: [quantityControl, removeButton],
     });
 
     return createElement('div', {
       className: styles.cart__item,
-      children: [image, info, quantityControl, total, removeButton],
+      children: [image, info, actions, total],
     });
   }
 

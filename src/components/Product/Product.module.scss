@@ -18,7 +18,6 @@
     max-width: 270px;
     align-items: center;
     margin-top: 51px;
-    padding: 0 40px 24px;
     overflow: visible;
   }
 }
@@ -75,21 +74,43 @@
 
 .product__footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   width: 100%;
   margin-top: auto;
+  gap: 8px;
+}
+
+.product__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  width: fit-content;
+
+  &:has(.product__button[hidden]) {
+    padding-left: 8px;
+    border: 2px solid $special-extra-light;
+    border-radius: 26px;
+    overflow: hidden;
+  }
 }
 
 .product__price {
-  @include font($ff-base, 700, 20px, 1.2);
+  @include font($ff-base, 700, 18px, 1.2);
+
+  white-space: nowrap;
 }
 
 .product__button {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  padding: 0;
+  &[hidden] {
+    display: none;
+  }
+
+  height: 34px;
+  padding: 0 14px;
   background-color: $special-extra-bright;
   border: 2px solid $special-extra-bright;
   transition:
@@ -97,9 +118,27 @@
     color $trans-default;
   color: $basic-extra-light;
 
+  span {
+    transform: translateX(13px);
+    transition: transform $trans-default;
+  }
+
+  svg {
+    transform: scale(0);
+    transition: transform $trans-default;
+  }
+
   @include hover {
     background-color: $color-transparent;
     color: $basic-extra-dark;
+
+    span {
+      transform: translateX(0);
+    }
+
+    svg {
+      transform: scale(1);
+    }
   }
 
   &:focus-visible {
