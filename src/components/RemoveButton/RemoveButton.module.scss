@@ -1,0 +1,47 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.removeButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color $trans-default;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include hover {
+    background-color: $special-extra-light;
+  }
+
+  &:focus-visible {
+    color: $special-bright;
+    outline: 2px solid $special-bright;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &::before {
+    position: absolute;
+    content: '';
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 80%;
+    background-color: $special-extra-light;
+  }
+}
