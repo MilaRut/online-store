@@ -1,12 +1,18 @@
 import { Button } from '@/components/Button';
 import {
   addProductToCart,
+  getCartItemQuantity,
   isProductInCart,
   registerProductCartButton,
+  removeProductFromCart,
+  subscribeToCart,
 } from '@/components/Cart/cartStore';
 import { Dialog } from '@/components/Dialog';
+import { QuantityControl } from '@/components/QuantityControl';
+import type { QuantityControlElements } from '@/components/QuantityControl';
+import { RemoveButton } from '@/components/RemoveButton';
 import type { ProductData } from '@/types';
-import { createElement, formatPrice, resolveProductImage } from '@/utils';
+import { createElement, flyToCart, formatPrice, resolveProductImage } from '@/utils';
 
 import styles from './ProductDialog.module.scss';
 
@@ -20,6 +26,7 @@ let instanceCount = 0;
 
 function ProductDialog(): ProductDialogElement {
   let activeProduct: ProductData | null = null;
+  let quantityControl: QuantityControlElements | null = null;
 
   const titleId = `product-dialog-title-${++instanceCount}`;
 
@@ -61,20 +68,62 @@ function ProductDialog(): ProductDialogElement {
     className: styles.productDialog__addButton,
     variant: 'custom',
     size: 's',
-    children: [Icon({ name: 'cart-add' })],
+    children: [createElement('span', { textContent: 'В корзину' }), Icon({ name: 'cart-add' })],
+    attributes: {
+      'data-product-cart-button': 'true',
+      'data-product-disabled': 'false',
+    },
     onClick: () => {
       if (!activeProduct || isProductInCart(activeProduct.id)) {
         return;
       }
 
       addProductToCart(activeProduct);
+      flyToCart(image);
     },
+  }) as HTMLButtonElement;
+
+  const removeBtn = RemoveButton({
+    label: 'Удалить товар из корзины',
+    onClick: () => {
+      if (activeProduct) {
+        removeProductFromCart(activeProduct.id);
+      }
+    },
+  });
+
+  const actions = createElement('div', {
+    className: styles.productDialog__actions,
+    children: [addBtn],
   });
 
   const productDialogFooter = createElement('div', {
     className: styles.productDialog__footer,
-    children: [price, addBtn],
+    children: [price, actions],
   });
+
+  function syncWithCart(): void {
+    if (!activeProduct) {
+      return;
+    }
+
+    const quantity = getCartItemQuantity(activeProduct.id);
+
+    if (quantity === null) {
+      quantityControl = null;
+      addBtn.disabled = false;
+      actions.replaceChildren(addBtn);
+      return;
+    }
+
+    if (!quantityControl) {
+      quantityControl = QuantityControl({ product: activeProduct, quantity });
+      actions.replaceChildren(quantityControl.element, removeBtn);
+      return;
+    }
+
+    quantityControl.update(quantity);
+  }
 
   const dialog = Dialog({
     contentClassName: styles.productDialog__content,
@@ -85,9 +134,19 @@ function ProductDialog(): ProductDialogElement {
     },
   });
 
+  const unsubscribe = subscribeToCart(() => {
+    if (!dialog.isConnected) {
+      unsubscribe();
+      return;
+    }
+
+    syncWithCart();
+  });
+
   return Object.assign(dialog, {
     showProduct(product: ProductData): void {
       activeProduct = product;
+      quantityControl = null;
 
       const productId = String(product.id);
 
@@ -103,8 +162,13 @@ function ProductDialog(): ProductDialogElement {
       fillings.textContent = `Наполнители: ${fillingsNames}`;
       price.textContent = formatPrice(product.price);
 
+      addBtn.dataset.id = productId;
       addBtn.setAttribute('aria-label', `Добавить «${product.name}» в корзину`);
+      removeBtn.setAttribute('aria-label', `Удалить «${product.name}» из корзины`);
+
       registerProductCartButton(productId, addBtn);
+
+      syncWithCart();
 
       if (!dialog.open) {
         dialog.showModal();
@@ -113,4 +177,5 @@ function ProductDialog(): ProductDialogElement {
   });
 }
 
-export { ProductDialog, type ProductDialogElement };
+export { ProductDialog };
+export type { ProductDialogElement };
