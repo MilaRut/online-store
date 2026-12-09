@@ -204,6 +204,7 @@
 }
 
 .header__cartSlot {
+  position: relative;
   grid-area: cart;
   justify-self: end;
 }
