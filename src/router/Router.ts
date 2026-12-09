@@ -29,6 +29,7 @@ function updatePage(
 
   header.element.hidden = route === routes['*'];
   footer.hidden = route === routes['*'];
+  container.classList.toggle('main--not-found', route === routes['*']);
 
   updateHeader(header.catalogLink, header.cartButton.element, header.menu.catalogLink, pathname);
 
