@@ -161,7 +161,7 @@
   width: calc(100% + 4px);
   margin-right: -4px;
   padding-right: 16px;
-  max-height: 288px;
+  max-height: 300px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -733,6 +733,10 @@
 
   .cart__content {
     flex: 0 0 auto;
+  }
+
+  .cart__items {
+    max-height: 288px;
   }
 
   .cart__item {
