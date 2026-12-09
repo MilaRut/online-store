@@ -17,23 +17,18 @@ type HeaderElements = {
 };
 
 const SCROLL_THRESHOLD = 70;
-const MOBILE_QUERY = '(max-width: 768px)';
 
 function setHeaderOnScroll(elem: HTMLElement) {
-  const mediaQuery = window.matchMedia(MOBILE_QUERY);
-
   function updateHeaderState() {
-    const shouldFix = mediaQuery.matches && window.scrollY > SCROLL_THRESHOLD;
+    const shouldFix = window.scrollY > SCROLL_THRESHOLD;
     elem.classList.toggle('is-fixed', shouldFix);
   }
 
   updateHeaderState();
   window.addEventListener('scroll', updateHeaderState, { passive: true });
-  mediaQuery.addEventListener('change', updateHeaderState);
 
   return () => {
     window.removeEventListener('scroll', updateHeaderState);
-    mediaQuery.removeEventListener('change', updateHeaderState);
   };
 }
 

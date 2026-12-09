@@ -16,8 +16,12 @@ body {
   min-height: 100dvh;
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 70px;
+  scroll-padding-top: 96px;
   scrollbar-color: $special-extra-bright $special-neutral;
+
+  @include vp-768 {
+    scroll-padding-top: 106px;
+  }
 }
 
 html {
@@ -57,6 +61,7 @@ footer {
 
 main {
   flex-grow: 1;
+  padding-top: 106px;
 }
 
 main section + section {

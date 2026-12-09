@@ -3,7 +3,6 @@
 
 .header {
   position: relative;
-  padding: 16px 0;
 
   & :global(.container) {
     display: grid;
@@ -13,22 +12,43 @@
       'phone phone phone';
     align-items: center;
     gap: 5px 10px;
+    position: fixed;
+    left: 50%;
+    padding: 16px;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    @include vp-768 {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
   }
 
   &:global(.is-fixed) {
+    .header__phone {
+      opacity: 0;
+      pointer-events: none;
+
+      @include vp-768 {
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+
     &::after {
       position: fixed;
       content: '';
       top: 0;
       left: 0;
       right: 0;
-      height: 70px;
+      height: 78px;
       background-color: rgba($special-extra-light, 0.5);
       backdrop-filter: blur(5px);
       z-index: 4;
 
       @include vp-768 {
-        content: none;
+        height: 88px;
       }
     }
   }
@@ -38,13 +58,14 @@
   grid-area: menu;
   width: 40px;
   height: 40px;
+
+  @include vp-768 {
+    display: none;
+  }
 }
 
 .header__menuButton {
-  position: fixed;
   z-index: 5;
-  top: 16px;
-  left: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -101,6 +122,13 @@
 
 .header__nav {
   display: none;
+
+  @include vp-768 {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, calc(10px + (100vw - 768px) * 6 / 256), 16px);
+    transform: translateX(40px);
+  }
 }
 
 .header__link {
@@ -141,6 +169,11 @@
   justify-self: center;
   transition: opacity $trans-default;
 
+  @include vp-768 {
+    font-size: $fz-default;
+    line-height: 1.25;
+  }
+
   @include hover {
     opacity: 0.7;
   }
@@ -154,62 +187,15 @@
 
 .header__actions {
   display: contents;
-}
 
-.header__cartSlot {
-  position: relative;
-  grid-area: cart;
-  justify-self: end;
-  width: 55px;
-  height: 36px;
-
-  > [data-header='cart'] {
-    position: fixed;
-    z-index: 5;
-    top: 18px;
-    right: min(16px, calc(100vw - 304px));
-  }
-}
-
-@include vp-768 {
-  .header {
-    & :global(.container) {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-  }
-
-  .header__menuSlot {
-    display: none;
-  }
-
-  .header__nav {
-    display: flex;
-    align-items: center;
-    gap: clamp(10px, calc(10px + (100vw - 768px) * 6 / 256), 16px);
-    transform: translateX(40px);
-  }
-
-  .header__phone {
-    font-size: $fz-default;
-    line-height: 1.25;
-  }
-
-  .header__actions {
+  @include vp-768 {
     display: flex;
     align-items: center;
     gap: clamp(10px, calc(10px + (100vw - 768px) * 5 / 256), 15px);
   }
+}
 
-  .header__cartSlot {
-    width: auto;
-    height: auto;
-
-    > [data-header='cart'] {
-      position: relative;
-      top: auto;
-      right: auto;
-    }
-  }
+.header__cartSlot {
+  grid-area: cart;
+  justify-self: end;
 }
