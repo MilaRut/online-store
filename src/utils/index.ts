@@ -5,6 +5,7 @@ export { resolveProductImage } from './productImage';
 export { updateHeader } from './updateHeader';
 export { formatPrice } from './formatPrice';
 export { formatPhone } from './formatPhone';
+export { flyToCart } from './flyToCart';
 export { getTodayISO } from './date';
 export { setFieldError, clearFieldErrors, applyFieldErrors, type FieldRefs } from './fieldError';
 export { getPopularProducts, compareProductsByPopularity } from './productSorting';
