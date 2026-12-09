@@ -20,6 +20,7 @@ function CartButton(): CartButtonElements {
     variant: 'custom',
     size: 's',
     attributes: {
+      id: 'header-cart',
       'data-header': 'cart',
       'aria-label': 'Корзина, позиций: 0',
       'aria-haspopup': 'dialog',

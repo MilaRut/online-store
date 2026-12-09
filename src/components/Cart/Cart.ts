@@ -49,6 +49,17 @@ function Cart(
   let activeTab: 'promo' | 'promotions' = 'promo';
   let activePromotionIndex = 0;
 
+  type CartItemView = {
+    updateQuantity: (quantity: number) => void;
+    total: HTMLElement;
+  };
+
+  const itemViews = new Map<string, CartItemView>();
+
+  let renderedItemIds: string[] = [];
+  let checkoutButton: HTMLElement | null = null;
+  let tabContent: HTMLElement | null = null;
+
   const closeButton = Button({
     className: styles.cart__close,
     variant: 'custom',
@@ -188,11 +199,16 @@ function Cart(
       children: [name, unitPrice],
     });
 
-    const quantityControl = QuantityControl({ product, quantity }).element;
+    const quantityControl = QuantityControl({ product, quantity });
 
     const total = createElement('p', {
       className: styles.cart__itemTotal,
       textContent: formatMoney(product.price * quantity),
+    });
+
+    itemViews.set(String(product.id), {
+      updateQuantity: quantityControl.update,
+      total,
     });
 
     const removeButton = RemoveButton({
@@ -204,7 +220,7 @@ function Cart(
 
     const actions = createElement('div', {
       className: styles.cart__actions,
-      children: [quantityControl, removeButton],
+      children: [quantityControl.element, removeButton],
     });
 
     return createElement('div', {
@@ -496,6 +512,11 @@ function Cart(
     trigger.setCount(getCartCount());
 
     if (items.length === 0) {
+      itemViews.clear();
+      renderedItemIds = [];
+      checkoutButton = null;
+      tabContent = null;
+
       setActivePromoCode('');
       promoInputValue = '';
       promoFeedback = '';
@@ -523,15 +544,19 @@ function Cart(
       return;
     }
 
+    itemViews.clear();
+
+    renderedItemIds = items.map(({ product }) => String(product.id));
+
     const itemList = createElement('div', {
       className: styles.cart__items,
       children: items.map(createCartItem),
     });
 
     const tabs = createTabs();
-    const tabContent = createTabContent();
+    tabContent = createTabContent();
 
-    const checkoutButton = Button({
+    checkoutButton = Button({
       className: styles.cart__checkout,
       variant: 'secondary',
       size: 'm',
@@ -547,6 +572,45 @@ function Cart(
 
     itemList.scrollTop = itemsScrollTop;
     panel.scrollTop = panelScrollTop;
+  }
+
+  function handleCartChange(): void {
+    const items = getCartItems();
+
+    const currentItemIds = items.map(({ product }) => String(product.id));
+
+    const hasItemsChanged =
+      currentItemIds.length !== renderedItemIds.length ||
+      currentItemIds.some((id, index) => id !== renderedItemIds[index]);
+
+    if (hasItemsChanged) {
+      renderCart();
+      return;
+    }
+
+    items.forEach(({ product, quantity }) => {
+      const itemView = itemViews.get(String(product.id));
+
+      if (!itemView) {
+        return;
+      }
+
+      itemView.updateQuantity(quantity);
+      itemView.total.textContent = formatMoney(product.price * quantity);
+    });
+
+    if (checkoutButton) {
+      checkoutButton.textContent = `Оформить заказ * ${formatMoney(calculateTotal())}`;
+    }
+
+    if (activeTab === 'promotions' && tabContent) {
+      const updatedTabContent = createGiftSection();
+
+      tabContent.replaceWith(updatedTabContent);
+      tabContent = updatedTabContent;
+    }
+
+    trigger.setCount(getCartCount());
   }
 
   function handlePanelTransitionEnd(event: TransitionEvent): void {
@@ -663,7 +727,7 @@ function Cart(
 
   element.id = 'cart-dialog';
 
-  subscribeToCart(renderCart);
+  subscribeToCart(handleCartChange);
   renderCart();
 
   return {
