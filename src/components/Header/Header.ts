@@ -125,12 +125,17 @@ function Header(): HeaderElements {
 
   const cleanupScroll = setHeaderOnScroll(element);
 
+  function destroy(): void {
+    cleanupScroll();
+    cart.destroy();
+  }
+
   return {
     element,
     catalogLink,
     cartButton,
     menu,
-    destroy: cleanupScroll,
+    destroy,
   };
 }
 
