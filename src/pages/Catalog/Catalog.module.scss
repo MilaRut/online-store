@@ -85,3 +85,7 @@
     gap: 50px 30px;
   }
 }
+
+.catalog__list > [hidden] {
+  display: none;
+}

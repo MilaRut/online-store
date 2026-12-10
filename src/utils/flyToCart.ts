@@ -1,3 +1,5 @@
+import { getRegisteredElement } from './createElement';
+
 const FLY_DURATION = 700;
 const FLY_ARC_HEIGHT = 80;
 const CART_ICON_OFFSET_X = -5;
@@ -60,22 +62,20 @@ function flyToCart(sourceImage: HTMLImageElement): void {
     return;
   }
 
-  const cartButton = document.querySelector<HTMLElement>('[data-header="cart"]');
+  const cartButton = getRegisteredElement('header-cart');
 
   if (!cartButton || cartButton.hidden) {
     return;
   }
 
-  const targetButton = cartButton;
   const sourceRect = sourceImage.getBoundingClientRect();
-  const targetRect = targetButton.getBoundingClientRect();
+  const targetRect = cartButton.getBoundingClientRect();
 
   if (sourceRect.width === 0 || sourceRect.height === 0 || targetRect.width === 0) {
     return;
   }
 
   const layer = createFlyLayer();
-
   const image = document.createElement('img');
 
   image.src = sourceImage.currentSrc || sourceImage.src;
@@ -143,7 +143,7 @@ function flyToCart(sourceImage: HTMLImageElement): void {
     'finish',
     () => {
       cleanup();
-      pulseCartButton(targetButton);
+      pulseCartButton(cartButton);
     },
     { once: true },
   );

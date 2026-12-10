@@ -64,6 +64,10 @@ main {
   padding-top: 106px;
 }
 
+main.main--not-found {
+  padding-top: 0;
+}
+
 main section + section {
   margin-top: 40px;
 

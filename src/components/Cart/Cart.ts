@@ -2,20 +2,21 @@ import { Button } from '@/components/Button';
 import type { CartButtonElements } from '@/components/CartButton';
 import type { OrderSnapshot } from '@/components/Checkout';
 import { EmptyState } from '@/components/EmptyState';
-import { QuantityControl } from '@/components/QuantityControl';
-import { RemoveButton } from '@/components/RemoveButton';
 import { GIFT_PROMOTIONS } from '@/data/gifts';
-import { PROMO_CODES } from '@/data/promocodes';
 import type { ProductData } from '@/types';
-import { createElement, getCartGifts, getPageUrl, getPathname, resolveProductImage } from '@/utils';
+import { createElement, getPageUrl, getPathname } from '@/utils';
 
 import styles from './Cart.module.scss';
 
+import { CartHeader } from './CartHeader';
+import { calculateTotal, createOrderSnapshot, formatMoney } from './cartHelpers';
+import { CartItem, type CartItemElements } from './CartItem';
+import { CartPromo } from './CartPromo';
+import { CartPromotions } from './CartPromotions';
 import {
   getActivePromoCode,
   getCartCount,
   getCartItems,
-  removeProductFromCart,
   setActivePromoCode,
   subscribeToCart,
 } from './cartStore';
@@ -24,53 +25,27 @@ type CartElements = {
   element: HTMLDialogElement;
   open: () => void;
   close: (restoreFocus?: boolean) => void;
+  destroy: () => void;
 };
-
-type PromoCode = keyof typeof PROMO_CODES;
-
-const currencyFormatter = new Intl.NumberFormat('ru-RU', {
-  maximumFractionDigits: 2,
-});
-
-function formatMoney(value: number): string {
-  return `${currencyFormatter.format(value)} ₽`;
-}
 
 function Cart(
   trigger: CartButtonElements,
   onCheckout: (snapshot: OrderSnapshot) => void,
 ): CartElements {
-  const restoredPromoCode = getActivePromoCode();
-
-  let promoInputValue: string = restoredPromoCode;
-  let promoFeedback = restoredPromoCode
-    ? `Промокод применён. Скидка ${PROMO_CODES[restoredPromoCode].discountPercent}%`
-    : '';
   let activeTab: 'promo' | 'promotions' = 'promo';
   let activePromotionIndex = 0;
 
-  const closeButton = Button({
-    className: styles.cart__close,
-    variant: 'custom',
-    size: 's',
-    attributes: {
-      'aria-label': 'Закрыть корзину',
-    },
-    children: [
-      createElement('span', { className: styles.cart__closeLine }),
-      createElement('span', { className: styles.cart__closeLine }),
-    ],
-  });
+  const itemViews = new Map<string, CartItemElements>();
 
-  const headerTitle = createElement('h2', {
-    className: styles.cart__title,
-    textContent: 'Корзина',
-  });
+  let renderedItemIds: string[] = [];
+  let itemList: HTMLElement | null = null;
+  let tabs: HTMLElement | null = null;
+  let checkoutButton: HTMLElement | null = null;
+  let tabContent: HTMLElement | null = null;
+  let giftSectionUpdate: (() => void) | null = null;
+  let isCartViewMounted = false;
 
-  const header = createElement('div', {
-    className: styles.cart__header,
-    children: [headerTitle, closeButton],
-  });
+  const header = CartHeader(() => close());
 
   const content = createElement('div', {
     className: styles.cart__content,
@@ -81,7 +56,7 @@ function Cart(
     attributes: {
       role: 'document',
     },
-    children: [header, content],
+    children: [header.element, content],
   });
 
   const backdrop = createElement('button', {
@@ -104,219 +79,115 @@ function Cart(
   const mobileMedia = window.matchMedia('(max-width: 767px)');
 
   let restoreFocusOnClose = true;
+  let isDestroyed = false;
 
-  function calculateSubtotal(): number {
-    return getCartItems().reduce((total, item) => total + item.product.price * item.quantity, 0);
+  function getCurrentTotal(): number {
+    return calculateTotal(getCartItems(), getActivePromoCode());
   }
 
-  function isPromoCode(value: string): value is PromoCode {
-    return Object.hasOwn(PROMO_CODES, value);
+  function updateCheckoutButton(): void {
+    if (!checkoutButton) return;
+
+    checkoutButton.textContent = `Оформить заказ * ${formatMoney(getCurrentTotal())}`;
   }
 
-  function calculateTotal(): number {
-    const subtotal = calculateSubtotal();
-    const promoCode = getActivePromoCode();
-
-    if (!promoCode) {
-      return subtotal;
-    }
-
-    const promo = PROMO_CODES[promoCode];
-
-    return subtotal * (1 - promo.discountPercent / 100);
+  function createCurrentOrderSnapshot(): OrderSnapshot {
+    return createOrderSnapshot(getCartItems(), getActivePromoCode());
   }
 
-  function createOrderSnapshot(): OrderSnapshot {
-    const items = getCartItems();
-    const subtotal = calculateSubtotal();
-    const total = calculateTotal();
-    const promoCode = getActivePromoCode();
-    const discountPercent = promoCode ? PROMO_CODES[promoCode].discountPercent : 0;
+  function updateCartItems(items: { product: ProductData; quantity: number }[]): void {
+    const list = itemList;
 
-    const gifts = getCartGifts(items);
+    if (!list) return;
 
-    return {
-      items: items.map(({ product, quantity }) => ({
-        id: String(product.id),
-        name: product.name,
-        image: resolveProductImage(product.image),
-        price: product.price,
-        quantity,
-        total: product.price * quantity,
-      })),
-      gifts: gifts.map((gift) => ({
-        id: gift.id,
-        name: gift.name,
-        description: gift.description,
-        image: gift.image,
-      })),
-      promoCode,
-      discountPercent,
-      subtotal,
-      discountAmount: subtotal - total,
-      total,
-      totalWeight: items.reduce((weight, item) => weight + item.quantity, 0),
-    };
-  }
+    const currentItemIds = new Set(items.map(({ product }) => String(product.id)));
 
-  function createCartItem(item: { product: ProductData; quantity: number }): HTMLElement {
-    const { product, quantity } = item;
+    itemViews.forEach((itemView, id) => {
+      if (currentItemIds.has(id)) return;
 
-    const image = createElement('img', {
-      className: styles.cart__itemImage,
-      attributes: {
-        src: resolveProductImage(product.image),
-        alt: product.name,
-        width: '52',
-        height: '52',
-        loading: 'lazy',
-      },
+      itemView.element.remove();
+      itemViews.delete(id);
     });
 
-    const name = createElement('h3', {
-      className: styles.cart__itemName,
-      textContent: product.name,
+    items.forEach((item, index) => {
+      const id = String(item.product.id);
+
+      let itemView = itemViews.get(id);
+
+      if (!itemView) {
+        itemView = CartItem({
+          ...item,
+          formatMoney,
+        });
+
+        itemViews.set(id, itemView);
+      } else {
+        itemView.updateQuantity(item.quantity);
+        itemView.total.textContent = formatMoney(item.product.price * item.quantity);
+      }
+
+      const currentElement = list.children.item(index);
+
+      if (currentElement !== itemView.element) {
+        list.insertBefore(itemView.element, currentElement);
+      }
     });
 
-    const unitPrice = createElement('p', {
-      className: styles.cart__itemUnitPrice,
-      textContent: `${formatMoney(product.price)} / кг`,
-    });
-
-    const info = createElement('div', {
-      className: styles.cart__itemInfo,
-      children: [name, unitPrice],
-    });
-
-    const quantityControl = QuantityControl({ product, quantity }).element;
-
-    const total = createElement('p', {
-      className: styles.cart__itemTotal,
-      textContent: formatMoney(product.price * quantity),
-    });
-
-    const removeButton = RemoveButton({
-      label: `Удалить ${product.name}`,
-      onClick: () => {
-        removeProductFromCart(product.id);
-      },
-    });
-
-    const actions = createElement('div', {
-      className: styles.cart__actions,
-      children: [quantityControl, removeButton],
-    });
-
-    return createElement('div', {
-      className: styles.cart__item,
-      children: [image, info, actions, total],
-    });
-  }
-
-  function createPromoSection(): HTMLElement {
-    const label = createElement('label', {
-      className: styles.cart__promoLabel,
-      textContent: 'Промокод',
-      attributes: {
-        for: 'cart-promo-code',
-      },
-    });
-
-    const input = createElement('input', {
-      className: styles.cart__promoInput,
-      attributes: {
-        id: 'cart-promo-code',
-        type: 'text',
-        placeholder: 'Введите промокод',
-        value: promoInputValue,
-        autocomplete: 'off',
-        maxlength: '20',
-      },
-    });
-
-    input.addEventListener('input', () => {
-      promoInputValue = input.value.toUpperCase();
-      input.value = promoInputValue;
-    });
-
-    const applyButton = Button({
-      className: styles.cart__promoApply,
-      variant: 'custom',
-      size: 's',
-      textContent: 'Применить',
-      onClick: () => {
-        const code = promoInputValue.trim();
-
-        if (!isPromoCode(code)) {
-          setActivePromoCode('');
-          promoInputValue = '';
-          promoFeedback = 'Промокод не найден';
-        } else {
-          setActivePromoCode(code);
-          promoInputValue = code;
-          promoFeedback = `Промокод применён. Скидка ${PROMO_CODES[code].discountPercent}%`;
-        }
-
-        renderCart();
-      },
-    });
-
-    const controls = createElement('div', {
-      className: styles.cart__promoControls,
-      children: [input, applyButton],
-    });
-
-    const children: (Node | string)[] = [label, controls];
-
-    if (promoFeedback) {
-      children.push(
-        createElement('p', {
-          className: styles.cart__promoMessage,
-          textContent: promoFeedback,
-        }),
-      );
-    }
-
-    return createElement('div', {
-      className: styles.cart__promo,
-      children,
-    });
+    renderedItemIds = items.map(({ product }) => String(product.id));
   }
 
   function createTabs(): HTMLElement {
     const promoTab = createElement('button', {
-      className: [styles.cart__tab, activeTab === 'promo' ? styles.cart__tab_active : '']
-        .filter(Boolean)
-        .join(' '),
+      className: styles.cart__tab,
       attributes: {
         type: 'button',
         role: 'tab',
-        'aria-selected': String(activeTab === 'promo'),
+        'aria-selected': 'false',
       },
       textContent: 'Промокод',
     });
 
     const promotionsTab = createElement('button', {
-      className: [styles.cart__tab, activeTab === 'promotions' ? styles.cart__tab_active : '']
-        .filter(Boolean)
-        .join(' '),
+      className: styles.cart__tab,
       attributes: {
         type: 'button',
         role: 'tab',
-        'aria-selected': String(activeTab === 'promotions'),
+        'aria-selected': 'false',
       },
-      textContent: 'Акции (2)',
+      textContent: `Акции (${Object.keys(GIFT_PROMOTIONS).length})`,
     });
 
+    function updateTabs(): void {
+      const isPromoActive = activeTab === 'promo';
+
+      promoTab.classList.toggle(styles.cart__tab_active, isPromoActive);
+      promotionsTab.classList.toggle(styles.cart__tab_active, !isPromoActive);
+
+      promoTab.setAttribute('aria-selected', String(isPromoActive));
+      promotionsTab.setAttribute('aria-selected', String(!isPromoActive));
+    }
+
+    function switchTab(tab: 'promo' | 'promotions'): void {
+      if (activeTab === tab) return;
+
+      activeTab = tab;
+      updateTabs();
+
+      const updatedContent = createTabContent();
+
+      tabContent?.replaceWith(updatedContent);
+      tabContent = updatedContent;
+    }
+
     promoTab.addEventListener('click', () => {
-      activeTab = 'promo';
-      renderCart();
+      switchTab('promo');
     });
 
     promotionsTab.addEventListener('click', () => {
-      activeTab = 'promotions';
-      renderCart();
+      switchTab('promotions');
     });
+
+    updateTabs();
 
     return createElement('div', {
       className: styles.cart__tabs,
@@ -330,175 +201,42 @@ function Cart(
 
   function createTabContent(): HTMLElement {
     if (activeTab === 'promo') {
-      return createPromoSection();
+      giftSectionUpdate = null;
+
+      return CartPromo({
+        onApply: updateCheckoutButton,
+      });
     }
 
-    return createGiftSection();
-  }
-
-  function createGiftSection(): HTMLElement {
-    const promotions = Object.values(GIFT_PROMOTIONS);
-    const promotion = promotions[activePromotionIndex];
-
-    const currentQuantity = getCartItems().reduce((total, item) => {
-      if (!item.product.giftCategories.includes(promotion.category)) {
-        return total;
-      }
-
-      return total + Math.round(item.quantity * 10);
-    }, 0);
-
-    const requiredQuantity = promotion.requiredQuantity;
-    const displayedQuantity = Math.min(currentQuantity, requiredQuantity);
-    const isCompleted = currentQuantity >= requiredQuantity;
-    const progress = Math.min((currentQuantity / requiredQuantity) * 100, 100);
-
-    const card = createElement('div', {
-      className: styles.cart__promotion,
-    });
-
-    card.style.backgroundImage = `url("${promotion.image}")`;
-
-    const name = createElement('h3', {
-      className: styles.cart__promotionName,
-      textContent: promotion.name,
-    });
-
-    const description = createElement('p', {
-      className: styles.cart__promotionDescription,
-      textContent: promotion.description,
-    });
-
-    const quantity = createElement('span', {
-      className: styles.cart__promotionQuantity,
-      textContent: `${(displayedQuantity / 10).toFixed(1)} из ${(requiredQuantity / 10).toFixed(1)} кг`,
-    });
-
-    const percentage = createElement('span', {
-      className: styles.cart__promotionPercentage,
-      textContent: `${Math.round(progress)}%`,
-    });
-
-    const progressTrack = createElement('div', {
-      className: styles.cart__promotionProgress,
-    });
-
-    const progressBar = createElement('div', {
-      className: [
-        styles.cart__promotionProgressBar,
-        isCompleted ? styles.cart__promotionProgressBar_completed : '',
-      ]
-        .filter(Boolean)
-        .join(' '),
-    });
-
-    progressBar.style.width = `${progress}%`;
-    progressTrack.append(progressBar);
-
-    const status = createElement('div', {
-      className: [
-        styles.cart__promotionStatus,
-        isCompleted ? styles.cart__promotionStatus_completed : '',
-      ]
-        .filter(Boolean)
-        .join(' '),
-      textContent: isCompleted
-        ? '✓ Подарок получен'
-        : `Ещё ${((requiredQuantity - currentQuantity) / 10).toFixed(1)} кг до подарка`,
-    });
-
-    const progressInfo = createElement('div', {
-      className: styles.cart__promotionProgressInfo,
-      children: [quantity, percentage],
-    });
-
-    card.append(name, description, progressInfo, progressTrack, status);
-
-    const previousButton = createElement('button', {
-      className: styles.cart__promotionArrow,
-      attributes: {
-        type: 'button',
-        'aria-label': 'Предыдущая акция',
-      },
-      textContent: '‹',
-    });
-
-    previousButton.disabled = activePromotionIndex === 0;
-
-    const nextButton = createElement('button', {
-      className: styles.cart__promotionArrow,
-      attributes: {
-        type: 'button',
-        'aria-label': 'Следующая акция',
-      },
-      textContent: '›',
-    });
-
-    nextButton.disabled = activePromotionIndex === promotions.length - 1;
-
-    previousButton.addEventListener('click', () => {
-      activePromotionIndex = (activePromotionIndex - 1 + promotions.length) % promotions.length;
-      renderCart();
-    });
-
-    nextButton.addEventListener('click', () => {
-      activePromotionIndex = (activePromotionIndex + 1) % promotions.length;
-      renderCart();
-    });
-
-    const dots = createElement('div', {
-      className: styles.cart__promotionDots,
-    });
-
-    promotions.forEach((_, index) => {
-      const dot = createElement('button', {
-        className: [
-          styles.cart__promotionDot,
-          index === activePromotionIndex ? styles.cart__promotionDot_active : '',
-        ]
-          .filter(Boolean)
-          .join(' '),
-        attributes: {
-          type: 'button',
-          'aria-label': `Показать акцию ${index + 1}`,
-          'aria-current': String(index === activePromotionIndex),
-        },
-      });
-
-      dot.addEventListener('click', () => {
+    const promotions = CartPromotions({
+      activeIndex: activePromotionIndex,
+      onIndexChange: (index) => {
         activePromotionIndex = index;
-        renderCart();
-      });
-
-      dots.append(dot);
+      },
     });
 
-    return createElement('section', {
-      className: styles.cart__promotions,
-      children: [previousButton, card, nextButton, dots],
-    });
+    giftSectionUpdate = promotions.update;
+
+    return promotions.element;
   }
 
   function renderCart(): void {
     const items = getCartItems();
 
-    const previousItemList = content.firstElementChild;
-
-    const itemsScrollTop =
-      previousItemList instanceof HTMLElement &&
-      previousItemList.classList.contains(styles.cart__items)
-        ? previousItemList.scrollTop
-        : 0;
-
-    const panelScrollTop = panel.scrollTop;
-
-    headerTitle.hidden = items.length === 0;
+    header.setTitleVisible(items.length > 0);
     trigger.setCount(getCartCount());
 
     if (items.length === 0) {
+      itemViews.forEach(({ element }) => element.remove());
+      itemViews.clear();
+      renderedItemIds = [];
+      itemList = null;
+      tabs = null;
+      checkoutButton = null;
+      tabContent = null;
+      giftSectionUpdate = null;
+      isCartViewMounted = false;
       setActivePromoCode('');
-      promoInputValue = '';
-      promoFeedback = '';
 
       const isHomePage = getPathname(window.location.pathname) === '/home';
 
@@ -523,30 +261,72 @@ function Cart(
       return;
     }
 
-    const itemList = createElement('div', {
-      className: styles.cart__items,
-      children: items.map(createCartItem),
+    if (!itemList) {
+      itemList = createElement('div', {
+        className: styles.cart__items,
+      });
+
+      tabs = createTabs();
+      tabContent = createTabContent();
+
+      checkoutButton = Button({
+        className: styles.cart__checkout,
+        variant: 'secondary',
+        size: 'm',
+        onClick: () => {
+          const snapshot = createCurrentOrderSnapshot();
+          close(false);
+          onCheckout(snapshot);
+        },
+      });
+    }
+
+    updateCartItems(items);
+
+    if (!isCartViewMounted && tabs && tabContent && checkoutButton) {
+      content.replaceChildren(itemList, tabs, tabContent, checkoutButton);
+      isCartViewMounted = true;
+    }
+
+    updateCheckoutButton();
+
+    if (activeTab === 'promotions') {
+      giftSectionUpdate?.();
+    }
+  }
+
+  function handleCartChange(): void {
+    const items = getCartItems();
+
+    const currentItemIds = items.map(({ product }) => String(product.id));
+
+    const hasItemsChanged =
+      currentItemIds.length !== renderedItemIds.length ||
+      currentItemIds.some((id, index) => id !== renderedItemIds[index]);
+
+    if (hasItemsChanged) {
+      renderCart();
+      return;
+    }
+
+    items.forEach(({ product, quantity }) => {
+      const itemView = itemViews.get(String(product.id));
+
+      if (!itemView) {
+        return;
+      }
+
+      itemView.updateQuantity(quantity);
+      itemView.total.textContent = formatMoney(product.price * quantity);
     });
 
-    const tabs = createTabs();
-    const tabContent = createTabContent();
+    updateCheckoutButton();
 
-    const checkoutButton = Button({
-      className: styles.cart__checkout,
-      variant: 'secondary',
-      size: 'm',
-      textContent: `Оформить заказ * ${formatMoney(calculateTotal())}`,
-      onClick: () => {
-        const snapshot = createOrderSnapshot();
-        close(false);
-        onCheckout(snapshot);
-      },
-    });
+    if (activeTab === 'promotions') {
+      giftSectionUpdate?.();
+    }
 
-    content.replaceChildren(itemList, tabs, tabContent, checkoutButton);
-
-    itemList.scrollTop = itemsScrollTop;
-    panel.scrollTop = panelScrollTop;
+    trigger.setCount(getCartCount());
   }
 
   function handlePanelTransitionEnd(event: TransitionEvent): void {
@@ -574,8 +354,12 @@ function Cart(
     close();
   }
 
+  function handleBackdropClick(): void {
+    close();
+  }
+
   function open(): void {
-    if (element.open) {
+    if (isDestroyed || element.open) {
       return;
     }
 
@@ -585,12 +369,16 @@ function Cart(
     trigger.element.setAttribute('aria-expanded', 'true');
 
     requestAnimationFrame(() => {
+      if (isDestroyed) {
+        return;
+      }
+
       element.classList.add(styles.cart_open);
     });
   }
 
   function close(restoreFocus = true): void {
-    if (!element.open) {
+    if (isDestroyed || !element.open) {
       return;
     }
 
@@ -644,6 +432,41 @@ function Cart(
     close(false);
   }
 
+  const unsubscribeFromCart = subscribeToCart(handleCartChange);
+
+  function destroy(): void {
+    if (isDestroyed) {
+      return;
+    }
+
+    isDestroyed = true;
+
+    unsubscribeFromCart();
+
+    panel.removeEventListener('transitionend', handlePanelTransitionEnd);
+
+    element.removeEventListener('close', handleDialogClose);
+    element.removeEventListener('cancel', handleCancel);
+
+    trigger.element.removeEventListener('click', toggle);
+
+    backdrop.removeEventListener('click', handleBackdropClick);
+
+    document.removeEventListener('click', handleOutsideClick);
+    document.removeEventListener('scroll', handleDesktopScroll, true);
+
+    mobileMedia.removeEventListener('change', handleMediaChange);
+
+    restoreFocusOnClose = false;
+
+    if (element.open) {
+      element.close();
+    }
+
+    element.classList.remove(styles.cart_open);
+    trigger.element.setAttribute('aria-expanded', 'false');
+  }
+
   panel.addEventListener('transitionend', handlePanelTransitionEnd);
 
   element.addEventListener('close', handleDialogClose);
@@ -653,8 +476,7 @@ function Cart(
   trigger.element.setAttribute('aria-expanded', 'false');
   trigger.element.addEventListener('click', toggle);
 
-  backdrop.addEventListener('click', () => close());
-  closeButton.addEventListener('click', () => close());
+  backdrop.addEventListener('click', handleBackdropClick);
 
   document.addEventListener('click', handleOutsideClick);
   document.addEventListener('scroll', handleDesktopScroll, true);
@@ -663,13 +485,13 @@ function Cart(
 
   element.id = 'cart-dialog';
 
-  subscribeToCart(renderCart);
   renderCart();
 
   return {
     element,
     open,
     close,
+    destroy,
   };
 }
 
