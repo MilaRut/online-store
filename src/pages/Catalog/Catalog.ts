@@ -117,24 +117,43 @@ function Catalog(container: HTMLElement): void {
 
   const productDialog = ProductDialog();
 
+  const productCards = new Map(
+    products.map((product) => [
+      String(product.id),
+      Product({ data: product, onOpen: productDialog.showProduct }),
+    ]),
+  );
+
+  const emptyState = EmptyState({
+    title: 'Ничего не найдено',
+    description: 'Попробуйте изменить параметры фильтрации',
+    action: Button({
+      as: 'button',
+      variant: 'tertiary',
+      size: 's',
+      textContent: 'Сбросить фильтры',
+      onClick: resetFilters,
+    }),
+  });
+
+  emptyState.hidden = true;
+
+  productCards.forEach((card) => {
+    card.hidden = true;
+  });
+
+  catalogList.append(...productCards.values(), emptyState);
+
   const renderPage = (page: number): void => {
     currentPage = page;
     totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
     if (totalPages === 0) {
-      catalogList.replaceChildren(
-        EmptyState({
-          title: 'Ничего не найдено',
-          description: 'Попробуйте изменить параметры фильтрации',
-          action: Button({
-            as: 'button',
-            variant: 'tertiary',
-            size: 's',
-            textContent: 'Сбросить фильтры',
-            onClick: resetFilters,
-          }),
-        }),
-      );
+      productCards.forEach((card) => {
+        card.hidden = true;
+      });
+
+      emptyState.hidden = false;
       paginationContainer.replaceChildren();
       return;
     }
@@ -144,11 +163,20 @@ function Catalog(container: HTMLElement): void {
     const startIndex = (currentPage - 1) * productsPerPage;
     const pageProducts = filteredProducts.slice(startIndex, startIndex + productsPerPage);
 
-    catalogList.replaceChildren(
-      ...pageProducts.map((product) =>
-        Product({ data: product, onOpen: productDialog.showProduct }),
-      ),
-    );
+    productCards.forEach((card) => {
+      card.hidden = true;
+    });
+
+    pageProducts.forEach((product) => {
+      const card = productCards.get(String(product.id));
+
+      if (!card) return;
+
+      card.hidden = false;
+      catalogList.append(card);
+    });
+
+    emptyState.hidden = true;
 
     paginationContainer.replaceChildren(
       Pagination({
